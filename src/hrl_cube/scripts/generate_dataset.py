@@ -2,6 +2,9 @@ import argparse
 import random
 
 import rapidcube as rc
+import torch
+import torch.nn.functional as F
+from triton.language import dtype
 
 MOVES = (
     "R",
@@ -30,15 +33,25 @@ PIECE_MAP = {
 }
 
 
-def generate_batch(num_samples: int, scramble_length: int = 10, num_solved: int = 1):
-    samples = []
+def generate_batch(num_samples: int, scramble_length: int = 10, mask_size: int = -1, n_stickers: int = 24,
+                   one_hot_size: int = 6) -> torch.Tensor:
+    samples = torch.zeros(num_samples, n_stickers, one_hot_size, dtype=torch.long)
 
-    for _ in range(num_samples):
+    for i in range(num_samples):
         c = rc.Cube2x2()
         scramble = " ".join([random.choice(MOVES) for _ in range(scramble_length)])
-        print(scramble)
+        # print(scramble)
         c.do_moves(scramble)
-        samples.append(c.to_sticker_array())
+        c_array = c.to_sticker_array()
+
+        if mask_size > 0:
+            masks = random.sample(sorted(PIECE_MAP.keys()), mask_size)
+            mask = torch.tensor([PIECE_MAP[j] for j in masks]).flatten()
+            # print(mask)
+            # print(samples[i][mask])
+            samples[i][mask] = F.one_hot(torch.tensor(c_array)[mask], num_classes=one_hot_size)
+        else:
+            samples[i] = F.one_hot(torch.tensor(c_array), num_classes=one_hot_size)
 
     return samples
 
@@ -50,5 +63,6 @@ if __name__ == "__main__":
     parser.add_argument("-m", "--mask_size", type=int, help="Amount of pieces included in the mask")
     args = parser.parse_args()
 
-    if args.num_samples:
-        print(args.num_samples)
+    b = generate_batch(3, mask_size=3).flatten(start_dim=1, end_dim=-1)
+    print(b.shape)
+    print(f"Number of pieces in each sample: {torch.count_nonzero(torch.count_nonzero(b, dim=-1), dim=-1) / 3}")
