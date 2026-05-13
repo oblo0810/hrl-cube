@@ -1,7 +1,8 @@
 from rapidcube import rapidcube
 from torch import torch
 
-from hrl_cube.model import ResNetModel
+from hrl_cube.models.model import ResNetModel
+
 
 def test_model():
     deepcubea_model = ResNetModel(
@@ -23,6 +24,7 @@ def test_model():
 
     with torch.no_grad():
         print(deepcubea_model(t))
+
 
 def find_idxes():
     ALL = [
