@@ -1,5 +1,6 @@
 import argparse
 import random
+from typing import Tuple
 
 import rapidcube as rc
 import torch
@@ -69,7 +70,7 @@ def run_benchmark(iterations=10):
 
 
 def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: int = -1, n_stickers: int = 24,
-                        one_hot_size: int = 6) -> torch.Tensor:
+                        one_hot_size: int = 6) -> Tuple[torch.Tensor, torch.Tensor]:
     result = torch.zeros(num_samples, n_stickers, one_hot_size, dtype=torch.long)
 
     c_arrays = []
@@ -85,9 +86,6 @@ def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: 
 
         masks.append([PIECE_MAP[j] for j in random.sample(sorted(PIECE_MAP.keys()), mask_size)])
 
-    # print(c_arrays)
-    # print(masks)
-
     mask = torch.tensor(masks).flatten(start_dim=1, end_dim=-1)
     samples = torch.tensor(c_arrays)
 
@@ -96,7 +94,7 @@ def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: 
     bool_mask = torch.zeros(num_samples, n_stickers, dtype=torch.bool)
     bool_mask.scatter_(dim=1, index=mask, value=True)
 
-    return all_one_hot * bool_mask.unsqueeze(-1)
+    return all_one_hot * bool_mask.unsqueeze(-1), torch.full((1, num_samples), scramble_length)
 
 
 def generate_batch(num_samples: int, scramble_length: int = 10, mask_size: int = -1, n_stickers: int = 24,
