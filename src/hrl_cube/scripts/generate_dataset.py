@@ -46,45 +46,33 @@ def run_benchmark(iterations=10):
     for n in batch_sizes:
         print(f"\nTesting Batch Size: {n} (Averaged over {iterations} runs)")
 
-        # Benchmark Original
-        start_time = time.perf_counter()
-        for _ in range(iterations):
-            generate_batch(n, mask_size=mask_size)
-        original_time = (time.perf_counter() - start_time) / iterations
-
         # Benchmark Fast
         start_time = time.perf_counter()
         for _ in range(iterations):
             generate_batch_fast(n, mask_size=mask_size)
         fast_time = (time.perf_counter() - start_time) / iterations
 
-        print(f"  -> Original: {original_time:.5f} seconds")
         print(f"  -> Fast:     {fast_time:.5f} seconds")
-
-        if fast_time < original_time:
-            speedup = original_time / fast_time
-            print(f"  ✨ Fast version is {speedup:.2f}x faster!")
-        else:
-            speedup = fast_time / original_time
-            print(f"  🐢 Fast version is {speedup:.2f}x slower (overhead might be dominating at this size).")
 
 
 def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: int = -1, n_stickers: int = 24,
                         one_hot_size: int = 6) -> Tuple[torch.Tensor, torch.Tensor]:
-    result = torch.zeros(num_samples, n_stickers, one_hot_size, dtype=torch.long)
-
     c_arrays = []
+    s_arrays = []
     masks = []
 
     # Generate arrays
     for i in range(num_samples):
         c = rc.Cube2x2()
         scramble = " ".join([random.choice(MOVES) for _ in range(scramble_length)])
-        # print(scramble)
+
         c.do_moves(scramble)
         c_arrays.append(c.to_sticker_array())
+        s_arrays.append(rc.Cube2x2().to_sticker_array())
 
-        masks.append([PIECE_MAP[j] for j in random.sample(sorted(PIECE_MAP.keys()), mask_size)])
+        selected_pieces = random.sample(sorted(PIECE_MAP.keys()), mask_size)
+
+        masks.append([PIECE_MAP[j] for j in selected_pieces])
 
     mask = torch.tensor(masks).flatten(start_dim=1, end_dim=-1)
     samples = torch.tensor(c_arrays)
@@ -95,29 +83,6 @@ def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: 
     bool_mask.scatter_(dim=1, index=mask, value=True)
 
     return all_one_hot * bool_mask.unsqueeze(-1), torch.full((1, num_samples), scramble_length)
-
-
-def generate_batch(num_samples: int, scramble_length: int = 10, mask_size: int = -1, n_stickers: int = 24,
-                   one_hot_size: int = 6) -> torch.Tensor:
-    samples = torch.zeros(num_samples, n_stickers, one_hot_size, dtype=torch.long)
-
-    for i in range(num_samples):
-        c = rc.Cube2x2()
-        scramble = " ".join([random.choice(MOVES) for _ in range(scramble_length)])
-        # print(scramble)
-        c.do_moves(scramble)
-        c_array = c.to_sticker_array()
-
-        if mask_size > 0:
-            masks = random.sample(sorted(PIECE_MAP.keys()), mask_size)
-            mask = torch.tensor([PIECE_MAP[j] for j in masks]).flatten()
-            # print(mask)
-            # print(samples[i][mask])
-            samples[i][mask] = F.one_hot(torch.tensor(c_array)[mask], num_classes=one_hot_size)
-        else:
-            samples[i] = F.one_hot(torch.tensor(c_array), num_classes=one_hot_size)
-
-    return samples
 
 
 if __name__ == "__main__":
