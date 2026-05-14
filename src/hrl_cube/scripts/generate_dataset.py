@@ -94,19 +94,9 @@ if __name__ == "__main__":
 
     random.seed(1)
 
-    b = generate_batch(3, mask_size=3).flatten(start_dim=1, end_dim=-1)
-    print(b.shape)
-    print(
-        f"Number of pieces in each sample: {torch.count_nonzero(torch.count_nonzero(b.view(3, 24, 6), dim=-1), dim=-1) / 3}")
-    #
-    # c = generate_batch(1, mask_size=3)
-    # print(c.shape)
-
     bf = generate_batch_fast(3, mask_size=3).flatten(start_dim=1, end_dim=-1)
     print(bf.shape)
     print(
         f"Number of pieces in each sample: {torch.count_nonzero(torch.count_nonzero(b.view(3, 24, 6), dim=-1), dim=-1) / 3}")
-    #
-    print(b.shape == bf.shape)
-
+    
     run_benchmark(iterations=100)
