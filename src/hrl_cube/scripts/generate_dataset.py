@@ -2,6 +2,8 @@ import argparse
 import random
 from typing import Tuple
 
+import matplotlib.pyplot as plt
+
 import rapidcube as rc
 import torch
 import torch.nn.functional as F
@@ -53,6 +55,31 @@ def run_benchmark(iterations=10):
         fast_time = (time.perf_counter() - start_time) / iterations
 
         print(f"  -> Fast:     {fast_time:.5f} seconds")
+
+
+def plot_distribution(tensor: torch.Tensor, m: int):
+    """Plots a histogram of the tensor values."""
+    # Convert the tensor to a numpy array for plotting
+    data = tensor.cpu().numpy()
+
+    # Create bins for each integer from 0 to m.
+    # range(m + 2) and align='left' ensures the bars center directly over the integers.
+    plt.hist(data, bins=range(m + 2), align='left', rwidth=0.8)
+
+    # Minimal formatting
+    plt.xticks(range(m + 1))
+    plt.xlabel('Tensor Values')
+    plt.ylabel('Frequency')
+    plt.title(f'Tensor Distribution (m={m})')
+    plt.show()
+
+
+def generate_scramble_length_distribution(m: int, std: float, n_samples: int) -> torch.Tensor:
+    offsets = torch.abs(torch.normal(mean=0, std=std, size=(n_samples,)))
+    tensor = (m + 1) - offsets
+    tensor = torch.round(tensor)
+    tensor = torch.clamp(tensor, min=0, max=m)
+    return tensor.to(torch.int)
 
 
 def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: int = -1, n_stickers: int = 24,
@@ -114,27 +141,30 @@ if __name__ == "__main__":
 
     random.seed(1)
 
-    bf = generate_batch_fast(1, mask_size=3)[0].flatten(start_dim=1, end_dim=-1)
-    print(bf.shape)
-    print(
-        f"Number of pieces in each sample: {torch.count_nonzero(torch.count_nonzero(bf.view(1, 48, 6), dim=-1), dim=-1) / 3}")
+    generate_scramble_length_distribution(3, 0.5, 5)
+    plot_distribution(generate_scramble_length_distribution(5, 5 / 3, 1000), 10)
 
-    # run_benchmark(iterations=100)
-
-    random.seed(1)
-
-    # Generate 1 sample with 3 pieces masked
-    batch_data, _ = generate_batch_fast(1, mask_size=3)
-
-    # Shape is [1, 48, 6]
-    print(f"Total Output Shape: {batch_data.shape}")
-
-    # Let's split it to verify the logic!
-    scrambled_half = batch_data[:, :24, :]
-    solved_half = batch_data[:, 24:, :]
-
-    scrambled_count = torch.count_nonzero(torch.count_nonzero(scrambled_half, dim=-1), dim=-1) / 3
-    solved_count = torch.count_nonzero(torch.count_nonzero(solved_half, dim=-1), dim=-1) / 3
-
-    print(f"Masked pieces in Scrambled Half: {scrambled_count.item()}")  # Should be 3.0
-    print(f"Masked pieces in Solved Half:    {solved_count.item()}")  # Should be 3.0
+    # bf = generate_batch_fast(1, mask_size=3)[0].flatten(start_dim=1, end_dim=-1)
+    # print(bf.shape)
+    # print(
+    #     f"Number of pieces in each sample: {torch.count_nonzero(torch.count_nonzero(bf.view(1, 48, 6), dim=-1), dim=-1) / 3}")
+    #
+    # # run_benchmark(iterations=100)
+    #
+    # random.seed(1)
+    #
+    # # Generate 1 sample with 3 pieces masked
+    # batch_data, _ = generate_batch_fast(1, mask_size=3)
+    #
+    # # Shape is [1, 48, 6]
+    # print(f"Total Output Shape: {batch_data.shape}")
+    #
+    # # Let's split it to verify the logic!
+    # scrambled_half = batch_data[:, :24, :]
+    # solved_half = batch_data[:, 24:, :]
+    #
+    # scrambled_count = torch.count_nonzero(torch.count_nonzero(scrambled_half, dim=-1), dim=-1) / 3
+    # solved_count = torch.count_nonzero(torch.count_nonzero(solved_half, dim=-1), dim=-1) / 3
+    #
+    # print(f"Masked pieces in Scrambled Half: {scrambled_count.item()}")  # Should be 3.0
+    # print(f"Masked pieces in Solved Half:    {solved_count.item()}")  # Should be 3.0

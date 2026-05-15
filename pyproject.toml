@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "matplotlib>=3.10.9",
     "numpy>=2.4.4",
     "rapidcube>=0.1.4",
     "torch>=2.11.0",
