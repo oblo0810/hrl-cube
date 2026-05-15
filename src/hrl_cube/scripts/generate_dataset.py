@@ -59,14 +59,9 @@ def run_benchmark(iterations=10):
 
 def plot_distribution(tensor: torch.Tensor, m: int):
     """Plots a histogram of the tensor values."""
-    # Convert the tensor to a numpy array for plotting
     data = tensor.cpu().numpy()
-
-    # Create bins for each integer from 0 to m.
-    # range(m + 2) and align='left' ensures the bars center directly over the integers.
     plt.hist(data, bins=range(m + 2), align='left', rwidth=0.8)
 
-    # Minimal formatting
     plt.xticks(range(m + 1))
     plt.xlabel('Tensor Values')
     plt.ylabel('Frequency')
@@ -75,6 +70,7 @@ def plot_distribution(tensor: torch.Tensor, m: int):
 
 
 def generate_scramble_length_distribution(m: int, std: float, n_samples: int) -> torch.Tensor:
+    # Might be m and m/3 for optimal results. needs further testing.
     offsets = torch.abs(torch.normal(mean=0, std=std, size=(n_samples,)))
     tensor = (m + 1) - offsets
     tensor = torch.round(tensor)
