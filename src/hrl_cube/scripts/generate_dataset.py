@@ -83,10 +83,16 @@ def generate_length_distribution_uniform(m: int, n_samples: int) -> torch.Tensor
     return torch.randint(low=1, high=m + 1, size=(n_samples,))
 
 
+# Sort the keys once so we don't do it 10,000 times
+AVAILABLE_PIECES = sorted(PIECE_MAP.keys())
+
+# Create the solved cube array exactly once
+SOLVED_CUBE_ARRAY = rc.Cube2x2().to_sticker_array()
+
+
 def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: int = -1,
                         n_stickers: int = 24, one_hot_size: int = 6,
                         distribute_sl: bool = True, distribute_ms: bool = True) -> tuple[torch.Tensor, torch.Tensor]:
-    # Safely handle the default -1 mask_size
     if mask_size == -1:
         mask_size = len(PIECE_MAP)
 
@@ -101,40 +107,34 @@ def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: 
         mask_sizes = torch.full(size=(num_samples,), fill_value=mask_size)
 
     c_arrays = []
-
     bool_mask = torch.zeros(num_samples, n_stickers * 2, dtype=torch.bool)
 
     # Generate arrays
     for i in range(num_samples):
         sl = int(scramble_lengths[i].item())
         ms = int(mask_sizes[i].item())
-
         ms = min(ms, len(PIECE_MAP))
 
         # Scrambled Cube
         c = rc.Cube2x2()
 
-        # Generate and apply scramble
+        # Generate and apply scramble using the faster random.choices
         if sl > 0:
-            scramble = " ".join([random.choice(MOVES) for _ in range(sl)])
+            scramble = " ".join(random.choices(MOVES, k=sl))
             c.do_moves(scramble)
 
+        # Convert to list and extend with the PRE-CALCULATED solved array
         cube = c.to_sticker_array()
-
-        # Solved Cube appended
-        s = rc.Cube2x2()
-        cube.extend(s.to_sticker_array())
+        cube.extend(SOLVED_CUBE_ARRAY)
         c_arrays.append(cube)
 
-        # Generate masks dynamically
-        selected_pieces = random.sample(sorted(PIECE_MAP.keys()), ms)
+        # Generate masks dynamically using the PRE-SORTED keys
+        selected_pieces = random.sample(AVAILABLE_PIECES, ms)
         c_corners = [idx for idx, _ in c.get_corners()]
 
         for j in selected_pieces:
-            # 1. Masking the original scrambled piece
             bool_mask[i, PIECE_MAP[j]] = True
 
-            # 2. Masking the corresponding solved piece offset by n_stickers
             solved_stickers = [p + n_stickers for p in PIECE_MAP[c_corners[j]]]
             bool_mask[i, solved_stickers] = True
 
