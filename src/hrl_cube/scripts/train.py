@@ -144,12 +144,12 @@ def train():
                 train_dataset.scramble_length = 1
                 train_dataset.increase_difficulty(scramble_step=0, mask_step=1)
     except KeyboardInterrupt:
-        save_final_model(model)
-    finally:
-        # ==========================
-        #   SAVE AT THE VERY END
-        # ==========================
-        save_final_model(model)
+        pass
+
+    # ==========================
+    #   SAVE AT THE VERY END
+    # ==========================
+    save_final_model(model)
 
 
 if __name__ == "__main__":

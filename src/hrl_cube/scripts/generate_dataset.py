@@ -79,6 +79,10 @@ def generate_length_distribution(m: int, std: float, n_samples: int) -> torch.Te
     return tensor.to(torch.int)
 
 
+def generate_length_distribution_uniform(m: int, n_samples: int) -> torch.Tensor:
+    return torch.randint(low=1, high=m + 1, size=(n_samples,))
+
+
 def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: int = -1,
                         n_stickers: int = 24, one_hot_size: int = 6,
                         distribute_sl: bool = True, distribute_ms: bool = True) -> tuple[torch.Tensor, torch.Tensor]:
@@ -87,13 +91,12 @@ def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: 
         mask_size = len(PIECE_MAP)
 
     if distribute_sl:
-        scramble_lengths = generate_length_distribution(m=scramble_length, std=scramble_length / 3,
-                                                        n_samples=num_samples)
+        scramble_lengths = generate_length_distribution_uniform(m=scramble_length, n_samples=num_samples)
     else:
         scramble_lengths = torch.full(size=(num_samples,), fill_value=scramble_length)
 
     if distribute_ms:
-        mask_sizes = generate_length_distribution(m=mask_size, std=mask_size / 3, n_samples=num_samples)
+        mask_sizes = generate_length_distribution_uniform(m=mask_size, n_samples=num_samples)
     else:
         mask_sizes = torch.full(size=(num_samples,), fill_value=mask_size)
 
@@ -150,8 +153,8 @@ if __name__ == "__main__":
 
     random.seed(1)
 
-    generate_length_distribution(3, 0.5, 5)
-    plot_distribution(generate_length_distribution(3, 3 / 3, 10000), 10)
+    generate_length_distribution(10, 0.5, 5)
+    plot_distribution(generate_length_distribution_uniform(10, 10000), 10)
 
     bf = generate_batch_fast(1, mask_size=3)[0].flatten(start_dim=1, end_dim=-1)
     print(bf.shape)

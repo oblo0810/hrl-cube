@@ -9,7 +9,7 @@ class ResNetBlock(nn.Module):
     def __init__(self, dim: int, batch_norm: bool):
         super().__init__()
 
-        layers = [nn.Linear(dim, dim)]
+        layers: list[nn.Module] = [nn.Linear(dim, dim)]
         if batch_norm:
             layers.append(nn.BatchNorm1d(dim))
 
