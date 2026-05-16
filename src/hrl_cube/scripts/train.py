@@ -6,26 +6,21 @@ from torch.utils.data import DataLoader
 from hrl_cube.models.model import ResNetModel
 from hrl_cube.data.dataset import CubeCurriculumDataset
 
-N_EPOCHS = 1
-BATCHES_PER_EPOCH = 128
-BATCH_SIZE = 10_000
+# Tweaked Hyperparameters for better CPU/GPU balance
+BATCHES_PER_EPOCH = 500  # More weight updates per curriculum step!
+BATCH_SIZE = 2048  # Small enough for Python to generate quickly
 
 MAX_MASK_SIZE = 8
 MAX_SCRAMBLE_LENGTH = 11
 
 
 def save_final_model(model: torch.nn.Module, base_dir: str = "saved_models"):
-    """
-    Saves the model's state dictionary to a folder named with the current date/time.
-    """
-    # Create a folder name with the current date and time (e.g., 2026-05-16_16-05-09)
+    # Create a folder name with the current date and time
     run_timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     save_dir = os.path.join(base_dir, run_timestamp)
     os.makedirs(save_dir, exist_ok=True)
-
     save_path = os.path.join(save_dir, "model_final.pt")
 
-    # Save the model
     torch.save(model.state_dict(), save_path)
     print(f"\n✅ Training Complete! Final model saved to: {save_path}")
 
@@ -37,22 +32,19 @@ def train():
     model = ResNetModel(
         state_dim=48,
         one_hot_depth=6,
-        h1_dim=5000,
-        resnet_dim=1000,
-        num_resnet_blocks=4,
+        h1_dim=1024,
+        resnet_dim=256,
+        num_resnet_blocks=2,
         out_dim=1,
         batch_norm=True
     )
 
-    # ==========================
-    #      SETUP DATALOADERS
-    # ==========================
-
-    # 1. Training Set (Curriculum Learning)
+    # 1. Training Set
     train_dataset = CubeCurriculumDataset(batches_per_epoch=BATCHES_PER_EPOCH, batch_size=BATCH_SIZE)
+    # Hint: If it's still slow, try setting num_workers=2 or 4 here to generate data on multiple CPU cores
     train_dataloader = DataLoader(train_dataset, batch_size=None)
 
-    # 2. Test Sets (Lengths 1 to 8)
+    # 2. Test Sets
     test_dataloaders = {}
     for sl in range(1, 9):
         test_dataset = CubeCurriculumDataset(
@@ -65,90 +57,82 @@ def train():
 
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
     loss_fn = torch.nn.MSELoss()
-
-    n_epochs = N_EPOCHS
     model.to(device)
+
     try:
-        for epoch in range(n_epochs):
-            for _ in range(MAX_SCRAMBLE_LENGTH):
-                for _ in range(MAX_MASK_SIZE):
+        # ==========================
+        #    NEW CURRICULUM LOGIC
+        # ==========================
+        # Outer loop: Start with 1 piece visible, then 2, then 3...
+        for current_mask in range(1, MAX_MASK_SIZE + 1):
 
-                    current_scramble = train_dataset.scramble_length
-                    current_mask = train_dataset.mask_size
+            # Inner loop: Start with 1 move scrambles, then 2, then 3...
+            for current_scramble in range(1, MAX_SCRAMBLE_LENGTH + 1):
 
-                    # ==========================
-                    #        TRAINING PHASE
-                    # ==========================
-                    model.train()
-                    train_loss = 0.0
+                # Explicitly set the difficulty for this phase!
+                train_dataset.scramble_length = current_scramble
+                train_dataset.mask_size = current_mask
 
-                    for batch_idx, batch in enumerate(train_dataloader):
-                        data_batch, label_batch = batch
+                # --- TRAINING PHASE ---
+                model.train()
+                train_loss = 0.0
 
-                        data_batch = data_batch.to(device, dtype=torch.float32)
-                        label_batch = label_batch.to(device, dtype=torch.float32).view(-1, 1)
+                for batch_idx, batch in enumerate(train_dataloader):
+                    data_batch, label_batch = batch
 
-                        optimizer.zero_grad()
-                        output = model(data_batch)
-                        loss = loss_fn(output, label_batch)
+                    data_batch = data_batch.to(device, dtype=torch.float32)
+                    label_batch = label_batch.to(device, dtype=torch.float32).view(-1, 1)
 
-                        loss.backward()
-                        optimizer.step()
+                    optimizer.zero_grad()
+                    output = model(data_batch)
+                    loss = loss_fn(output, label_batch)
 
-                        train_loss += loss.item()
+                    loss.backward()
+                    optimizer.step()
 
-                    avg_train_loss = train_loss / train_dataset.batches_per_epoch
+                    train_loss += loss.item()
 
-                    # ==========================
-                    #      EVALUATION PHASE
-                    # ==========================
-                    model.eval()
+                avg_train_loss = train_loss / train_dataset.batches_per_epoch
 
-                    print(f"\nEpoch {epoch + 1}/{n_epochs} | Scramble: {current_scramble} | Mask: {current_mask}")
-                    print(f"  -> Train Loss: {avg_train_loss:.4f}")
-                    print("  -> Evaluation Results:")
+                # --- EVALUATION PHASE ---
+                model.eval()
 
-                    with torch.no_grad():
-                        for sl in range(1, 9):
-                            val_loss = 0.0
-                            correct_predictions = 0
-                            total_predictions = 0
+                print(
+                    f"\nMask Size: {current_mask}/{MAX_MASK_SIZE} | Scramble: {current_scramble}/{MAX_SCRAMBLE_LENGTH}")
+                print(f"  -> Train Loss: {avg_train_loss:.4f}")
+                print("  -> Evaluation Results:")
 
-                            loader = test_dataloaders[sl]
+                with torch.no_grad():
+                    for sl in range(1, 9):
+                        val_loss = 0.0
+                        correct_predictions = 0
+                        total_predictions = 0
 
-                            for batch in loader:
-                                data_batch, label_batch = batch
+                        loader = test_dataloaders[sl]
 
-                                data_batch = data_batch.to(device, dtype=torch.float32)
-                                label_batch = label_batch.to(device, dtype=torch.float32).view(-1, 1)
+                        for batch in loader:
+                            data_batch, label_batch = batch
+                            data_batch = data_batch.to(device, dtype=torch.float32)
+                            label_batch = label_batch.to(device, dtype=torch.float32).view(-1, 1)
 
-                                output = model(data_batch)
-                                loss = loss_fn(output, label_batch)
-                                val_loss += loss.item()
+                            output = model(data_batch)
+                            loss = loss_fn(output, label_batch)
+                            val_loss += loss.item()
 
-                                rounded_preds = torch.round(output)
-                                correct_predictions += (rounded_preds == label_batch).sum().item()
-                                total_predictions += label_batch.size(0)
+                            rounded_preds = torch.round(output)
+                            correct_predictions += (rounded_preds == label_batch).sum().item()
+                            total_predictions += label_batch.size(0)
 
-                            avg_val_loss = val_loss / loader.dataset.batches_per_epoch
-                            accuracy = (correct_predictions / total_predictions) * 100
+                        avg_val_loss = val_loss / loader.dataset.batches_per_epoch
+                        accuracy = (correct_predictions / total_predictions) * 100
 
-                            print(f"     [Scramble Length {sl}] Loss: {avg_val_loss:.4f} | Accuracy: {accuracy:.2f}%")
+                        print(f"     [Scramble Length {sl}] Loss: {avg_val_loss:.4f} | Accuracy: {accuracy:.2f}%")
+                print("-" * 50)
 
-                    print("-" * 50)
-
-                    # Update curriculum difficulty for the next training pass
-                    train_dataset.increase_difficulty(scramble_step=1, mask_step=0)
-
-                # Reset scramble and increase mask size
-                train_dataset.scramble_length = 1
-                train_dataset.increase_difficulty(scramble_step=0, mask_step=1)
     except KeyboardInterrupt:
-        pass
+        print("\nTraining interrupted by user. Saving current model state...")
 
-    # ==========================
-    #   SAVE AT THE VERY END
-    # ==========================
+    # Save model
     save_final_model(model)
 
 
