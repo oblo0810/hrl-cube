@@ -29,14 +29,14 @@ class ResNetBlock(nn.Module):
 
 class ResNetModel(nn.Module):
     def __init__(
-        self,
-        state_dim: int,
-        one_hot_depth: int,
-        h1_dim: int,
-        resnet_dim: int,
-        num_resnet_blocks: int,
-        out_dim: int,
-        batch_norm: bool,
+            self,
+            state_dim: int,
+            one_hot_depth: int,
+            h1_dim: int,
+            resnet_dim: int,
+            num_resnet_blocks: int,
+            out_dim: int,
+            batch_norm: bool,
     ):
         super().__init__()
         self.one_hot_depth = one_hot_depth
@@ -50,7 +50,7 @@ class ResNetModel(nn.Module):
         )
 
         # 2. Build initial layers using nn.Sequential
-        initial_layers = [nn.Linear(in_features, h1_dim)]
+        initial_layers: list[nn.Module] = [nn.Linear(in_features, h1_dim)]
         if batch_norm:
             initial_layers.append(nn.BatchNorm1d(h1_dim))
         initial_layers.append(nn.ReLU())
@@ -74,16 +74,26 @@ class ResNetModel(nn.Module):
     def forward(self, states_nnet: torch.Tensor) -> torch.Tensor:
         x = states_nnet
 
-        # Preprocess input
-        if self.one_hot_depth > 0:
-            x = F.one_hot(x.long(), self.one_hot_depth).float()
-            print(x.shape)
+        # --- Dynamic Preprocessing ---
+
+        if x.dim() == 3:
+            # SCENARIO A: Data is already one-hot encoded (from Curriculum Dataset)
+            # Shape is [Batch, 48, 6] -> We just need to cast to float and flatten
+            x = x.float()
             x = torch.flatten(x, start_dim=1)
-            print(x.shape)
+
+        elif self.one_hot_depth > 0:
+            # SCENARIO B: Data is raw integers (from standard inference later)
+            # Shape is [Batch, 48] -> We need to one-hot encode, then flatten
+            x = F.one_hot(x.long(), self.one_hot_depth).float()
+            x = torch.flatten(x, start_dim=1)
+
         else:
+            # SCENARIO C: Continuous state inputs (no one-hot needed)
             x = x.float()
 
-        # Clean, linear forward pass
+        # --- Forward Pass ---
+
         x = self.input_net(x)
         x = self.blocks(x)
         x = self.fc_out(x)

@@ -13,12 +13,12 @@ class CubeCurriculumDataset(IterableDataset):
 
     def __iter__(self):
         for _ in range(self.batches_per_epoch):
-            batch = generate_batch_fast(
+            data_batch, label_batch = generate_batch_fast(
                 num_samples=self.batch_size,
                 scramble_length=self.scramble_length,
                 mask_size=self.mask_size,
             )
-            yield batch
+            yield data_batch, label_batch
 
     def increase_difficulty(self, scramble_step=1, mask_step=1,
                             max_scramble=20, max_mask=8):
