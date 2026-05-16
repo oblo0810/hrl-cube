@@ -42,7 +42,7 @@ def train():
     # 1. Training Set
     train_dataset = CubeCurriculumDataset(batches_per_epoch=BATCHES_PER_EPOCH, batch_size=BATCH_SIZE)
     # Hint: If it's still slow, try setting num_workers=2 or 4 here to generate data on multiple CPU cores
-    train_dataloader = DataLoader(train_dataset, batch_size=None)
+    train_dataloader = DataLoader(train_dataset, batch_size=None, num_workers=4, prefetch_factor=2)
 
     # 2. Test Sets
     test_dataloaders = {}
