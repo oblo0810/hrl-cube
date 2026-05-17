@@ -4,6 +4,7 @@ import torch
 from torch.utils.data import DataLoader
 import numpy as np
 import random
+from tqdm import tqdm
 
 from hrl_cube.models.model import ResNetModel
 from hrl_cube.data.dataset import CubeCurriculumDataset
@@ -32,14 +33,23 @@ def seed_worker(worker_id):
     np.random.seed(worker_seed)
 
 
-def run_training_epoch(model, train_dataloader, test_dataloaders, optimizer, loss_fn, device, phase_name):
-    """A helper function to run one full pass of training and evaluation to keep the code clean."""
+from tqdm import tqdm
+import torch
 
-    # --- TRAINING PHASE ---
+
+def run_training_epoch(model, train_dataloader, test_dataloaders, optimizer, loss_fn, device, phase_name):
+    """A helper function to run one full pass of training and evaluation."""
+
+    # ==========================
+    #      TRAINING PHASE
+    # ==========================
     model.train()
     train_loss = 0.0
 
-    for batch_idx, batch in enumerate(train_dataloader):
+    # Wrap ONLY the training dataloader with tqdm
+    progress_bar = tqdm(train_dataloader, desc=f"🏋️ Training {phase_name}", leave=False)
+
+    for batch_idx, batch in enumerate(progress_bar):
         data_batch, label_batch = batch
         data_batch = data_batch.to(device, dtype=torch.float32)
         label_batch = label_batch.to(device, dtype=torch.float32).view(-1, 1)
@@ -50,17 +60,25 @@ def run_training_epoch(model, train_dataloader, test_dataloaders, optimizer, los
 
         loss.backward()
         optimizer.step()
+
         train_loss += loss.item()
+
+        # Calculate running average loss and update the progress bar text
+        running_loss = train_loss / (batch_idx + 1)
+        progress_bar.set_postfix({'loss': f"{running_loss:.4f}"})
 
     avg_train_loss = train_loss / train_dataloader.dataset.batches_per_epoch
 
-    # --- EVALUATION PHASE ---
+    # ==========================
+    #     EVALUATION PHASE
+    # ==========================
     model.eval()
     print(f"\n{phase_name}")
     print(f"  -> Train Loss: {avg_train_loss:.4f}")
     print("  -> Evaluation Results:")
 
     with torch.no_grad():
+        # Standard loop for evaluation (No tqdm)
         for sl in range(1, 9):
             val_loss = 0.0
             correct_predictions = 0
@@ -83,7 +101,9 @@ def run_training_epoch(model, train_dataloader, test_dataloaders, optimizer, los
             avg_val_loss = val_loss / loader.dataset.batches_per_epoch
             accuracy = (correct_predictions / total_predictions) * 100
 
+            # Back to standard print since the progress bar is gone
             print(f"     [Scramble Length {sl}] Loss: {avg_val_loss:.4f} | Accuracy: {accuracy:.2f}%")
+
     print("-" * 50)
 
 

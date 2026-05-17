@@ -12,6 +12,7 @@ dependencies = [
     "numpy>=2.4.4",
     "rapidcube>=0.1.4",
     "torch>=2.11.0",
+    "tqdm>=4.67.3",
 ]
 
 [build-system]
