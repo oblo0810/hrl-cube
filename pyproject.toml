@@ -3,16 +3,14 @@ name = "hrl-cube"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "oblo0810", email = "oleboelling@pm.me" }
-]
+authors = [{ name = "oblo0810", email = "oleboelling@pm.me" }]
 requires-python = ">=3.14"
 dependencies = [
-    "matplotlib>=3.10.9",
-    "numpy>=2.4.4",
-    "rapidcube>=0.1.4",
-    "torch>=2.11.0",
-    "tqdm>=4.67.3",
+  "matplotlib>=3.10.9",
+  "numpy>=2.4.4",
+  "rapidcube>=0.1.4",
+  "torch>=2.11.0",
+  "tqdm>=4.67.3",
 ]
 
 [build-system]
