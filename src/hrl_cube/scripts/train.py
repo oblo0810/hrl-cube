@@ -1,13 +1,14 @@
 import os
+import random
 from datetime import datetime
+
+import numpy as np
 import torch
 from torch.utils.data import DataLoader
-import numpy as np
-import random
 from tqdm import tqdm
 
-from hrl_cube.models.model import ResNetModel
 from hrl_cube.data.dataset import CubeCurriculumDataset
+from hrl_cube.models.model import ResNetModel
 
 # Hyperparameters
 BATCHES_PER_EPOCH = 500
@@ -28,16 +29,18 @@ def save_final_model(model: torch.nn.Module, base_dir: str = "saved_models"):
 
 
 def seed_worker(worker_id):
-    worker_seed = torch.initial_seed() % 2 ** 32
+    worker_seed = torch.initial_seed() % 2**32
     random.seed(worker_seed)
     np.random.seed(worker_seed)
 
 
-from tqdm import tqdm
 import torch
+from tqdm import tqdm
 
 
-def run_training_epoch(model, train_dataloader, test_dataloaders, optimizer, loss_fn, device, phase_name):
+def run_training_epoch(
+    model, train_dataloader, test_dataloaders, optimizer, loss_fn, device, phase_name
+):
     """A helper function to run one full pass of training and evaluation."""
 
     # ==========================
@@ -65,7 +68,7 @@ def run_training_epoch(model, train_dataloader, test_dataloaders, optimizer, los
 
         # Calculate running average loss and update the progress bar text
         running_loss = train_loss / (batch_idx + 1)
-        progress_bar.set_postfix({'loss': f"{running_loss:.4f}"})
+        progress_bar.set_postfix({"loss": f"{running_loss:.4f}"})
 
     avg_train_loss = train_loss / train_dataloader.dataset.batches_per_epoch
 
@@ -102,7 +105,9 @@ def run_training_epoch(model, train_dataloader, test_dataloaders, optimizer, los
             accuracy = (correct_predictions / total_predictions) * 100
 
             # Back to standard print since the progress bar is gone
-            print(f"     [Scramble Length {sl}] Loss: {avg_val_loss:.4f} | Accuracy: {accuracy:.2f}%")
+            print(
+                f"     [Scramble Length {sl}] Loss: {avg_val_loss:.4f} | Accuracy: {accuracy:.2f}%"
+            )
 
     print("-" * 50)
 
@@ -118,10 +123,12 @@ def train():
         resnet_dim=256,
         num_resnet_blocks=2,
         out_dim=1,
-        batch_norm=True
+        batch_norm=True,
     ).to(device)
 
-    train_dataset = CubeCurriculumDataset(batches_per_epoch=BATCHES_PER_EPOCH, batch_size=BATCH_SIZE)
+    train_dataset = CubeCurriculumDataset(
+        batches_per_epoch=BATCHES_PER_EPOCH, batch_size=BATCH_SIZE
+    )
 
     g = torch.Generator()
     g.manual_seed(42)
@@ -131,15 +138,19 @@ def train():
         num_workers=4,
         prefetch_factor=2,
         worker_init_fn=seed_worker,
-        generator=g
+        generator=g,
     )
 
     test_dataloaders = {}
     for sl in range(1, 9):
         # We test with MAX_MASK_SIZE because if it can solve a scramble with all pieces,
         # the smaller masks are mathematically easier subsets.
-        test_dataset = CubeCurriculumDataset(batches_per_epoch=5, batch_size=1000, start_scramble=sl,
-                                             start_mask=MAX_MASK_SIZE)
+        test_dataset = CubeCurriculumDataset(
+            batches_per_epoch=5,
+            batch_size=1000,
+            start_scramble=sl,
+            start_mask=MAX_MASK_SIZE,
+        )
         test_dataloaders[sl] = DataLoader(test_dataset, batch_size=None)
 
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
@@ -157,7 +168,15 @@ def train():
                 train_dataset.mask_size = current_mask
 
                 phase_title = f"[WARM-UP] Mask: {current_mask}/{MAX_MASK_SIZE} | Scramble: {current_scramble}/{MAX_SCRAMBLE_LENGTH}"
-                run_training_epoch(model, train_dataloader, test_dataloaders, optimizer, loss_fn, device, phase_title)
+                run_training_epoch(
+                    model,
+                    train_dataloader,
+                    test_dataloaders,
+                    optimizer,
+                    loss_fn,
+                    device,
+                    phase_title,
+                )
 
         # ==========================================
         #  PHASE 2: ENDGAME GENERALIZATION
@@ -169,8 +188,18 @@ def train():
         train_dataset.mask_size = MAX_MASK_SIZE
 
         for epoch in range(1, ENDGAME_EPOCHS + 1):
-            phase_title = f"[ENDGAME MASTERY] Epoch: {epoch}/{ENDGAME_EPOCHS} (Fully Mixed Data)"
-            run_training_epoch(model, train_dataloader, test_dataloaders, optimizer, loss_fn, device, phase_title)
+            phase_title = (
+                f"[ENDGAME MASTERY] Epoch: {epoch}/{ENDGAME_EPOCHS} (Fully Mixed Data)"
+            )
+            run_training_epoch(
+                model,
+                train_dataloader,
+                test_dataloaders,
+                optimizer,
+                loss_fn,
+                device,
+                phase_title,
+            )
 
     except KeyboardInterrupt:
         print("\nTraining interrupted by user. Saving current model state...")

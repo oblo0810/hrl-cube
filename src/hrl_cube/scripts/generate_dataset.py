@@ -1,26 +1,13 @@
 import argparse
 import random
+import time
 
 import matplotlib.pyplot as plt
-
 import rapidcube as rc
 import torch
 import torch.nn.functional as F
 
-MOVES = (
-    "R",
-    "R'",
-    "L",
-    "L'",
-    "F",
-    "F'",
-    "B",
-    "B'",
-    "U",
-    "U'",
-    "D",
-    "D'"
-)
+MOVES = ("R", "R'", "L", "L'", "F", "F'", "B", "B'", "U", "U'", "D", "D'")
 
 PIECE_MAP = {
     0: [0, 16, 21],
@@ -30,10 +17,8 @@ PIECE_MAP = {
     4: [14, 18, 23],
     5: [7, 15, 22],
     6: [6, 11, 13],
-    7: [10, 12, 19]
+    7: [10, 12, 19],
 }
-
-import time
 
 
 def run_benchmark(iterations=10):
@@ -59,12 +44,12 @@ def run_benchmark(iterations=10):
 def plot_distribution(tensor: torch.Tensor, m: int):
     """Plots a histogram of the tensor values."""
     data = tensor.cpu().numpy()
-    plt.hist(data, bins=range(m + 2), align='left', rwidth=0.8)
+    plt.hist(data, bins=range(m + 2), align="left", rwidth=0.8)
 
     plt.xticks(range(m + 1))
-    plt.xlabel('Tensor Values')
-    plt.ylabel('Frequency')
-    plt.title(f'Tensor Distribution (m={m})')
+    plt.xlabel("Tensor Values")
+    plt.ylabel("Frequency")
+    plt.title(f"Tensor Distribution (m={m})")
     plt.show()
 
 
@@ -90,19 +75,29 @@ AVAILABLE_PIECES = sorted(PIECE_MAP.keys())
 SOLVED_CUBE_ARRAY = rc.Cube2x2().to_sticker_array()
 
 
-def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: int = -1,
-                        n_stickers: int = 24, one_hot_size: int = 6,
-                        distribute_sl: bool = True, distribute_ms: bool = True) -> tuple[torch.Tensor, torch.Tensor]:
+def generate_batch_fast(
+    num_samples: int,
+    scramble_length: int = 10,
+    mask_size: int = -1,
+    n_stickers: int = 24,
+    one_hot_size: int = 6,
+    distribute_sl: bool = True,
+    distribute_ms: bool = True,
+) -> tuple[torch.Tensor, torch.Tensor]:
     if mask_size == -1:
         mask_size = len(PIECE_MAP)
 
     if distribute_sl:
-        scramble_lengths = generate_length_distribution_uniform(m=scramble_length, n_samples=num_samples)
+        scramble_lengths = generate_length_distribution_uniform(
+            m=scramble_length, n_samples=num_samples
+        )
     else:
         scramble_lengths = torch.full(size=(num_samples,), fill_value=scramble_length)
 
     if distribute_ms:
-        mask_sizes = generate_length_distribution_uniform(m=mask_size, n_samples=num_samples)
+        mask_sizes = generate_length_distribution_uniform(
+            m=mask_size, n_samples=num_samples
+        )
     else:
         mask_sizes = torch.full(size=(num_samples,), fill_value=mask_size)
 
@@ -146,9 +141,15 @@ def generate_batch_fast(num_samples: int, scramble_length: int = 10, mask_size: 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("-n", "--num_samples", type=int, help="Number of samples to generate")
-    parser.add_argument("-s", "--scramble_length", type=int, help="Length of the scrambles")
-    parser.add_argument("-m", "--mask_size", type=int, help="Amount of pieces included in the mask")
+    parser.add_argument(
+        "-n", "--num_samples", type=int, help="Number of samples to generate"
+    )
+    parser.add_argument(
+        "-s", "--scramble_length", type=int, help="Length of the scrambles"
+    )
+    parser.add_argument(
+        "-m", "--mask_size", type=int, help="Amount of pieces included in the mask"
+    )
     args = parser.parse_args()
 
     random.seed(1)
@@ -159,7 +160,8 @@ if __name__ == "__main__":
     bf = generate_batch_fast(1, mask_size=3)[0].flatten(start_dim=1, end_dim=-1)
     print(bf.shape)
     print(
-        f"Number of pieces in each sample: {torch.count_nonzero(torch.count_nonzero(bf.view(1, 48, 6), dim=-1), dim=-1) / 3}")
+        f"Number of pieces in each sample: {torch.count_nonzero(torch.count_nonzero(bf.view(1, 48, 6), dim=-1), dim=-1) / 3}"
+    )
 
     # run_benchmark(iterations=100)
 
@@ -175,8 +177,12 @@ if __name__ == "__main__":
     scrambled_half = batch_data[:, :24, :]
     solved_half = batch_data[:, 24:, :]
 
-    scrambled_count = torch.count_nonzero(torch.count_nonzero(scrambled_half, dim=-1), dim=-1) / 3
-    solved_count = torch.count_nonzero(torch.count_nonzero(solved_half, dim=-1), dim=-1) / 3
+    scrambled_count = (
+        torch.count_nonzero(torch.count_nonzero(scrambled_half, dim=-1), dim=-1) / 3
+    )
+    solved_count = (
+        torch.count_nonzero(torch.count_nonzero(solved_half, dim=-1), dim=-1) / 3
+    )
 
     print(f"Masked pieces in Scrambled Half: {scrambled_count.item()}")  # Should be 3.0
     print(f"Masked pieces in Solved Half:    {solved_count.item()}")  # Should be 3.0
