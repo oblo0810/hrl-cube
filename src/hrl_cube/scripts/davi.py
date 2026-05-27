@@ -11,6 +11,9 @@ from hrl_cube.models.model import ResNetModel
 from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask
 
 
+# Best model so far: src/hrl_cube/scripts/saved_models/2026-05-27_15-36-22/model_final.pt
+
+
 def save_final_model(model: torch.nn.Module, base_dir: str = "saved_models"):
     run_timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     save_dir = os.path.join(base_dir, run_timestamp)
