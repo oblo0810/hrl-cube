@@ -1,11 +1,11 @@
-import os
 import sys
+from pathlib import Path
 
 import torch
 import torch.nn.functional as F
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(ROOT, "src"))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
 
 from hrl_cube.environments.cube2 import (
     Cube2x2Batch,
@@ -76,3 +76,54 @@ def test_masked_neighbors_match_permuted_masked_state():
     expected_masked_next = torch.gather(masked_current_expanded, 2, perm)
 
     assert torch.equal(masked_next, expected_masked_next)
+
+
+def test_check_if_solved_detects_batched_solved_states():
+    device = torch.device("cpu")
+    env = Cube2x2Batch(batch_size=2, device=device)
+
+    env.reset()
+    solved_state = env.state[0]
+
+    unsolved_state = solved_state.gather(0, env.move_perm[0])
+
+    states = torch.stack([solved_state, unsolved_state], dim=0).unsqueeze(1)
+    states = states.expand(-1, 4, -1)
+
+    is_solved = env.check_if_solved(states)
+
+    assert is_solved.shape == (2, 4)
+    assert torch.all(is_solved[0])
+    assert not torch.any(is_solved[1])
+
+
+def test_set_mask_allows_manual_masking_for_model_input():
+    device = torch.device("cpu")
+    env = Cube2x2Batch(batch_size=1, device=device)
+
+    env.reset()
+    custom_mask = torch.tensor(
+        [[
+            True, False, True, False,
+            True, True, False, False,
+            True, True, True, False,
+            False, True, True, False,
+            True, False, True, True,
+            False, True, False, True,
+        ]],
+        device=device,
+    )
+
+    env.set_mask(custom_mask)
+    assert torch.equal(env.mask, custom_mask.bool())
+
+    state_one_hot = F.one_hot(env.state, num_classes=6).float()
+    masked_state = apply_sticker_mask(state_one_hot, env.mask)
+
+    # Masked stickers should be all zeros in the one-hot representation
+    assert torch.all(masked_state[0, ~env.mask[0]] == 0)
+
+    # Visible stickers should be preserved exactly
+    assert torch.equal(masked_state[0, env.mask[0]], state_one_hot[0, env.mask[0]])
+
+

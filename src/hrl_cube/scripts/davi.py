@@ -1,5 +1,7 @@
 # Deep Approcimate Value iteration as in the DeepCubeA Paper
 import copy
+from datetime import datetime
+import os
 
 import torch
 import torch.nn as nn
@@ -9,12 +11,21 @@ from hrl_cube.models.model import ResNetModel
 from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask
 
 
+def save_final_model(model: torch.nn.Module, base_dir: str = "saved_models"):
+    run_timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    save_dir = os.path.join(base_dir, run_timestamp)
+    os.makedirs(save_dir, exist_ok=True)
+    save_path = os.path.join(save_dir, "model_final.pt")
+    torch.save(model.state_dict(), save_path)
+    print(f"\n✅ Training Complete! Final model saved to: {save_path}")
+
+
 def train(
-    model: nn.Module,
-    optimizer: torch.optim.Optimizer,
-    loss_fn: nn.Module,
-    masked_states: torch.Tensor,
-    y: torch.Tensor,
+        model: nn.Module,
+        optimizer: torch.optim.Optimizer,
+        loss_fn: nn.Module,
+        masked_states: torch.Tensor,
+        y: torch.Tensor,
 ):
     model.train()
     optimizer.zero_grad()
@@ -26,15 +37,17 @@ def train(
 
 
 def davi(
-    batch_size=2048,
-    max_scramble_length=20,
-    training_iterations=10_000,
-    convergence_check_interval=50,
-    error_threshold=0.05,
-    cube_type=2,
+        batch_size=2048,
+        max_scramble_length=20,
+        training_iterations=10_000,
+        convergence_check_interval=50,
+        error_threshold=0.05,
+        cube_type=2,
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Training on: {device}")
+
+    running_error = error_threshold
 
     model = ResNetModel(
         state_dim=24,  # Redundant goal state dropped
@@ -75,9 +88,15 @@ def davi(
             next_state_costs = model_theta(masked_flat_batch).view(
                 batch_size, num_actions
             )
+            is_solved = env.check_if_solved(raw_states, raw_masks)
+            next_state_costs = next_state_costs.masked_fill(is_solved, 0.0)
             y, _ = torch.min(1.0 + next_state_costs, dim=1)
 
-        train(
+            # Zero out the target cost if the current state is the goal
+            is_current_solved = env.check_if_solved(env.state, env.mask)
+            y = torch.where(is_current_solved, torch.zeros_like(y), y)
+
+        loss = train(
             model=model,
             optimizer=optimizer,
             loss_fn=loss_fn,
@@ -85,6 +104,17 @@ def davi(
             y=y,
         )
 
+        if iteration % convergence_check_interval / 10 == 0:
+            print(f"Iteration {iteration} | Loss: {loss:.4f}")
+
+        if iteration % convergence_check_interval == 0 and loss < running_error:
+            print(f"Iteration {iteration} | Loss: {loss:.4f}")
+            print("Overwriting Model_Theta with current model parameters for next iteration...")
+            model_theta.load_state_dict(model.state_dict())
+
+    return model
+
 
 if __name__ == "__main__":
-    davi(batch_size=4, training_iterations=1)
+    model = davi(batch_size=2048, training_iterations=100_000, convergence_check_interval=500, error_threshold=0.05)
+    save_final_model(model)

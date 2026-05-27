@@ -211,15 +211,32 @@ class Cube2x2Batch:
         self.state = self._solved_state.repeat(self.batch_size, 1)
         return self.state
 
+    def set_mask(self, mask: torch.Tensor) -> torch.Tensor:
+        """Manually assign a visibility mask for the current batch.
+
+        The expected shape is [batch_size, 24]. The mask is moved to the
+        environment device and converted to boolean.
+        """
+        mask_tensor: torch.Tensor = mask.to(self.device)
+        if mask_tensor.shape != (self.batch_size, 24):
+            raise ValueError(
+                f"mask must have shape {(self.batch_size, 24)}, got {tuple(mask_tensor.shape)}"
+            )
+        self.mask = mask_tensor.bool()
+        return self.mask
+
     def scramble(
-        self, max_len: int, k_values: torch.Tensor | None = None
-    ) -> torch.Tensor:
+        self,
+        max_len: int,
+        k_values: torch.Tensor | None = None,
+        return_action_ids: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
         self.reset()
         if k_values is None:
-            k_values = torch.randint(1, 9, (self.batch_size,), device=self.device)
+            k_tensor = torch.randint(1, 9, (self.batch_size,), device=self.device)
         else:
-            k_values = k_values.to(self.device)
-        self.mask = sample_visible_stickers(k_values, self.device)
+            k_tensor = k_values.to(self.device)
+        self.mask = sample_visible_stickers(k_tensor, self.device)
         if max_len <= 0:
             return torch.zeros(self.batch_size, dtype=torch.int64, device=self.device)
         lengths = torch.randint(0, max_len + 1, (self.batch_size,), device=self.device)
@@ -235,6 +252,8 @@ class Cube2x2Batch:
             new_mask = self.mask.gather(1, perm)
             self.state = torch.where(active.unsqueeze(1), new_state, self.state)
             self.mask = torch.where(active.unsqueeze(1), new_mask, self.mask)
+        if return_action_ids:
+            return lengths, action_ids
         return lengths
 
     def get_next_states(self) -> torch.Tensor:
@@ -249,3 +268,28 @@ class Cube2x2Batch:
         next_states = torch.gather(state, 2, perm)
         next_masks = torch.gather(mask, 2, perm)
         return next_states, next_masks
+
+    def check_if_solved(self, states: torch.Tensor, masks: torch.Tensor | None = None) -> torch.Tensor:
+        """Return a boolean tensor indicating which states are solved.
+
+        If `masks` is provided, masked stickers count as solved (i.e. they are
+        ignored when checking correctness). `states` may have shape
+        [batch, 24] or [batch, num_actions, 24]. `masks` should match the
+        sticker dimension (either [batch,24] or [batch,num_actions,24]).
+        """
+        # Compare to solved state -> shape [..., 24]
+        eq = states.eq(self._solved_state)
+
+        if masks is None:
+            return eq.all(dim=-1)
+
+        # Ensure masks are on same device and boolean
+        masks = masks.to(eq.device)
+        if masks.dtype != torch.bool:
+            masks = masks.bool()
+
+        # If a sticker is masked (mask == False) we treat it as "solved" -> True
+        # So solved_sticker = eq | (~masks)
+        solved_sticker = eq | (~masks)
+        return solved_sticker.all(dim=-1)
+
