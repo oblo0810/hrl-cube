@@ -1,0 +1,59 @@
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+class ResidualBlock(nn.Module):
+    def __init__(self, hidden_dim):
+        super().__init__()
+        self.fc1 = nn.Linear(hidden_dim, hidden_dim)
+        self.fc2 = nn.Linear(hidden_dim, hidden_dim)
+
+    def forward(self, x):
+        residual = x
+        out = F.relu(self.fc1(x))
+        out = self.fc2(out)
+        return F.relu(out + residual)
+
+
+class ManagerModel(nn.Module):
+    def __init__(
+        self,
+        state_dim: int = 24,  # input dim
+        one_hot_depth: int = 6,
+        mask_dim: int = 8,  # output dim
+        hidden_dim: int = 1024,
+        num_resnet_blocks: int = 3,
+    ):
+        super().__init__()
+        self.one_hot_depth = one_hot_depth
+        self.state_dim = state_dim
+
+        in_features = (
+            self.state_dim * self.one_hot_depth
+            if self.one_hot_depth > 0
+            else self.state_dim
+        )
+
+        self.input_layer = nn.Sequential(nn.Linear(in_features, hidden_dim), nn.ReLU())
+
+        self.res_blocks = nn.ModuleList(
+            [ResidualBlock(hidden_dim) for _ in range(num_resnet_blocks)]
+        )
+
+        self.output_layer = nn.Linear(hidden_dim, mask_dim)
+
+    def forward(self, state: torch.Tensor, current_mask: torch.Tensor):
+        """
+        Predicts the next few cubes to be solved.
+        """
+        x = torch.cat([state, current_mask], dim=1)
+        x = self.input_layer(x)
+
+        for block in self.res_blocks:
+            x = block(x)
+
+        x = self.output_layer(x)
+        probabilities = torch.sigmoid(x)
+
+        return probabilities
