@@ -28,6 +28,7 @@ class ManagerModel(nn.Module):
         super().__init__()
         self.one_hot_depth = one_hot_depth
         self.state_dim = state_dim
+        self.mask_dim = mask_dim
 
         in_features = (
             self.state_dim * self.one_hot_depth
@@ -57,3 +58,18 @@ class ManagerModel(nn.Module):
         probabilities = torch.sigmoid(x)
 
         return probabilities
+
+
+class ManagerAgent:
+    def __init__(self, model: nn.Module, threshold: float = 0.5):
+        self.model = model
+        self.threshold = threshold
+
+    def select_subgoal(self, state: torch.Tensor, current_mask: torch.Tensor):
+        with torch.no_grad():
+            probs = self.model(state, current_mask)
+
+        new_predictions = (probs > self.threshold).float()
+        next_mask = torch.max(current_mask, new_predictions)
+
+        return next_mask
