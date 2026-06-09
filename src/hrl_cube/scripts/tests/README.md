@@ -84,9 +84,3 @@ Module: `src/hrl_cube/scripts/tests/utils.py` (exposed via `__init__.py`)
 - `print_model_costs()`: Print all action costs
 - `print_cube_state()`: Print state and mask info
 
-## Old Scripts
-
-The original test scripts remain but are superseded by the organized versions here:
-- Old: `src/hrl_cube/scripts/test_model_output.py`
-- Old: `src/hrl_cube/scripts/test_masked_model_output.py`
-

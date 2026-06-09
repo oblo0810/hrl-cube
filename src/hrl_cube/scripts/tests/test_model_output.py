@@ -7,7 +7,7 @@ import torch.nn.functional as F
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask
@@ -67,7 +67,9 @@ def main():
     # Create environment and scramble
     env = Cube2x2Batch(batch_size=1, device=device)
     k_values = torch.tensor([4], device=device)  # All stickers visible
-    scramble_res = env.scramble(args.scramble, k_values=k_values, return_action_ids=True)
+    scramble_res = env.scramble(
+        args.scramble, k_values=k_values, return_action_ids=True
+    )
 
     # scramble_res may be just lengths (backwards compatible) or (lengths, action_ids)
     if isinstance(scramble_res, tuple):
@@ -76,7 +78,9 @@ def main():
         lengths = scramble_res
         action_ids = None
 
-    num_moves_for_cube = int(lengths[0].item()) if isinstance(lengths, torch.Tensor) else int(lengths[0])
+    num_moves_for_cube = (
+        int(lengths[0].item()) if isinstance(lengths, torch.Tensor) else int(lengths[0])
+    )
 
     # Build human-readable scramble sequence for the first cube
     scramble_moves = []
@@ -86,7 +90,9 @@ def main():
         for a in seq:
             scramble_moves.append(env.move_names[int(a)])
 
-    print(f"Cube scrambled with {args.scramble} random moves (applied {num_moves_for_cube} moves)\n")
+    print(
+        f"Cube scrambled with {args.scramble} random moves (applied {num_moves_for_cube} moves)\n"
+    )
     if scramble_moves:
         print("Scramble sequence:", " ".join(scramble_moves))
     else:

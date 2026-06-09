@@ -1,6 +1,6 @@
 import torch
 from torch.utils.data import IterableDataset
-from hrl_cube.scripts.generate_dataset import generate_batch_fast
+from hrl_cube.scripts.data_generation.generate_dataset import generate_batch_fast
 
 
 class CubeCurriculumDataset(IterableDataset):

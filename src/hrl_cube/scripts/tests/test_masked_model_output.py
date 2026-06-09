@@ -7,10 +7,14 @@ import torch.nn.functional as F
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask, sample_visible_stickers
+from hrl_cube.environments.cube2 import (
+    Cube2x2Batch,
+    apply_sticker_mask,
+    sample_visible_stickers,
+)
 from hrl_cube.models.model import ResNetModel
 
 
@@ -41,7 +45,9 @@ def load_model(model_path: str, device: torch.device) -> ResNetModel:
 def main():
     import argparse
 
-    parser = argparse.ArgumentParser(description="Test model output with manually masked cube")
+    parser = argparse.ArgumentParser(
+        description="Test model output with manually masked cube"
+    )
     parser.add_argument(
         "--model",
         type=str,
@@ -126,4 +132,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
