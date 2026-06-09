@@ -151,21 +151,21 @@ _MOVE_PERMS_2X2 = _build_2x2_move_perms()
 
 # 1. Pre-calculated mapping of 24 stickers to their 8 parent positions
 STICKER_TO_POS = torch.tensor(
-    [0, 1, 3, 2, 2, 1, 6, 5, 3, 2, 7, 6, 7, 6, 4, 5, 0, 3, 4, 7, 1, 0, 5, 4],
+    [3, 2, 0, 1, 1, 2, 5, 6, 3, 2, 7, 6, 4, 5, 7, 6, 3, 0, 7, 4, 5, 4, 1, 0],
     dtype=torch.int64,
 )
 
 # 2. Pre-calculated mapping of 8 positions to their 3 stickers
 POS_TO_STICKERS = torch.tensor(
     [
-        [0, 16, 21],  # 0: UBL
-        [1, 5, 20],   # 1: UBR
-        [3, 4, 9],    # 2: UFR
-        [2, 8, 17],   # 3: UFL
-        [14, 18, 23], # 4: DBL
-        [7, 15, 22],  # 5: DBR
-        [6, 11, 13],  # 6: DFR
-        [10, 12, 19], # 7: DFL
+        [2, 17, 23],  # 0
+        [3, 4, 22],   # 1
+        [1, 5, 9],    # 2
+        [0, 8, 16],   # 3
+        [12, 19, 21], # 4
+        [6, 13, 20],  # 5
+        [7, 11, 15],  # 6
+        [10, 14, 18], # 7
     ],
     dtype=torch.int64,
 )

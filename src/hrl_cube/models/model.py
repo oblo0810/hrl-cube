@@ -1,6 +1,18 @@
+from __future__ import annotations
+
+import heapq
+import itertools
+from dataclasses import dataclass
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+
+from hrl_cube.environments.cube2 import (
+    Cube2x2Batch,
+    apply_sticker_mask,
+    get_sticker_mask_from_piece_mask,
+)
 
 
 class ResNetBlock(nn.Module):
@@ -29,14 +41,14 @@ class ResNetBlock(nn.Module):
 
 class ResNetModel(nn.Module):
     def __init__(
-            self,
-            state_dim: int,
-            one_hot_depth: int,
-            h1_dim: int,
-            resnet_dim: int,
-            num_resnet_blocks: int,
-            out_dim: int,
-            batch_norm: bool,
+        self,
+        state_dim: int,
+        one_hot_depth: int,
+        h1_dim: int,
+        resnet_dim: int,
+        num_resnet_blocks: int,
+        out_dim: int,
+        batch_norm: bool,
     ):
         super().__init__()
         self.one_hot_depth = one_hot_depth
@@ -99,3 +111,198 @@ class ResNetModel(nn.Module):
         x = self.fc_out(x)
 
         return x
+
+
+# ---------------------------------------------------------------------------
+# WorkerAgent – Batch Weighted A* Search (BWAS) from DeepCubeA
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class SearchResult:
+    """Result of a single A* search."""
+
+    solved: bool
+    num_moves: int  # -1 when unsolved
+    num_expansions: int
+
+
+class WorkerAgent:
+    """Performs Batch Weighted A* Search (BWAS) towards a piece-mask subgoal.
+
+    Uses a trained value network as the heuristic and delegates all cube
+    mechanics (move expansion, goal checking) to a ``Cube2x2Batch`` instance.
+
+    Args:
+        heuristic_model: Trained value network (``ResNetModel``).
+        env: ``Cube2x2Batch`` used for move permutations and goal checking.
+        max_expansions: Budget per search before declaring failure.
+        weight: Heuristic weight (``w >= 1``). ``w = 1`` is standard A*.
+        batch_size: Number of open-list nodes to expand per iteration of BWAS.
+    """
+
+    def __init__(
+        self,
+        heuristic_model: ResNetModel,
+        env: Cube2x2Batch,
+        *,
+        max_expansions: int = 1_000,
+        weight: float = 1.0,
+        batch_size: int = 100,
+    ) -> None:
+        self.model = heuristic_model
+        self.env = env
+        self.device = env.device
+        self.max_expansions = max_expansions
+        self.weight = weight
+        self.batch_size = batch_size
+        self.num_actions = env.move_perm.shape[0]  # 12
+
+    # -- public API ---------------------------------------------------------
+
+    def search(
+        self,
+        state: torch.Tensor,
+        piece_mask: torch.Tensor,
+    ) -> SearchResult:
+        """Run BWAS for a single state towards a piece-mask subgoal.
+
+        Args:
+            state: ``[24]`` integer tensor – the scrambled cube state.
+            piece_mask: ``[8]`` bool/int tensor – which pieces must be solved.
+
+        Returns:
+            A ``SearchResult`` with solved flag, move count, and expansions.
+        """
+        state = state.to(self.device)
+        piece_mask = piece_mask.to(self.device)
+
+        # Check if already solved
+        sticker_mask = get_sticker_mask_from_piece_mask(
+            state.unsqueeze(0), piece_mask,
+        )
+        if self.env.check_if_solved(state.unsqueeze(0), sticker_mask).item():
+            return SearchResult(solved=True, num_moves=0, num_expansions=0)
+
+        # Open list: (f, tiebreaker, g, state_tuple, state_tensor)
+        counter = itertools.count()
+        open_list: list[tuple[float, int, int, tuple[int, ...], torch.Tensor]] = []
+        closed: set[tuple[int, ...]] = set()
+
+        h0 = self._heuristic(state.unsqueeze(0), piece_mask).item()
+        state_key = tuple(state.tolist())
+        heapq.heappush(open_list, (h0 * self.weight, next(counter), 0, state_key, state))
+
+        expansions = 0
+
+        while open_list and expansions < self.max_expansions:
+            # --- Pop a batch of nodes from the open list ---
+            batch_nodes: list[tuple[float, int, int, tuple[int, ...], torch.Tensor]] = []
+            while open_list and len(batch_nodes) < self.batch_size:
+                node = heapq.heappop(open_list)
+                if node[3] in closed:
+                    continue
+                batch_nodes.append(node)
+
+            if not batch_nodes:
+                break
+
+            # Mark as closed
+            for node in batch_nodes:
+                closed.add(node[3])
+            expansions += len(batch_nodes)
+
+            # --- Expand all nodes in parallel ---
+            parent_states = torch.stack([n[4] for n in batch_nodes])  # [B, 24]
+            parent_gs = [n[2] for n in batch_nodes]
+            children = self._expand(parent_states)  # [B, 12, 24]
+
+            # --- Goal check (batched) ---
+            flat_children = children.view(-1, 24)  # [B*12, 24]
+            flat_masks = get_sticker_mask_from_piece_mask(flat_children, piece_mask)
+            solved_flat = self.env.check_if_solved(flat_children, flat_masks)
+            solved_matrix = solved_flat.view(len(batch_nodes), self.num_actions)
+
+            for i, node in enumerate(batch_nodes):
+                if solved_matrix[i].any().item():
+                    return SearchResult(
+                        solved=True,
+                        num_moves=parent_gs[i] + 1,
+                        num_expansions=expansions,
+                    )
+
+            # --- Filter unseen children and compute heuristics ---
+            new_children: list[torch.Tensor] = []
+            new_meta: list[tuple[int, tuple[int, ...]]] = []  # (parent_g, key)
+
+            for i in range(len(batch_nodes)):
+                g = parent_gs[i] + 1
+                for a in range(self.num_actions):
+                    child = children[i, a]
+                    key = tuple(child.tolist())
+                    if key not in closed:
+                        new_children.append(child)
+                        new_meta.append((g, key))
+
+            if not new_children:
+                continue
+
+            child_states = torch.stack(new_children)  # [N, 24]
+            h_values = self._heuristic(child_states, piece_mask)  # [N]
+
+            for idx, (g, key) in enumerate(new_meta):
+                f = g + self.weight * h_values[idx].item()
+                heapq.heappush(
+                    open_list,
+                    (f, next(counter), g, key, new_children[idx]),
+                )
+
+        return SearchResult(solved=False, num_moves=-1, num_expansions=expansions)
+
+    def solve_batch(
+        self,
+        states: torch.Tensor,
+        piece_masks: torch.Tensor,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Run independent searches for a batch of states.
+
+        Args:
+            states: ``[N, 24]`` integer tensor of scrambled states.
+            piece_masks: ``[N, 8]`` tensor of piece-mask subgoals.
+
+        Returns:
+            move_counts: ``[N]`` int tensor (``-1`` = failure).
+            solved_flags: ``[N]`` bool tensor.
+        """
+        n = states.shape[0]
+        move_counts = torch.full((n,), -1, dtype=torch.long, device=self.device)
+        solved_flags = torch.zeros(n, dtype=torch.bool, device=self.device)
+
+        for i in range(n):
+            result = self.search(states[i], piece_masks[i])
+            move_counts[i] = result.num_moves
+            solved_flags[i] = result.solved
+
+        return move_counts, solved_flags
+
+    # -- internals ----------------------------------------------------------
+
+    def _expand(self, states: torch.Tensor) -> torch.Tensor:
+        """Apply all 12 moves to each state. Returns ``[B, 12, 24]``."""
+        perm = self.env.move_perm.unsqueeze(0).expand(states.shape[0], -1, -1)
+        states_exp = states.unsqueeze(1).expand(-1, self.num_actions, -1)
+        return torch.gather(states_exp, 2, perm)
+
+    @torch.no_grad()
+    def _heuristic(
+        self,
+        states: torch.Tensor,
+        piece_mask: torch.Tensor,
+    ) -> torch.Tensor:
+        """Evaluate the value network on masked states. Returns ``[N]``."""
+        sticker_masks = get_sticker_mask_from_piece_mask(states, piece_mask)
+        one_hot = F.one_hot(states.long(), num_classes=6).float()
+        masked = apply_sticker_mask(one_hot, sticker_masks)
+        self.model.eval()
+        return self.model(masked).squeeze(-1)
+
