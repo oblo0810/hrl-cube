@@ -155,6 +155,64 @@ STICKER_TO_POS = torch.tensor(
     dtype=torch.int64,
 )
 
+# 2. Pre-calculated mapping of 8 positions to their 3 stickers
+POS_TO_STICKERS = torch.tensor(
+    [
+        [0, 16, 21],  # 0: UBL
+        [1, 5, 20],   # 1: UBR
+        [3, 4, 9],    # 2: UFR
+        [2, 8, 17],   # 3: UFL
+        [14, 18, 23], # 4: DBL
+        [7, 15, 22],  # 5: DBR
+        [6, 11, 13],  # 6: DFR
+        [10, 12, 19], # 7: DFL
+    ],
+    dtype=torch.int64,
+)
+
+# 3. Mapping from color signature (sum of 2^color) to piece ID (0-7)
+_SIGNATURE_TO_PIECE = torch.full((64,), -1, dtype=torch.int64)
+_SIGNATURE_TO_PIECE[49] = 0
+_SIGNATURE_TO_PIECE[35] = 1
+_SIGNATURE_TO_PIECE[7] = 2
+_SIGNATURE_TO_PIECE[21] = 3
+_SIGNATURE_TO_PIECE[56] = 4
+_SIGNATURE_TO_PIECE[42] = 5
+_SIGNATURE_TO_PIECE[14] = 6
+_SIGNATURE_TO_PIECE[28] = 7
+
+
+def get_piece_ids_from_states(states: torch.Tensor) -> torch.Tensor:
+    """
+    Given a tensor of states [..., 24] with integer color IDs 0-5, 
+    returns the piece ID (0-7) currently at each of the 8 positions.
+    Returns: [..., 8]
+    """
+    device = states.device
+    pos_to_stickers = POS_TO_STICKERS.to(device)
+    sig_to_piece = _SIGNATURE_TO_PIECE.to(device)
+    
+    pos_colors = states[..., pos_to_stickers]
+    signatures = (1 << pos_colors).sum(dim=-1)
+    return sig_to_piece[signatures]
+
+
+def get_sticker_mask_from_piece_mask(states: torch.Tensor, piece_mask: torch.Tensor) -> torch.Tensor:
+    """
+    Given states [batch, 24] and piece_mask [batch, 8] or [8],
+    returns a sticker mask [batch, 24] indicating visibility.
+    """
+    device = states.device
+    piece_mask = piece_mask.to(device)
+    if piece_mask.dim() == 1:
+        piece_mask = piece_mask.unsqueeze(0).expand(states.shape[0], -1)
+        
+    piece_ids = get_piece_ids_from_states(states)
+    pos_visible = piece_mask.gather(-1, piece_ids)
+    
+    sticker_to_pos = STICKER_TO_POS.to(device)
+    return pos_visible[..., sticker_to_pos]
+
 
 def sample_visible_stickers(
     k_tensor: torch.Tensor, device: torch.device
@@ -223,6 +281,15 @@ class Cube2x2Batch:
                 f"mask must have shape {(self.batch_size, 24)}, got {tuple(mask_tensor.shape)}"
             )
         self.mask = mask_tensor.bool()
+        return self.mask
+
+    def apply_piece_mask(self, piece_mask: torch.Tensor) -> torch.Tensor:
+        """Apply a visibility mask based on the 8 pieces.
+        
+        piece_mask: [batch_size, 8] or [8] bool/int tensor indicating which pieces should be visible.
+        Identifies where each piece currently is and updates self.mask accordingly.
+        """
+        self.mask = get_sticker_mask_from_piece_mask(self.state, piece_mask).bool()
         return self.mask
 
     def scramble(
