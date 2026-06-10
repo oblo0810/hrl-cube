@@ -179,7 +179,8 @@ class WorkerAgent:
 
         # Check if already solved
         sticker_mask = get_sticker_mask_from_piece_mask(
-            state.unsqueeze(0), piece_mask,
+            state.unsqueeze(0),
+            piece_mask,
         )
         if self.env.check_if_solved(state.unsqueeze(0), sticker_mask).item():
             return SearchResult(solved=True, num_moves=0, num_expansions=0)
@@ -191,13 +192,17 @@ class WorkerAgent:
 
         h0 = self._heuristic(state.unsqueeze(0), piece_mask).item()
         state_key = tuple(state.tolist())
-        heapq.heappush(open_list, (h0 * self.weight, next(counter), 0, state_key, state))
+        heapq.heappush(
+            open_list, (h0 * self.weight, next(counter), 0, state_key, state)
+        )
 
         expansions = 0
 
         while open_list and expansions < self.max_expansions:
             # --- Pop a batch of nodes from the open list ---
-            batch_nodes: list[tuple[float, int, int, tuple[int, ...], torch.Tensor]] = []
+            batch_nodes: list[
+                tuple[float, int, int, tuple[int, ...], torch.Tensor]
+            ] = []
             while open_list and len(batch_nodes) < self.batch_size:
                 node = heapq.heappop(open_list)
                 if node[3] in closed:
@@ -305,4 +310,3 @@ class WorkerAgent:
         masked = apply_sticker_mask(one_hot, sticker_masks)
         self.model.eval()
         return self.model(masked).squeeze(-1)
-
