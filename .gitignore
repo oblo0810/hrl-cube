@@ -12,6 +12,3 @@ wheels/
 # Code Editors
 .idea
 .vscode
-
-# pretrained models
-saved_models
