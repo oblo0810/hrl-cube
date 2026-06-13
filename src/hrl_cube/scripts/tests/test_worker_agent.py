@@ -92,11 +92,13 @@ def main():
     # --- Check if white pieces are already solved ---
     piece_mask = WHITE_PIECE_MASK.to(device)
     sticker_mask = get_sticker_mask_from_piece_mask(env.state, piece_mask)
-    
+
     print("=" * 60)
     print("MASKED STATE")
     print("=" * 60)
-    masked_state = torch.where(sticker_mask.bool(), env.state, torch.tensor(-1, device=device))
+    masked_state = torch.where(
+        sticker_mask.bool(), env.state, torch.tensor(-1, device=device)
+    )
     print(f"Masked State tensor: {masked_state}")
     print(f"Sticker Mask (visible=True): {sticker_mask.bool()}")
     print()

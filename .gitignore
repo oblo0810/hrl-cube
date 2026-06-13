@@ -12,3 +12,6 @@ wheels/
 # Code Editors
 .idea
 .vscode
+
+# Saved Models
+saved_models

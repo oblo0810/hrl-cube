@@ -24,11 +24,11 @@ def save_final_model(model: torch.nn.Module, base_dir: str = "saved_models"):
 
 
 def train(
-        model: nn.Module,
-        optimizer: torch.optim.Optimizer,
-        loss_fn: nn.Module,
-        masked_states: torch.Tensor,
-        y: torch.Tensor,
+    model: nn.Module,
+    optimizer: torch.optim.Optimizer,
+    loss_fn: nn.Module,
+    masked_states: torch.Tensor,
+    y: torch.Tensor,
 ):
     model.train()
     optimizer.zero_grad()
@@ -40,12 +40,12 @@ def train(
 
 
 def davi(
-        batch_size=2048,
-        max_scramble_length=20,
-        training_iterations=10_000,
-        convergence_check_interval=50,
-        error_threshold=0.05,
-        cube_type=2,
+    batch_size=2048,
+    max_scramble_length=20,
+    training_iterations=10_000,
+    convergence_check_interval=50,
+    error_threshold=0.05,
+    cube_type=2,
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Training on: {device}")
@@ -112,12 +112,19 @@ def davi(
 
         if iteration % convergence_check_interval == 0 and loss < running_error:
             print(f"Iteration {iteration} | Loss: {loss:.4f}")
-            print("Overwriting Model_Theta with current model parameters for next iteration...")
+            print(
+                "Overwriting Model_Theta with current model parameters for next iteration..."
+            )
             model_theta.load_state_dict(model.state_dict())
 
     return model
 
 
 if __name__ == "__main__":
-    model = davi(batch_size=2048, training_iterations=100_000, convergence_check_interval=500, error_threshold=0.05)
+    model = davi(
+        batch_size=2048,
+        training_iterations=100_000,
+        convergence_check_interval=500,
+        error_threshold=0.05,
+    )
     save_final_model(model)
