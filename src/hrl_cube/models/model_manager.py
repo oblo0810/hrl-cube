@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.distributions import Bernoulli
+from torch.distributions import Categorical
 
 
 class ResidualBlock(nn.Module):
@@ -18,11 +18,17 @@ class ResidualBlock(nn.Module):
 
 
 class ManagerModel(nn.Module):
+    """Outputs raw logits over the 8 pieces (no sigmoid).
+
+    The caller is responsible for masking already-solved pieces to ``-inf``
+    and constructing a ``Categorical`` distribution from the logits.
+    """
+
     def __init__(
         self,
         state_dim: int = 24,  # input dim
         one_hot_depth: int = 6,
-        mask_dim: int = 8,  # output dim
+        mask_dim: int = 8,  # output dim (one logit per piece)
         hidden_dim: int = 1024,
         num_resnet_blocks: int = 3,
     ):
@@ -47,9 +53,7 @@ class ManagerModel(nn.Module):
         self.output_layer = nn.Linear(hidden_dim, mask_dim)
 
     def forward(self, state: torch.Tensor, current_mask: torch.Tensor):
-        """
-        Predicts the next few cubes to be solved.
-        """
+        """Returns raw logits ``[batch, 8]`` — one score per piece."""
         if self.one_hot_depth > 0:
             state_processed = F.one_hot(state.long(), self.one_hot_depth).float()
             state_processed = torch.flatten(state_processed, start_dim=1)
@@ -62,34 +66,52 @@ class ManagerModel(nn.Module):
         for block in self.res_blocks:
             x = block(x)
 
-        x = self.output_layer(x)
-        probabilities = torch.sigmoid(x)
+        logits = self.output_layer(x)
+        return logits
 
-        return probabilities
+
+def _mask_logits(logits: torch.Tensor, current_mask: torch.Tensor) -> torch.Tensor:
+    """Set logits for already-solved pieces to ``-inf`` so they cannot be selected."""
+    masked_logits = logits.clone()
+    masked_logits[current_mask.bool()] = float("-inf")
+    return masked_logits
 
 
 class ManagerAgent:
-    def __init__(self, model: nn.Module, threshold: float = 0.5):
+    def __init__(self, model: nn.Module):
         self.model = model
-        self.threshold = threshold
 
-    def select_subgoal(self, state: torch.Tensor, current_mask: torch.Tensor):
+    def select_subgoal(
+        self, state: torch.Tensor, current_mask: torch.Tensor
+    ) -> torch.Tensor:
+        """Inference: greedily pick the highest-scoring unsolved piece."""
         with torch.no_grad():
-            probs = self.model(state, current_mask)
+            logits = self.model(state, current_mask)
 
-        new_predictions = (probs > self.threshold).float()
-        next_mask = torch.max(current_mask, new_predictions)
+        masked_logits = _mask_logits(logits, current_mask)
+        selected_piece = masked_logits.argmax(dim=1)  # [batch]
 
+        next_mask = current_mask.clone()
+        next_mask.scatter_(1, selected_piece.unsqueeze(1), 1.0)
         return next_mask
 
-    def sample_subgoal(self, state: torch.Tensor, current_mask: torch.Tensor):
-        """
-        Used during training to sample a subgoal based on the model's predicted probabilities, allowing for exploration.
-        """
-        probs = self.model(state, current_mask)
+    def sample_subgoal(
+        self, state: torch.Tensor, current_mask: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, Categorical]:
+        """Training: sample one unsolved piece from a Categorical distribution.
 
-        bernoulli = Bernoulli(probs)
-        sampled_mask = bernoulli.sample()
-        next_mask = torch.max(current_mask, sampled_mask)
+        Returns:
+            selected_piece: ``[batch]`` integer index of the chosen piece.
+            next_mask: ``[batch, 8]`` updated mask with the new piece added.
+            dist: The ``Categorical`` distribution (for computing log_prob / entropy).
+        """
+        logits = self.model(state, current_mask)
+        masked_logits = _mask_logits(logits, current_mask)
 
-        return sampled_mask, next_mask, bernoulli
+        dist = Categorical(logits=masked_logits)
+        selected_piece = dist.sample()  # [batch]
+
+        next_mask = current_mask.clone()
+        next_mask.scatter_(1, selected_piece.unsqueeze(1), 1.0)
+
+        return selected_piece, next_mask, dist

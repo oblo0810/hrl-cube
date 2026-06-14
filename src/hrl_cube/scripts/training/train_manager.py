@@ -3,7 +3,8 @@ from dataclasses import dataclass
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.distributions import Bernoulli
+from torch.distributions import Categorical
+from tqdm import tqdm
 
 from hrl_cube.environments.cube2 import Cube2x2Batch
 from hrl_cube.models.model import ResNetModel, WorkerAgent
@@ -46,11 +47,17 @@ def get_config() -> RunConfig:
     return RunConfig(model_worker=model, agent_manager=agent_manager, env=env)
 
 
-from tqdm import tqdm
-
-
 def train_unsupervised_hrl(
-    manager_model, worker_agent, env, epochs, max_worker_steps=1000
+    manager_model,
+    worker_agent,
+    env,
+    epochs,
+    entropy_coeff=0.01,
+    gamma=0.99,
+    max_grad_norm=1.0,
+    curriculum_epochs=200,
+    min_scramble=1,
+    max_scramble=20,
 ):
     optimizer = torch.optim.Adam(manager_model.parameters(), lr=1e-4)
     device = env.device
@@ -58,102 +65,116 @@ def train_unsupervised_hrl(
 
     pbar = tqdm(range(epochs), desc="Training HRL Manager")
     for epoch in pbar:
-        # Using the batched environment logic
+        # ----- Curriculum: gradually increase scramble difficulty -----
+        if epoch < curriculum_epochs:
+            scramble_len = min_scramble + int(
+                (max_scramble - min_scramble) * (epoch / curriculum_epochs)
+            )
+        else:
+            scramble_len = max_scramble
+
+        # Reset environment
         env.reset()
-        env.scramble(max_len=20)
+        env.scramble(max_len=scramble_len)
         state = env.state
 
-        current_mask = torch.zeros(
-            batch_size, 8, device=device
-        )  # No pieces solved initially
+        current_mask = torch.zeros(batch_size, 8, device=device)
         active_mask = torch.ones(batch_size, dtype=torch.bool, device=device)
 
         saved_log_probs = []
+        saved_entropies = []
         rewards = []
         valid_masks = []
         manager_steps = torch.zeros(batch_size, device=device)
 
-        # Episode loop: Runs until the cube is solved or the Manager fails
-        while active_mask.any() and (current_mask.sum(dim=1) < 8).any():
+        # Episode loop: each step selects exactly 1 new piece (max 8 steps)
+        for step in range(8):
+            if not active_mask.any():
+                break
+
             manager_steps[active_mask] += 1
             valid_masks.append(active_mask.clone())
 
-            # 1. Manager forward pass
-            probs = manager_model(state, current_mask)
-
-            # 2. Sample an action (Exploration) instead of thresholding
-            m = Bernoulli(probs)
-            sampled_action = m.sample()
-
-            # 3. Enforce Monotonicity (Cannot unsolve pieces)
-            next_mask = torch.max(current_mask, sampled_action)
-
-            step_reward = torch.zeros(batch_size, device=device)
-
-            # 4. Check for stalling
-            no_progress = (next_mask == current_mask).all(dim=1)
-
-            # 5. Hand off to the Low-Level Worker
-            # The worker attempts to solve the pieces defined in next_mask
-            # Note: worker_agent.solve_batch handles the batched evaluation efficiently.
-            steps_taken, success = worker_agent.solve_batch(
-                state, piece_masks=next_mask
+            # 1. Manager forward pass → Categorical over unsolved pieces
+            selected_piece, next_mask, dist = ManagerAgent(
+                model=manager_model
+            ).sample_subgoal(
+                state=state,
+                current_mask=current_mask.detach(),
             )
 
-            # 6. Calculate Reward
-            for i in range(batch_size):
-                if not active_mask[i]:
-                    continue
+            # 2. Hand off to the Worker — only for active cubes
+            active_indices = active_mask.nonzero(as_tuple=True)[0]
 
-                if no_progress[i]:
-                    step_reward[i] = -10.0  # Penalty for not progressing
-                    active_mask[i] = False  # Terminate episode early
-                elif success[i]:
-                    step_reward[i] = -steps_taken[
-                        i
-                    ].float()  # Reward encourages shorter paths
-                    current_mask[i] = next_mask[i]
+            steps_taken = torch.zeros(batch_size, dtype=torch.long, device=device)
+            success = torch.zeros(batch_size, dtype=torch.bool, device=device)
+
+            if len(active_indices) > 0:
+                worker_steps, worker_success = worker_agent.solve_batch(
+                    state[active_indices],
+                    piece_masks=next_mask[active_indices],
+                )
+                steps_taken[active_indices] = worker_steps
+                success[active_indices] = worker_success
+
+            # 3. Calculate Reward
+            step_reward = torch.zeros(batch_size, device=device)
+
+            for i in active_indices:
+                if success[i]:
+                    step_reward[i] = -steps_taken[i].float()  # Shorter paths = better
+                    current_mask[i] = next_mask[i].detach()
                     if current_mask[i].sum() == 8:
-                        active_mask[i] = False  # Terminate episode (Success)
+                        active_mask[i] = False  # Fully solved!
                 else:
-                    step_reward[i] = -100.0  # Huge penalty for impossible/hard subgoals
-                    active_mask[i] = False  # Terminate episode early
+                    step_reward[i] = -1.0  # Gentle penalty for worker failure
+                    active_mask[i] = False
 
-            # Store log probabilities and rewards for backprop
-            saved_log_probs.append(m.log_prob(sampled_action).sum(dim=1))
+            # 4. Store log probabilities, entropies, and rewards
+            saved_log_probs.append(dist.log_prob(selected_piece))
+            saved_entropies.append(dist.entropy())
             rewards.append(step_reward)
 
         # --- Policy Gradient Update (End of Episode) ---
-        # Calculate discounted returns (Standard RL math)
+        if not rewards:
+            continue
+
+        # Calculate discounted returns
         returns = []
         G = torch.zeros(batch_size, device=device)
         for r in reversed(rewards):
-            G = r + 0.99 * G
+            G = r + gamma * G
             returns.insert(0, G.clone())
 
-        returns = torch.stack(returns)
-        log_probs = torch.stack(saved_log_probs)
-        valid_masks = torch.stack(valid_masks)
+        returns = torch.stack(returns)       # [steps, batch]
+        log_probs = torch.stack(saved_log_probs)  # [steps, batch]
+        entropies = torch.stack(saved_entropies)   # [steps, batch]
+        valid_masks = torch.stack(valid_masks)     # [steps, batch]
+
+        num_valid = valid_masks.sum()
 
         # Normalize returns for stability
-        if valid_masks.sum() > 1:
+        if num_valid > 1:
             mean_return = returns[valid_masks].mean()
             std_return = returns[valid_masks].std()
             returns = (returns - mean_return) / (std_return + 1e-8)
 
-        # Apply valid_masks so we only penalize/reward active steps
-        policy_loss = -(log_probs * returns * valid_masks.float())
+        # REINFORCE loss + entropy bonus to prevent collapse
+        policy_loss = -(log_probs * returns * valid_masks.float()).sum() / num_valid
+        entropy_bonus = -(entropies * valid_masks.float()).sum() / num_valid
+
+        loss = policy_loss + entropy_coeff * entropy_bonus
 
         optimizer.zero_grad()
-        loss = policy_loss.sum() / valid_masks.sum()
         loss.backward()
+        torch.nn.utils.clip_grad_norm_(manager_model.parameters(), max_grad_norm)
         optimizer.step()
 
         # Calculate extra metrics for the progress bar
-        fully_solved_mask = (current_mask.sum(dim=1) == 8)
+        fully_solved_mask = current_mask.sum(dim=1) == 8
         fully_solved = fully_solved_mask.sum().item()
         avg_pieces = current_mask.sum(dim=1).float().mean().item()
-        
+
         if fully_solved > 0:
             avg_steps = manager_steps[fully_solved_mask].mean().item()
         else:
@@ -165,6 +186,7 @@ def train_unsupervised_hrl(
                 "Solved": f"{fully_solved}/{batch_size}",
                 "Avg Pieces": f"{avg_pieces:.2f}",
                 "Avg Steps": f"{avg_steps:.2f}",
+                "Scramble": scramble_len,
             }
         )
 
@@ -173,7 +195,7 @@ def train_manager(config: RunConfig):
     worker_agent = WorkerAgent(
         heuristic_model=config.model_worker,
         env=config.env,
-        max_expansions=1000,
+        max_expansions=200,
         weight=1.0,
         batch_size=100,
     )
