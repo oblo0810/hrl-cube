@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.distributions import Bernoulli
 
 
 class ResidualBlock(nn.Module):
@@ -73,3 +74,15 @@ class ManagerAgent:
         next_mask = torch.max(current_mask, new_predictions)
 
         return next_mask
+
+    def sample_subgoal(self, state: torch.Tensor, current_mask: torch.Tensor):
+        """
+        Used during training to sample a subgoal based on the model's predicted probabilities, allowing for exploration.
+        """
+        probs = self.model(state, current_mask)
+
+        bernoulli = Bernoulli(probs)
+        sampled_mask = bernoulli.sample()
+        next_mask = torch.max(current_mask, sampled_mask)
+
+        return sampled_mask, next_mask, bernoulli

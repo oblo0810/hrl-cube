@@ -8,12 +8,17 @@ from dataclasses import dataclass
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.distributions import Bernoulli
 
 
 @dataclass
 class RunConfig:
     model_worker: ResNetModel
     agent_manager: ManagerAgent
+    env: Cube2x2Batch
+    epochs: int = 1000
+    batch_size: int = 1024
+    max_scramble_length: int = 20
 
 
 def get_config() -> RunConfig:
@@ -36,11 +41,36 @@ def get_config() -> RunConfig:
     model_manager = ManagerModel()
     agent_manager = ManagerAgent(model=model_manager)
 
-    return RunConfig(model_worker=model, agent_manager=agent_manager)
+    env = Cube2x2Batch(batch_size=2048, device=device)
+
+    return RunConfig(model_worker=model, agent_manager=agent_manager, env=env)
 
 
 def train_manager(config: RunConfig):
-    print(config)
+    manager_model = config.agent_manager.model
+    environment = config.env
+    optimizer = torch.optim.Adam(manager_model.parameters(), lr=1e-4)
+
+    for epoch in range(config.epochs):
+        environment.reset()
+        environment.scramble(max_len=config.max_scramble_length)
+        current_mask = torch.zeros(1, 8)
+
+        saved_log_probs = []
+        rewards = []
+
+        # Run until the cube is solved or until the manager fails
+        while current_mask.sum() < 8:
+            sampled_mask, next_state, bernoulli = config.agent_manager.sample_subgoal(
+                state=environment.state,
+                current_mask=current_mask,
+            )
+
+            if torch.equal(next_state, current_mask):
+                # No new subgoals predicted, end episode with negative reward
+                rewards.append(-10.0)  # penalty for not progressing
+                saved_log_probs.append(bernoulli.log_prob(sampled_mask).sum())
+                break
 
 
 if __name__ == "__main__":
