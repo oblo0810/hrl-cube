@@ -46,31 +46,117 @@ def get_config() -> RunConfig:
     return RunConfig(model_worker=model, agent_manager=agent_manager, env=env)
 
 
-def train_manager(config: RunConfig):
-    manager_model = config.agent_manager.model
-    environment = config.env
+def train_unsupervised_hrl(manager_model, worker_agent, env, epochs, max_worker_steps=1000):
     optimizer = torch.optim.Adam(manager_model.parameters(), lr=1e-4)
+    device = env.device
+    batch_size = env.batch_size
 
-    for epoch in range(config.epochs):
-        environment.reset()
-        environment.scramble(max_len=config.max_scramble_length)
-        current_mask = torch.zeros(1, 8)
-
+    for epoch in range(epochs):
+        # Using the batched environment logic
+        env.reset()
+        env.scramble(max_len=20)
+        state = env.state
+        
+        current_mask = torch.zeros(batch_size, 8, device=device) # No pieces solved initially
+        active_mask = torch.ones(batch_size, dtype=torch.bool, device=device)
+        
         saved_log_probs = []
         rewards = []
+        valid_masks = []
+        
+        # Episode loop: Runs until the cube is solved or the Manager fails
+        while active_mask.any() and (current_mask.sum(dim=1) < 8).any():
+            valid_masks.append(active_mask.clone())
 
-        # Run until the cube is solved or until the manager fails
-        while current_mask.sum() < 8:
-            sampled_mask, next_state, bernoulli = config.agent_manager.sample_subgoal(
-                state=environment.state,
-                current_mask=current_mask,
+            # 1. Manager forward pass
+            probs = manager_model(state, current_mask)
+            
+            # 2. Sample an action (Exploration) instead of thresholding
+            m = Bernoulli(probs)
+            sampled_action = m.sample()
+            
+            # 3. Enforce Monotonicity (Cannot unsolve pieces)
+            next_mask = torch.max(current_mask, sampled_action)
+            
+            step_reward = torch.zeros(batch_size, device=device)
+            
+            # 4. Check for stalling
+            no_progress = (next_mask == current_mask).all(dim=1)
+            
+            # 5. Hand off to the Low-Level Worker
+            # The worker attempts to solve the pieces defined in next_mask
+            # Note: worker_agent.solve_batch handles the batched evaluation efficiently.
+            steps_taken, success = worker_agent.solve_batch(
+                state, piece_masks=next_mask
             )
+            
+            # 6. Calculate Reward
+            for i in range(batch_size):
+                if not active_mask[i]:
+                    continue
+                    
+                if no_progress[i]:
+                    step_reward[i] = -10.0 # Penalty for not progressing
+                    active_mask[i] = False # Terminate episode early
+                elif success[i]:
+                    step_reward[i] = -steps_taken[i].float() # Reward encourages shorter paths
+                    current_mask[i] = next_mask[i]
+                    if current_mask[i].sum() == 8:
+                        active_mask[i] = False # Terminate episode (Success)
+                else:
+                    step_reward[i] = -100.0 # Huge penalty for impossible/hard subgoals
+                    active_mask[i] = False # Terminate episode early
+                    
+            # Store log probabilities and rewards for backprop
+            saved_log_probs.append(m.log_prob(sampled_action).sum(dim=1))
+            rewards.append(step_reward)
+            
+        # --- Policy Gradient Update (End of Episode) ---
+        # Calculate discounted returns (Standard RL math)
+        returns = []
+        G = torch.zeros(batch_size, device=device)
+        for r in reversed(rewards):
+            G = r + 0.99 * G
+            returns.insert(0, G.clone())
+            
+        returns = torch.stack(returns)
+        log_probs = torch.stack(saved_log_probs)
+        valid_masks = torch.stack(valid_masks)
+        
+        # Normalize returns for stability
+        if valid_masks.sum() > 1:
+            mean_return = returns[valid_masks].mean()
+            std_return = returns[valid_masks].std()
+            returns = (returns - mean_return) / (std_return + 1e-8)
 
-            if torch.equal(next_state, current_mask):
-                # No new subgoals predicted, end episode with negative reward
-                rewards.append(-10.0)  # penalty for not progressing
-                saved_log_probs.append(bernoulli.log_prob(sampled_mask).sum())
-                break
+        # Apply valid_masks so we only penalize/reward active steps
+        policy_loss = -(log_probs * returns * valid_masks.float())
+        
+        optimizer.zero_grad()
+        loss = policy_loss.sum() / valid_masks.sum()
+        loss.backward()
+        optimizer.step()
+        
+        fully_solved = (current_mask.sum(dim=1) == 8).sum().item()
+        print(f"Epoch {epoch:04d}/{epochs} | Loss: {loss.item():.4f} | Fully Solved: {fully_solved}/{batch_size}")
+
+
+def train_manager(config: RunConfig):
+    worker_agent = WorkerAgent(
+        heuristic_model=config.model_worker,
+        env=config.env,
+        max_expansions=1000,
+        weight=1.0,
+        batch_size=100
+    )
+    
+    print(f"Starting Unsupervised HRL Training on {config.env.device}...")
+    train_unsupervised_hrl(
+        manager_model=config.agent_manager.model,
+        worker_agent=worker_agent,
+        env=config.env,
+        epochs=config.epochs
+    )
 
 
 if __name__ == "__main__":

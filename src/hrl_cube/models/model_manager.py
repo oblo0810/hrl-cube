@@ -36,6 +36,7 @@ class ManagerModel(nn.Module):
             if self.one_hot_depth > 0
             else self.state_dim
         )
+        in_features += self.mask_dim  # Account for concatenating current_mask
 
         self.input_layer = nn.Sequential(nn.Linear(in_features, hidden_dim), nn.ReLU())
 
@@ -49,7 +50,13 @@ class ManagerModel(nn.Module):
         """
         Predicts the next few cubes to be solved.
         """
-        x = torch.cat([state, current_mask], dim=1)
+        if self.one_hot_depth > 0:
+            state_processed = F.one_hot(state.long(), self.one_hot_depth).float()
+            state_processed = torch.flatten(state_processed, start_dim=1)
+        else:
+            state_processed = state.float()
+
+        x = torch.cat([state_processed, current_mask], dim=1)
         x = self.input_layer(x)
 
         for block in self.res_blocks:
