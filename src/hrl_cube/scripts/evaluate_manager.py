@@ -52,16 +52,16 @@ def evaluate_manager(
     ordering = []
 
     for _ in range(8):
-        # Manager picks the next piece deterministically (argmax instead of sample)
-        # Note: ManagerAgent.sample_subgoal currently samples, we might want greedy selection for eval
-        with torch.no_grad():
-            probs = manager.model(state_batched, mask_batched)
-            # Mask out already solved pieces
-            probs[mask_batched.bool()] = 0.0
-            piece = probs.argmax(dim=1).item()
-            ordering.append(piece)
+        # Manager picks the next piece deterministically
+        next_mask_batched = manager.select_subgoal(state_batched, mask_batched)
+        next_mask = next_mask_batched.squeeze(0)
+        
+        # Deduce the chosen piece
+        diff = next_mask - current_mask
+        piece = diff.nonzero(as_tuple=True)[0][0].item()
+        ordering.append(piece)
 
-        current_mask[piece] = 1.0
+        current_mask = next_mask
         result = worker.search(current_state, current_mask)
 
         if not result.solved:
@@ -117,10 +117,11 @@ def run_evaluation(
         },  # Try to solve all 8 at once
     }
 
-    env.reset()
-    # Generate identical scrambles for fair comparison
-    env.scramble(max_len=scramble_length)
-    test_states = [env.state[0].clone() for _ in range(num_cubes)]
+    test_states = []
+    for _ in range(num_cubes):
+        env.reset()
+        env.scramble(max_len=scramble_length)
+        test_states.append(env.state[0].clone())
 
     for i in tqdm(range(num_cubes), desc="Evaluating Baselines"):
         state = test_states[i]

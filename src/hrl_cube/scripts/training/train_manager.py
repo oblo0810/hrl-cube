@@ -19,7 +19,7 @@ class RunConfig:
     model_type: str = "ManagerModel"
     env_name: str = "Cube2x2Batch"
     epochs: int = 1000
-    batch_size: int = 48
+    batch_size: int = 256
     max_scramble_length: int = 20
 
     def save(self, save_dir: str):
@@ -216,7 +216,7 @@ if __name__ == "__main__":
         env=env,
         max_expansions=200,
         weight=1.0,
-        batch_size=100,
+        batch_size=1028,
     )
 
     print(f"Starting Unsupervised HRL Training on {device}...")

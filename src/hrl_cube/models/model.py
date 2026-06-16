@@ -190,8 +190,11 @@ class WorkerAgent:
         )
         if self.env.check_if_solved(state.unsqueeze(0), sticker_mask).item():
             return SearchResult(
-                solved=True, num_moves=0, num_expansions=0,
-                solved_state=state.clone(), move_path=[],
+                solved=True,
+                num_moves=0,
+                num_expansions=0,
+                solved_state=state.clone(),
+                move_path=[],
             )
 
         # Open list: (f, tiebreaker, g, state_tuple, state_tensor)
@@ -336,6 +339,74 @@ class WorkerAgent:
                 solved_states[i] = result.solved_state
 
         return move_counts, solved_flags, solved_states
+
+    @torch.no_grad()
+    def greedy_solve_batch(
+        self,
+        states: torch.Tensor,
+        piece_masks: torch.Tensor,
+        max_steps: int = 15,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Runs a fully vectorized, purely greedy search on the GPU.
+
+        This entirely bypasses A* search and the Python GIL. It evaluates all 12 moves
+        for all B cubes in parallel, picks the best one according to the heuristic,
+        and updates the state.
+        """
+        b = states.shape[0]
+        current_states = states.clone()
+        move_counts = torch.zeros(b, dtype=torch.long, device=self.device)
+
+        # Initial check
+        sticker_masks = get_sticker_mask_from_piece_mask(current_states, piece_masks)
+        solved_flags = self.env.check_if_solved(current_states, sticker_masks)
+
+        active_mask = ~solved_flags
+
+        for step in range(max_steps):
+            if not active_mask.any():
+                break
+
+            active_indices = active_mask.nonzero(as_tuple=True)[0]
+            active_states = current_states[active_indices]
+            active_piece_masks = piece_masks[active_indices]
+
+            # Expand all 12 moves for active states -> [active_B, 12, 24]
+            children = self._expand(active_states)
+            flat_children = children.view(-1, 24)
+
+            # Evaluate heuristic for all B*12 children
+            expanded_masks = (
+                active_piece_masks.unsqueeze(1).expand(-1, 12, -1).reshape(-1, 8)
+            )
+            costs = self._heuristic(flat_children, expanded_masks).view(
+                len(active_indices), 12
+            )
+
+            # Pick best move (lowest cost)
+            _, best_actions = torch.min(costs, dim=1)
+
+            # Transition to best state
+            next_states = children[torch.arange(len(active_indices)), best_actions]
+
+            current_states[active_indices] = next_states
+            move_counts[active_indices] += 1
+
+            # Check if solved
+            next_sticker_masks = get_sticker_mask_from_piece_mask(
+                next_states, active_piece_masks
+            )
+            newly_solved = self.env.check_if_solved(next_states, next_sticker_masks)
+
+            # Update tracking tensors
+            solved_flags[active_indices[newly_solved]] = True
+            active_mask[active_indices[newly_solved]] = False
+
+        # Mark failures
+        move_counts[active_mask] = -1
+
+        # Return states (it will return the partially solved states for failed ones too, which is fine)
+        return move_counts, solved_flags, current_states
 
     # -- internals ----------------------------------------------------------
 
