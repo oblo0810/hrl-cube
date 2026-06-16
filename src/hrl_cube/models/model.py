@@ -125,6 +125,8 @@ class SearchResult:
     solved: bool
     num_moves: int  # -1 when unsolved
     num_expansions: int
+    solved_state: torch.Tensor | None = None
+    move_path: list[int] | None = None  # action indices into env.move_names
 
 
 class WorkerAgent:
@@ -164,15 +166,19 @@ class WorkerAgent:
         self,
         state: torch.Tensor,
         piece_mask: torch.Tensor,
+        *,
+        track_path: bool = False,
     ) -> SearchResult:
         """Run BWAS for a single state towards a piece-mask subgoal.
 
         Args:
             state: ``[24]`` integer tensor – the scrambled cube state.
             piece_mask: ``[8]`` bool/int tensor – which pieces must be solved.
+            track_path: If ``True``, reconstruct and return the move sequence.
 
         Returns:
-            A ``SearchResult`` with solved flag, move count, and expansions.
+            A ``SearchResult`` with solved flag, move count, expansions,
+            and optionally the solved state and move path.
         """
         state = state.to(self.device)
         piece_mask = piece_mask.to(self.device)
@@ -183,7 +189,10 @@ class WorkerAgent:
             piece_mask,
         )
         if self.env.check_if_solved(state.unsqueeze(0), sticker_mask).item():
-            return SearchResult(solved=True, num_moves=0, num_expansions=0)
+            return SearchResult(
+                solved=True, num_moves=0, num_expansions=0,
+                solved_state=state.clone(), move_path=[],
+            )
 
         # Open list: (f, tiebreaker, g, state_tuple, state_tensor)
         counter = itertools.count()
@@ -197,6 +206,11 @@ class WorkerAgent:
         )
 
         expansions = 0
+
+        # Parent pointers for path reconstruction: child_key -> (parent_key, action_id)
+        came_from: dict[tuple[int, ...], tuple[tuple[int, ...], int]] | None = (
+            {} if track_path else None
+        )
 
         while open_list and expansions < self.max_expansions:
             # --- Pop a batch of nodes from the open list ---
@@ -230,10 +244,21 @@ class WorkerAgent:
 
             for i, node in enumerate(batch_nodes):
                 if solved_matrix[i].any().item():
+                    solved_action = solved_matrix[i].nonzero(as_tuple=True)[0][0].item()
+                    goal_state = children[i, solved_action]
+                    path = (
+                        self._reconstruct_path(
+                            came_from, batch_nodes[i][3], solved_action
+                        )
+                        if track_path
+                        else None
+                    )
                     return SearchResult(
                         solved=True,
                         num_moves=parent_gs[i] + 1,
                         num_expansions=expansions,
+                        solved_state=goal_state,
+                        move_path=path,
                     )
 
             # --- Filter unseen children and compute heuristics ---
@@ -248,6 +273,8 @@ class WorkerAgent:
                     if key not in closed:
                         new_children.append(child)
                         new_meta.append((g, key))
+                        if came_from is not None and key not in came_from:
+                            came_from[key] = (batch_nodes[i][3], a)
 
             if not new_children:
                 continue
@@ -264,11 +291,27 @@ class WorkerAgent:
 
         return SearchResult(solved=False, num_moves=-1, num_expansions=expansions)
 
+    def _reconstruct_path(
+        self,
+        came_from: dict[tuple[int, ...], tuple[tuple[int, ...], int]],
+        goal_parent_key: tuple[int, ...],
+        goal_action: int,
+    ) -> list[int]:
+        """Trace parent pointers back to the start and return the action sequence."""
+        path = [goal_action]
+        current = goal_parent_key
+        while current in came_from:
+            parent_key, action = came_from[current]
+            path.append(action)
+            current = parent_key
+        path.reverse()
+        return path
+
     def solve_batch(
         self,
         states: torch.Tensor,
         piece_masks: torch.Tensor,
-    ) -> tuple[torch.Tensor, torch.Tensor]:
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Run independent searches for a batch of states.
 
         Args:
@@ -278,17 +321,21 @@ class WorkerAgent:
         Returns:
             move_counts: ``[N]`` int tensor (``-1`` = failure).
             solved_flags: ``[N]`` bool tensor.
+            solved_states: ``[N, 24]`` tensor with the updated state for successful searches (original state for failures).
         """
         n = states.shape[0]
         move_counts = torch.full((n,), -1, dtype=torch.long, device=self.device)
         solved_flags = torch.zeros(n, dtype=torch.bool, device=self.device)
+        solved_states = states.clone()
 
         for i in range(n):
             result = self.search(states[i], piece_masks[i])
             move_counts[i] = result.num_moves
             solved_flags[i] = result.solved
+            if result.solved and result.solved_state is not None:
+                solved_states[i] = result.solved_state
 
-        return move_counts, solved_flags
+        return move_counts, solved_flags, solved_states
 
     # -- internals ----------------------------------------------------------
 

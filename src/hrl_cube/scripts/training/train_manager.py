@@ -110,12 +110,18 @@ def train_unsupervised_hrl(
             success = torch.zeros(batch_size, dtype=torch.bool, device=device)
 
             if len(active_indices) > 0:
-                worker_steps, worker_success = worker_agent.solve_batch(
+                worker_steps, worker_success, solved_states = worker_agent.solve_batch(
                     state[active_indices],
                     piece_masks=next_mask[active_indices],
                 )
                 steps_taken[active_indices] = worker_steps
                 success[active_indices] = worker_success
+                
+                # UPDATE STATE: Manager and Worker now step forward in the environment!
+                successful_local_indices = worker_success.nonzero(as_tuple=True)[0]
+                if len(successful_local_indices) > 0:
+                    successful_global_indices = active_indices[successful_local_indices]
+                    state[successful_global_indices] = solved_states[successful_local_indices]
 
             # 3. Calculate Reward
             step_reward = torch.zeros(batch_size, device=device)
@@ -126,8 +132,9 @@ def train_unsupervised_hrl(
                     current_mask[i] = next_mask[i].detach()
                     if current_mask[i].sum() == 8:
                         active_mask[i] = False  # Fully solved!
+                        step_reward[i] += 20.0  # Bonus for successfully finishing the puzzle!
                 else:
-                    step_reward[i] = -1.0  # Gentle penalty for worker failure
+                    step_reward[i] = -5.0  # Harsher penalty for worker failure
                     active_mask[i] = False
 
             # 4. Store log probabilities, entropies, and rewards
@@ -146,10 +153,10 @@ def train_unsupervised_hrl(
             G = r + gamma * G
             returns.insert(0, G.clone())
 
-        returns = torch.stack(returns)       # [steps, batch]
+        returns = torch.stack(returns)  # [steps, batch]
         log_probs = torch.stack(saved_log_probs)  # [steps, batch]
-        entropies = torch.stack(saved_entropies)   # [steps, batch]
-        valid_masks = torch.stack(valid_masks)     # [steps, batch]
+        entropies = torch.stack(saved_entropies)  # [steps, batch]
+        valid_masks = torch.stack(valid_masks)  # [steps, batch]
 
         num_valid = valid_masks.sum()
 
