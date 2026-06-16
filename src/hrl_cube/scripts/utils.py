@@ -1,5 +1,8 @@
+import os
 import torch
 from hrl_cube.models.model import ResNetModel
+
+from datetime import datetime
 
 
 def load_model(model_path: str, device: torch.device) -> ResNetModel:
@@ -23,3 +26,13 @@ def load_model(model_path: str, device: torch.device) -> ResNetModel:
             continue
 
     raise RuntimeError(f"Could not load model from {model_path}")
+
+
+def save_final_model(model: torch.nn.Module, base_dir: str = "saved_models") -> str:
+    run_timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    save_dir = os.path.join(base_dir, run_timestamp)
+    os.makedirs(save_dir, exist_ok=True)
+    save_path = os.path.join(save_dir, "model_final.pt")
+    torch.save(model.state_dict(), save_path)
+    print(f"\n✅ Training Complete! Final model saved to: {save_path}")
+    return save_dir

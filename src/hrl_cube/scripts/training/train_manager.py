@@ -1,4 +1,6 @@
-from dataclasses import dataclass
+import json
+import os
+from dataclasses import asdict, dataclass
 
 import torch
 import torch.nn as nn
@@ -9,42 +11,21 @@ from tqdm import tqdm
 from hrl_cube.environments.cube2 import Cube2x2Batch
 from hrl_cube.models.model import ResNetModel, WorkerAgent
 from hrl_cube.models.model_manager import ManagerAgent, ManagerModel
-from hrl_cube.scripts.utils import load_model
+from hrl_cube.scripts.utils import load_model, save_final_model
 
 
 @dataclass
 class RunConfig:
-    model_worker: ResNetModel
-    agent_manager: ManagerAgent
-    env: Cube2x2Batch
+    model_type: str = "ManagerModel"
+    env_name: str = "Cube2x2Batch"
     epochs: int = 1000
-    batch_size: int = 1024
+    batch_size: int = 48
     max_scramble_length: int = 20
 
-
-def get_config() -> RunConfig:
-    import argparse
-
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-    parser = argparse.ArgumentParser(description="Test model output on scrambled cube")
-    parser.add_argument(
-        "--model",
-        type=str,
-        required=True,
-        help="Path to saved model checkpoint",
-    )
-
-    args = parser.parse_args()
-
-    model = load_model(args.model, device)
-
-    model_manager = ManagerModel().to(device)
-    agent_manager = ManagerAgent(model=model_manager)
-
-    env = Cube2x2Batch(batch_size=48, device=device)
-
-    return RunConfig(model_worker=model, agent_manager=agent_manager, env=env)
+    def save(self, save_dir: str):
+        config_path = os.path.join(save_dir, "run_config.json")
+        with open(config_path, "w") as f:
+            json.dump(asdict(self), f, indent=4)
 
 
 def train_unsupervised_hrl(
@@ -116,12 +97,14 @@ def train_unsupervised_hrl(
                 )
                 steps_taken[active_indices] = worker_steps
                 success[active_indices] = worker_success
-                
+
                 # UPDATE STATE: Manager and Worker now step forward in the environment!
                 successful_local_indices = worker_success.nonzero(as_tuple=True)[0]
                 if len(successful_local_indices) > 0:
                     successful_global_indices = active_indices[successful_local_indices]
-                    state[successful_global_indices] = solved_states[successful_local_indices]
+                    state[successful_global_indices] = solved_states[
+                        successful_local_indices
+                    ]
 
             # 3. Calculate Reward
             step_reward = torch.zeros(batch_size, device=device)
@@ -132,7 +115,9 @@ def train_unsupervised_hrl(
                     current_mask[i] = next_mask[i].detach()
                     if current_mask[i].sum() == 8:
                         active_mask[i] = False  # Fully solved!
-                        step_reward[i] += 20.0  # Bonus for successfully finishing the puzzle!
+                        step_reward[i] += (
+                            20.0  # Bonus for successfully finishing the puzzle!
+                        )
                 else:
                     step_reward[i] = -5.0  # Harsher penalty for worker failure
                     active_mask[i] = False
@@ -198,24 +183,50 @@ def train_unsupervised_hrl(
         )
 
 
-def train_manager(config: RunConfig):
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Train HRL Manager")
+    parser.add_argument(
+        "--model",
+        type=str,
+        required=True,
+        help="Path to saved worker model checkpoint",
+    )
+    parser.add_argument(
+        "--epochs",
+        type=int,
+        required=False,
+        default=1000,
+        help="Number of training iterations",
+    )
+    args = parser.parse_args()
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    config = RunConfig(epochs=args.epochs)
+
+    # Initialize complex objects outside of the configuration
+    model_worker = load_model(args.model, device)
+    model_manager = ManagerModel().to(device)
+    agent_manager = ManagerAgent(model=model_manager)
+    env = Cube2x2Batch(batch_size=config.batch_size, device=device)
+
     worker_agent = WorkerAgent(
-        heuristic_model=config.model_worker,
-        env=config.env,
+        heuristic_model=model_worker,
+        env=env,
         max_expansions=200,
         weight=1.0,
         batch_size=100,
     )
 
-    print(f"Starting Unsupervised HRL Training on {config.env.device}...")
+    print(f"Starting Unsupervised HRL Training on {device}...")
     train_unsupervised_hrl(
-        manager_model=config.agent_manager.model,
+        manager_model=model_manager,
         worker_agent=worker_agent,
-        env=config.env,
+        env=env,
         epochs=config.epochs,
     )
 
-
-if __name__ == "__main__":
-    config = get_config()
-    train_manager(config=config)
+    # Save the model and the configuration
+    save_dir = save_final_model(model_manager, base_dir="saved_manager_models")
+    config.save(save_dir)

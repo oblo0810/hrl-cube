@@ -14,13 +14,7 @@ from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask
 # Best model so far: src/hrl_cube/scripts/saved_models/2026-05-27_15-36-22/model_final.pt
 
 
-def save_final_model(model: torch.nn.Module, base_dir: str = "saved_models"):
-    run_timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    save_dir = os.path.join(base_dir, run_timestamp)
-    os.makedirs(save_dir, exist_ok=True)
-    save_path = os.path.join(save_dir, "model_final.pt")
-    torch.save(model.state_dict(), save_path)
-    print(f"\n✅ Training Complete! Final model saved to: {save_path}")
+from hrl_cube.scripts.utils import save_final_model
 
 
 def train(
