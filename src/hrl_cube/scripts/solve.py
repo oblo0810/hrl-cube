@@ -4,7 +4,7 @@ import torch
 from hrl_cube.environments.cube2 import Cube2x2Batch
 from hrl_cube.models.model import WorkerAgent
 from hrl_cube.models.model_manager import ManagerAgent, ManagerModel
-from hrl_cube.scripts.utils import load_model
+from hrl_cube.scripts.utils import load_manager_model, load_model
 
 
 class Solver:
@@ -34,10 +34,7 @@ class Solver:
         )
 
         # Load Manager
-        self.manager_net = ManagerModel().to(device)
-        self.manager_net.load_state_dict(
-            torch.load(manager_model_path, map_location=device, weights_only=True)
-        )
+        self.manager_net = load_manager_model(manager_model_path, device)
         self.manager_net.eval()
         self.manager = ManagerAgent(model=self.manager_net)
 

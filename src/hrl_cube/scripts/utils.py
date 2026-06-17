@@ -5,8 +5,30 @@ from hrl_cube.models.model import ResNetModel
 from datetime import datetime
 
 
+import json
+from hrl_cube.models.model import ModelConfig
+from hrl_cube.models.model_manager import ManagerModel, ManagerModelConfig
+
 def load_model(model_path: str, device: torch.device) -> ResNetModel:
-    """Load a saved model from disk, auto-detecting state_dim."""
+    """Load a saved worker model from disk, reading model_config.json if available."""
+    config_path = os.path.join(os.path.dirname(model_path), "model_config.json")
+    if os.path.exists(config_path):
+        with open(config_path, "r") as f:
+            config_dict = json.load(f)
+        config = ModelConfig(**config_dict)
+        model = ResNetModel(
+            state_dim=config.state_dim,
+            one_hot_depth=config.one_hot_depth,
+            h1_dim=config.h1_dim,
+            resnet_dim=config.resnet_dim,
+            num_resnet_blocks=config.num_resnet_blocks,
+            out_dim=config.out_dim,
+            batch_norm=config.batch_norm,
+        ).to(device)
+        model.load_state_dict(torch.load(model_path, map_location=device))
+        model.eval()
+        return model
+
     for state_dim in [48, 24]:
         try:
             model = ResNetModel(
@@ -26,6 +48,27 @@ def load_model(model_path: str, device: torch.device) -> ResNetModel:
             continue
 
     raise RuntimeError(f"Could not load model from {model_path}")
+
+def load_manager_model(model_path: str, device: torch.device) -> ManagerModel:
+    """Load a saved manager model from disk, reading manager_model_config.json if available."""
+    config_path = os.path.join(os.path.dirname(model_path), "manager_model_config.json")
+    if os.path.exists(config_path):
+        with open(config_path, "r") as f:
+            config_dict = json.load(f)
+        config = ManagerModelConfig(**config_dict)
+    else:
+        config = ManagerModelConfig()
+
+    model = ManagerModel(
+        state_dim=config.state_dim,
+        one_hot_depth=config.one_hot_depth,
+        mask_dim=config.mask_dim,
+        hidden_dim=config.hidden_dim,
+        num_resnet_blocks=config.num_resnet_blocks,
+    ).to(device)
+    model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
+    model.eval()
+    return model
 
 
 def save_final_model(model: torch.nn.Module, base_dir: str = "saved_models") -> str:

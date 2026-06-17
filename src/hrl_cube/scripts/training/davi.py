@@ -63,11 +63,11 @@ def davi(
     model_config: ModelConfig,
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    
+
     os.makedirs("worker_training_logs", exist_ok=True)
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     log_file = os.path.join("worker_training_logs", f"training_log_{timestamp}.txt")
-    
+
     log(f"Training on: {device}", log_file)
 
     running_error = run_config.error_threshold
@@ -140,11 +140,13 @@ def davi(
                 log(f"Iteration {iteration} | Loss: {loss:.4f}", log_file)
                 log(
                     "Overwriting Model_Theta with current model parameters for next iteration...",
-                    log_file
+                    log_file,
                 )
                 model_theta.load_state_dict(model.state_dict())
     except KeyboardInterrupt:
-        log("\nTraining interrupted by user! Saving current model progress...", log_file)
+        log(
+            "\nTraining interrupted by user! Saving current model progress...", log_file
+        )
 
     return model, log_file
 
@@ -166,5 +168,5 @@ if __name__ == "__main__":
     save_dir = save_final_model(model)
     run_config.save(save_dir)
     model_config.save(save_dir)
-    
+
     shutil.copy(log_file, os.path.join(save_dir, "training_log.txt"))

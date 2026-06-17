@@ -7,7 +7,7 @@ from tqdm import tqdm
 from hrl_cube.environments.cube2 import Cube2x2Batch
 from hrl_cube.models.model import WorkerAgent
 from hrl_cube.models.model_manager import ManagerAgent, ManagerModel
-from hrl_cube.scripts.utils import load_model
+from hrl_cube.scripts.utils import load_manager_model, load_model
 
 
 def evaluate_ordering(
@@ -98,11 +98,10 @@ def run_evaluation(
     worker = WorkerAgent(heuristic_model=worker_net, env=env, max_expansions=500)
 
     # Load Manager
-    manager_net = ManagerModel().to(device)
     if manager_path:
-        manager_net.load_state_dict(
-            torch.load(manager_path, map_location=device, weights_only=True)
-        )
+        manager_net = load_manager_model(manager_path, device)
+    else:
+        manager_net = ManagerModel().to(device)
     manager_net.eval()
     manager = ManagerAgent(model=manager_net)
 
