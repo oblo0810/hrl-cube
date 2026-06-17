@@ -9,8 +9,8 @@ from torch.distributions import Categorical
 from tqdm import tqdm
 
 from hrl_cube.environments.cube2 import Cube2x2Batch
-from hrl_cube.models.model import ResNetModel, WorkerAgent
-from hrl_cube.models.model_manager import ManagerAgent, ManagerModel
+from hrl_cube.models.model import WorkerAgent
+from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, ManagerModelConfig
 from hrl_cube.scripts.utils import load_model, save_final_model
 
 
@@ -207,7 +207,14 @@ if __name__ == "__main__":
 
     # Initialize complex objects outside of the configuration
     model_worker = load_model(args.model, device)
-    model_manager = ManagerModel().to(device)
+    manager_config = ManagerModelConfig()
+    model_manager = ManagerModel(
+        state_dim=manager_config.state_dim,
+        one_hot_depth=manager_config.one_hot_depth,
+        mask_dim=manager_config.mask_dim,
+        hidden_dim=manager_config.hidden_dim,
+        num_resnet_blocks=manager_config.num_resnet_blocks,
+    ).to(device)
     agent_manager = ManagerAgent(model=model_manager)
     env = Cube2x2Batch(batch_size=config.batch_size, device=device)
 
@@ -230,3 +237,4 @@ if __name__ == "__main__":
     # Save the model and the configuration
     save_dir = save_final_model(model_manager, base_dir="saved_manager_models")
     config.save(save_dir)
+    manager_config.save(save_dir)

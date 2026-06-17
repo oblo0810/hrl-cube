@@ -9,7 +9,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from hrl_cube.models.model import ResNetModel
+from hrl_cube.models.model import ResNetModel, ModelConfig
 from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask
 
 
@@ -17,23 +17,6 @@ from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask
 
 
 from hrl_cube.scripts.utils import save_final_model
-
-
-@dataclass
-class ModelConfig:
-    state_dim: int = 24  # Redundant goal state dropped
-    one_hot_depth: int = 6
-    h1_dim: int = 1024
-    resnet_dim: int = 256
-    num_resnet_blocks: int = 2
-    out_dim: int = 1
-    batch_norm: bool = True
-
-    def save(self, save_dir: str):
-        config_path = os.path.join(save_dir, "model_config.json")
-
-        with open(config_path, "w") as f:
-            json.dump(asdict(self), f, indent=4)
 
 
 @dataclass

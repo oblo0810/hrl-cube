@@ -5,7 +5,7 @@ from tqdm import tqdm
 
 from hrl_cube.environments.cube2 import Cube2x2Batch
 from hrl_cube.models.model import WorkerAgent
-from hrl_cube.models.model_manager import ManagerAgent, ManagerModel
+from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, ManagerModelConfig
 from hrl_cube.scripts.utils import load_model, save_final_model
 from hrl_cube.scripts.training.train_manager import RunConfig
 
@@ -173,10 +173,17 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    config = RunConfig(epochs=1000, batch_size=1048)
+    config = RunConfig(epochs=10_000, batch_size=2048)
 
     model_worker = load_model(args.model, device)
-    model_manager = ManagerModel().to(device)
+    manager_config = ManagerModelConfig()
+    model_manager = ManagerModel(
+        state_dim=manager_config.state_dim,
+        one_hot_depth=manager_config.one_hot_depth,
+        mask_dim=manager_config.mask_dim,
+        hidden_dim=manager_config.hidden_dim,
+        num_resnet_blocks=manager_config.num_resnet_blocks,
+    ).to(device)
     env = Cube2x2Batch(batch_size=config.batch_size, device=device)
 
     worker_agent = WorkerAgent(
@@ -197,3 +204,4 @@ if __name__ == "__main__":
 
     save_dir = save_final_model(model_manager, base_dir="saved_manager_models")
     config.save(save_dir)
+    manager_config.save(save_dir)

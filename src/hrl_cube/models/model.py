@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import heapq
 import itertools
-from dataclasses import dataclass
+import json
+import os
+from dataclasses import asdict, dataclass
 
 import torch
 import torch.nn as nn
@@ -13,6 +15,23 @@ from hrl_cube.environments.cube2 import (
     apply_sticker_mask,
     get_sticker_mask_from_piece_mask,
 )
+
+
+@dataclass
+class ModelConfig:
+    state_dim: int = 24  # Redundant goal state dropped
+    one_hot_depth: int = 6
+    h1_dim: int = 1024
+    resnet_dim: int = 256
+    num_resnet_blocks: int = 2
+    out_dim: int = 1
+    batch_norm: bool = True
+
+    def save(self, save_dir: str):
+        config_path = os.path.join(save_dir, "model_config.json")
+
+        with open(config_path, "w") as f:
+            json.dump(asdict(self), f, indent=4)
 
 
 class ResNetBlock(nn.Module):

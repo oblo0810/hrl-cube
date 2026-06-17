@@ -1,7 +1,26 @@
+import json
+import os
+from dataclasses import asdict, dataclass
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch.distributions import Categorical
+
+
+@dataclass
+class ManagerModelConfig:
+    state_dim: int = 24
+    one_hot_depth: int = 6
+    mask_dim: int = 8
+    hidden_dim: int = 1024
+    num_resnet_blocks: int = 3
+
+    def save(self, save_dir: str):
+        config_path = os.path.join(save_dir, "manager_model_config.json")
+
+        with open(config_path, "w") as f:
+            json.dump(asdict(self), f, indent=4)
 
 
 class ResidualBlock(nn.Module):
