@@ -4,6 +4,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime
 import json
 import os
+import shutil
 
 import torch
 import torch.nn as nn
@@ -17,6 +18,12 @@ from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask
 
 
 from hrl_cube.scripts.utils import save_final_model
+
+
+def log(msg: str, log_file: str):
+    print(msg)
+    with open(log_file, "a") as f:
+        f.write(msg + "\n")
 
 
 @dataclass
@@ -56,7 +63,12 @@ def davi(
     model_config: ModelConfig,
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Training on: {device}")
+    
+    os.makedirs("worker_training_logs", exist_ok=True)
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    log_file = os.path.join("worker_training_logs", f"training_log_{timestamp}.txt")
+    
+    log(f"Training on: {device}", log_file)
 
     running_error = run_config.error_threshold
 
@@ -118,22 +130,23 @@ def davi(
                 y=y,
             )
 
-            if iteration % run_config.convergence_check_interval / 10 == 0:
-                print(f"Iteration {iteration} | Loss: {loss:.4f}")
+            if iteration % (run_config.convergence_check_interval // 10) == 0:
+                log(f"Iteration {iteration} | Loss: {loss:.4f}", log_file)
 
             if (
                 iteration % run_config.convergence_check_interval == 0
                 and loss < running_error
             ):
-                print(f"Iteration {iteration} | Loss: {loss:.4f}")
-                print(
-                    "Overwriting Model_Theta with current model parameters for next iteration..."
+                log(f"Iteration {iteration} | Loss: {loss:.4f}", log_file)
+                log(
+                    "Overwriting Model_Theta with current model parameters for next iteration...",
+                    log_file
                 )
                 model_theta.load_state_dict(model.state_dict())
     except KeyboardInterrupt:
-        print("\nTraining interrupted by user! Saving current model progress...")
+        log("\nTraining interrupted by user! Saving current model progress...", log_file)
 
-    return model
+    return model, log_file
 
 
 if __name__ == "__main__":
@@ -149,7 +162,9 @@ if __name__ == "__main__":
         num_resnet_blocks=3,
     )
 
-    model = davi(run_config, model_config)
+    model, log_file = davi(run_config, model_config)
     save_dir = save_final_model(model)
     run_config.save(save_dir)
     model_config.save(save_dir)
+    
+    shutil.copy(log_file, os.path.join(save_dir, "training_log.txt"))
