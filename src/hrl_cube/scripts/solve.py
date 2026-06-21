@@ -3,7 +3,7 @@ import torch
 
 from hrl_cube.environments.cube2 import Cube2x2Batch
 from hrl_cube.models.model import WorkerAgent
-from hrl_cube.models.model_manager import ManagerAgent, ManagerModel
+from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, _mask_logits
 from hrl_cube.scripts.utils import load_manager_model, load_model
 
 
@@ -28,7 +28,7 @@ class Solver:
         self.worker = WorkerAgent(
             heuristic_model=self.worker_net,
             env=self.env,
-            max_expansions=200,
+            max_expansions=1000,
             weight=1.0,
             batch_size=100,
         )
@@ -103,6 +103,79 @@ class Solver:
 
         return {"success": True, "total_moves": total_moves, "steps": steps}
 
+    def solve_backtracking(
+        self, initial_state: torch.Tensor, max_tries: int = 100
+    ) -> dict:
+        """
+        Solves a single scrambled cube using DFS backtracking on Manager subgoals.
+        """
+        current_state = initial_state.clone().to(self.device)
+        current_mask = torch.zeros(8, device=self.device)
+
+        stack = []
+
+        def push_children(state, mask, steps):
+            with torch.no_grad():
+                logits = self.manager_net(state.unsqueeze(0), mask.unsqueeze(0))
+            masked_logits = _mask_logits(logits, mask.unsqueeze(0)).squeeze(0)
+            valid_pieces = (mask == 0).nonzero(as_tuple=True)[0]
+            valid_logits = masked_logits[valid_pieces]
+            sorted_indices = valid_logits.argsort()  # ascending
+            sorted_pieces = valid_pieces[sorted_indices]
+
+            for piece in sorted_pieces:
+                stack.append((state, mask, piece.item(), steps))
+
+        push_children(current_state, current_mask, [])
+
+        tries = 0
+
+        while stack and tries < max_tries:
+            state, mask, piece_to_try, steps = stack.pop()
+            tries += 1
+
+            next_mask = mask.clone()
+            next_mask[piece_to_try] = 1.0
+
+            result = self.worker.search(state, next_mask, track_path=True)
+
+            if result.solved:
+                move_path = result.move_path or []
+                moves_notation = (
+                    " ".join([self.env.move_names[a] for a in move_path])
+                    if move_path
+                    else "(already solved)"
+                )
+
+                new_step = {
+                    "step": len(steps) + 1,
+                    "piece_solved": piece_to_try,
+                    "mask_so_far": next_mask.clone().tolist(),
+                    "num_moves": result.num_moves,
+                    "move_path": move_path,
+                    "moves_notation": moves_notation,
+                }
+                new_steps = steps + [new_step]
+
+                if next_mask.sum().item() == 8:
+                    total_moves = sum(s["num_moves"] for s in new_steps)
+                    return {
+                        "success": True,
+                        "total_moves": total_moves,
+                        "steps": new_steps,
+                        "tries": tries,
+                    }
+                else:
+                    push_children(result.solved_state, next_mask, new_steps)
+
+        return {
+            "success": False,
+            "total_moves": -1,
+            "steps": [],
+            "reason": f"Exceeded max_tries ({max_tries}) or exhausted search space.",
+            "tries": tries,
+        }
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
@@ -120,21 +193,46 @@ if __name__ == "__main__":
         default=20,
         help="Length of random scramble to test",
     )
+    parser.add_argument(
+        "--backtrack",
+        action="store_true",
+        help="Use backtracking if the worker fails.",
+    )
+    parser.add_argument(
+        "--max-tries",
+        type=int,
+        default=100,
+        help="Maximum number of worker searches during backtracking.",
+    )
     args = parser.parse_args()
 
     print("Loading models...")
     solver = Solver(args.worker_model, args.manager_model)
 
-    print(f"\nGenerating scramble of length {args.scramble_length}...")
+    print(f"\nGenerating scramble of max length {args.scramble_length}...")
     solver.env.reset()
-    solver.env.scramble(max_len=args.scramble_length)
+    lengths, action_ids = solver.env.scramble(
+        max_len=args.scramble_length, return_action_ids=True
+    )
+    actual_length = lengths[0].item()
+    scramble_moves = [
+        solver.env.move_names[action_ids[step, 0].item()]
+        for step in range(actual_length)
+    ]
+    scramble_notation = " ".join(scramble_moves) if scramble_moves else "(0 moves)"
+    print(f"Scramble ({actual_length} moves): {scramble_notation}")
+
     scramble_state = solver.env.state[0].clone()
 
     print("\nSolving...")
-    result = solver.solve(scramble_state)
+    if args.backtrack:
+        result = solver.solve_backtracking(scramble_state, max_tries=args.max_tries)
+    else:
+        result = solver.solve(scramble_state)
 
     if result["success"]:
-        print(f"\n✅ Cube Solved in {result['total_moves']} total moves!\n")
+        tries_info = f" (in {result['tries']} tries)" if "tries" in result else ""
+        print(f"\n✅ Cube Solved in {result['total_moves']} total moves{tries_info}!\n")
         for step in result["steps"]:
             print(f"Step {step['step']}: Manager picked piece {step['piece_solved']}")
             print(

@@ -74,7 +74,7 @@ def train_heuristic_hrl(
                     worker_agent.greedy_solve_batch(
                         state[active_indices],
                         piece_masks=next_mask[active_indices],
-                        max_steps=15,
+                        max_steps=20,
                     )
                 )
                 steps_taken[active_indices] = worker_steps
@@ -173,7 +173,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    config = RunConfig(epochs=2_500, batch_size=2048)
+    config = RunConfig(epochs=10_000, batch_size=2048)
 
     model_worker = load_model(args.model, device)
     manager_config = ManagerModelConfig()
