@@ -152,16 +152,19 @@ def davi(
 
 
 if __name__ == "__main__":
+    # Hyperparameters scaled down for a 2x2 Cube (State space: ~3.6 million)
     run_config = RunConfig(
-        batch_size=4048,
-        training_iterations=150_000,
-        convergence_check_interval=500,
+        batch_size=4096,
+        max_scramble_length=30,  # 2x2 God's number is 11-14. 15 is plenty.
+        training_iterations=400_000,
+        convergence_check_interval=200,  # Check frequently so Model_Theta updates!
         error_threshold=0.05,
     )
     model_config = ModelConfig(
         h1_dim=2048,
         resnet_dim=512,
-        num_resnet_blocks=3,
+        num_resnet_blocks=2,
+        batch_norm=True,
     )
 
     model, log_file = davi(run_config, model_config)

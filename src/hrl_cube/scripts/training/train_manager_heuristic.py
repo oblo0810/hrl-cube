@@ -173,7 +173,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    config = RunConfig(epochs=10_000, batch_size=2048)
+    config = RunConfig(epochs=2_500, batch_size=2048)
 
     model_worker = load_model(args.model, device)
     manager_config = ManagerModelConfig()
@@ -195,12 +195,15 @@ if __name__ == "__main__":
     )
 
     print(f"Starting Heuristic HRL Training on {device}...")
-    train_heuristic_hrl(
-        manager_model=model_manager,
-        worker_agent=worker_agent,
-        env=env,
-        epochs=config.epochs,
-    )
+    try:
+        train_heuristic_hrl(
+            manager_model=model_manager,
+            worker_agent=worker_agent,
+            env=env,
+            epochs=config.epochs,
+        )
+    except KeyboardInterrupt:
+        print("\nTraining interrupted by user! Saving current model progress...")
 
     save_dir = save_final_model(model_manager, base_dir="saved_manager_models")
     config.save(save_dir)

@@ -227,12 +227,15 @@ if __name__ == "__main__":
     )
 
     print(f"Starting Unsupervised HRL Training on {device}...")
-    train_unsupervised_hrl(
-        manager_model=model_manager,
-        worker_agent=worker_agent,
-        env=env,
-        epochs=config.epochs,
-    )
+    try:
+        train_unsupervised_hrl(
+            manager_model=model_manager,
+            worker_agent=worker_agent,
+            env=env,
+            epochs=config.epochs,
+        )
+    except KeyboardInterrupt:
+        print("\nTraining interrupted by user! Saving current model progress...")
 
     # Save the model and the configuration
     save_dir = save_final_model(model_manager, base_dir="saved_manager_models")

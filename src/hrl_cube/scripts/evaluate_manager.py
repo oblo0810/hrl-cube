@@ -55,7 +55,7 @@ def evaluate_manager(
         # Manager picks the next piece deterministically
         next_mask_batched = manager.select_subgoal(state_batched, mask_batched)
         next_mask = next_mask_batched.squeeze(0)
-        
+
         # Deduce the chosen piece
         diff = next_mask - current_mask
         piece = diff.nonzero(as_tuple=True)[0][0].item()
@@ -95,7 +95,7 @@ def run_evaluation(
     # Load Worker
     worker_net = load_model(worker_path, device)
     env = Cube2x2Batch(batch_size=1, device=device)
-    worker = WorkerAgent(heuristic_model=worker_net, env=env, max_expansions=500)
+    worker = WorkerAgent(heuristic_model=worker_net, env=env, max_expansions=10_000)
 
     # Load Manager
     if manager_path:
