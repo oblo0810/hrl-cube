@@ -243,6 +243,13 @@ def mask_cube_states(states, k_tensor):
 
 class Cube2x2Batch:
     def __init__(self, batch_size: int, device: torch.device):
+        """
+        Initializes the batched 2x2 Rubik's Cube environment.
+
+        Args:
+            batch_size: The number of cubes to simulate in parallel.
+            device: The PyTorch device (CPU or CUDA) to store tensors on.
+        """
         self.batch_size = batch_size
         self.device = device
         self._solved_state = _SOLVED_STATE.to(device)

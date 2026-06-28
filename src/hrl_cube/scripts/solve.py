@@ -52,6 +52,7 @@ class Solver:
         current_mask = torch.zeros(8, device=self.device)
 
         total_moves = 0
+        total_expansions = 0
         steps = []
 
         for step_idx in range(8):
@@ -78,6 +79,7 @@ class Solver:
                 }
 
             total_moves += result.num_moves
+            total_expansions += result.num_expansions
             move_path = result.move_path or []
             moves_notation = (
                 " ".join([self.env.move_names[a] for a in move_path])
@@ -91,6 +93,7 @@ class Solver:
                     "piece_solved": selected_piece,
                     "mask_so_far": next_mask.clone().tolist(),
                     "num_moves": result.num_moves,
+                    "num_expansions": result.num_expansions,
                     "move_path": move_path,
                     "moves_notation": moves_notation,
                 }
@@ -101,7 +104,7 @@ class Solver:
             current_state = result.solved_state
             current_mask = next_mask
 
-        return {"success": True, "total_moves": total_moves, "steps": steps}
+        return {"success": True, "total_moves": total_moves, "total_expansions": total_expansions, "steps": steps}
 
     def solve_backtracking(
         self, initial_state: torch.Tensor, max_tries: int = 100
@@ -152,6 +155,7 @@ class Solver:
                     "piece_solved": piece_to_try,
                     "mask_so_far": next_mask.clone().tolist(),
                     "num_moves": result.num_moves,
+                    "num_expansions": result.num_expansions,
                     "move_path": move_path,
                     "moves_notation": moves_notation,
                 }
@@ -159,9 +163,11 @@ class Solver:
 
                 if next_mask.sum().item() == 8:
                     total_moves = sum(s["num_moves"] for s in new_steps)
+                    total_expansions = sum(s["num_expansions"] for s in new_steps)
                     return {
                         "success": True,
                         "total_moves": total_moves,
+                        "total_expansions": total_expansions,
                         "steps": new_steps,
                         "tries": tries,
                     }

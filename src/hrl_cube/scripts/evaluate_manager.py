@@ -6,8 +6,7 @@ from tqdm import tqdm
 
 from hrl_cube.environments.cube2 import Cube2x2Batch
 from hrl_cube.models.model import WorkerAgent
-from hrl_cube.models.model_manager import ManagerAgent, ManagerModel
-from hrl_cube.scripts.utils import load_manager_model, load_model
+from hrl_cube.scripts.solve import Solver
 
 
 def evaluate_ordering(
@@ -37,73 +36,16 @@ def evaluate_ordering(
     }
 
 
-def evaluate_manager(
-    manager: ManagerAgent, worker: WorkerAgent, initial_state: torch.Tensor
-) -> dict:
-    """Evaluates the sequence dynamically chosen by the Manager model."""
-    current_state = initial_state.clone()
-    current_mask = torch.zeros(8, device=initial_state.device)
-    # The manager takes batched input, so we unsqueeze
-    state_batched = current_state.unsqueeze(0)
-    mask_batched = current_mask.unsqueeze(0)
-
-    total_moves = 0
-    total_expansions = 0
-    ordering = []
-
-    for _ in range(8):
-        # Manager picks the next piece deterministically
-        next_mask_batched = manager.select_subgoal(state_batched, mask_batched)
-        next_mask = next_mask_batched.squeeze(0)
-
-        # Deduce the chosen piece
-        diff = next_mask - current_mask
-        piece = diff.nonzero(as_tuple=True)[0][0].item()
-        ordering.append(piece)
-
-        current_mask = next_mask
-        result = worker.search(current_state, current_mask)
-
-        if not result.solved:
-            return {
-                "success": False,
-                "total_moves": -1,
-                "total_expansions": -1,
-                "ordering": ordering,
-            }
-
-        total_moves += result.num_moves
-        total_expansions += result.num_expansions
-        current_state = result.solved_state
-        mask_batched = current_mask.unsqueeze(0)
-        state_batched = current_state.unsqueeze(0)
-
-    return {
-        "success": True,
-        "total_moves": total_moves,
-        "total_expansions": total_expansions,
-        "ordering": ordering,
-    }
-
-
 def run_evaluation(
-    manager_path: str, worker_path: str, num_cubes: int = 100, scramble_length: int = 14
+    manager_path: str, worker_path: str, num_cubes: int = 100, scramble_length: int = 14, backtrack: bool = False
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}\n")
 
-    # Load Worker
-    worker_net = load_model(worker_path, device)
-    env = Cube2x2Batch(batch_size=1, device=device)
-    worker = WorkerAgent(heuristic_model=worker_net, env=env, max_expansions=10_000)
-
-    # Load Manager
-    if manager_path:
-        manager_net = load_manager_model(manager_path, device)
-    else:
-        manager_net = ManagerModel().to(device)
-    manager_net.eval()
-    manager = ManagerAgent(model=manager_net)
+    solver = Solver(worker_path, manager_path, device)
+    worker = solver.worker
+    worker.max_expansions = 10_000
+    env = solver.env
 
     # Metrics
     stats = {
@@ -115,6 +57,8 @@ def run_evaluation(
             "expansions": [],
         },  # Try to solve all 8 at once
     }
+    if backtrack:
+        stats["manager_backtrack"] = {"successes": 0, "moves": [], "expansions": [], "tries": []}
 
     test_states = []
     for _ in range(num_cubes):
@@ -126,11 +70,20 @@ def run_evaluation(
         state = test_states[i]
 
         # 1. Manager Performance
-        mgr_res = evaluate_manager(manager, worker, state)
-        if mgr_res["success"]:
+        mgr_res = solver.solve(state)
+        if mgr_res.get("success"):
             stats["manager"]["successes"] += 1
             stats["manager"]["moves"].append(mgr_res["total_moves"])
-            stats["manager"]["expansions"].append(mgr_res["total_expansions"])
+            stats["manager"]["expansions"].append(mgr_res.get("total_expansions", 0))
+            
+        # 1b. Manager Backtrack Performance
+        if backtrack:
+            mgr_bt_res = solver.solve_backtracking(state, max_tries=100)
+            if mgr_bt_res.get("success"):
+                stats["manager_backtrack"]["successes"] += 1
+                stats["manager_backtrack"]["moves"].append(mgr_bt_res["total_moves"])
+                stats["manager_backtrack"]["expansions"].append(mgr_bt_res.get("total_expansions", 0))
+                stats["manager_backtrack"]["tries"].append(mgr_bt_res.get("tries", 0))
 
         # 2. Random Ordering Performance
         rand_ordering = list(range(8))
@@ -164,6 +117,9 @@ def run_evaluation(
         if succ > 0:
             print(f"  Avg Moves: {avg_moves:.1f}")
             print(f"  Avg A* Expansions: {avg_expansions:.1f}")
+            if "tries" in data:
+                avg_tries = sum(data["tries"]) / succ
+                print(f"  Avg Backtrack Tries: {avg_tries:.1f}")
 
 
 if __name__ == "__main__":
@@ -179,6 +135,11 @@ if __name__ == "__main__":
     )
     parser.add_argument("--num-cubes", type=int, default=100)
     parser.add_argument("--scramble", type=int, default=14)
+    parser.add_argument(
+        "--backtrack",
+        action="store_true",
+        help="Evaluate the backtracking version of the manager alongside the baseline.",
+    )
     args = parser.parse_args()
 
     run_evaluation(
@@ -186,4 +147,5 @@ if __name__ == "__main__":
         worker_path=args.worker_model,
         num_cubes=args.num_cubes,
         scramble_length=args.scramble,
+        backtrack=args.backtrack,
     )
