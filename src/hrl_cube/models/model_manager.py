@@ -15,6 +15,7 @@ class ManagerModelConfig:
     mask_dim: int = 8
     hidden_dim: int = 1024
     num_resnet_blocks: int = 3
+    is_hybrid: bool = False
 
     def save(self, save_dir: str):
         config_path = os.path.join(save_dir, "manager_model_config.json")

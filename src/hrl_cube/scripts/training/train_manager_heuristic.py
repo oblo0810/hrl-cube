@@ -21,6 +21,7 @@ def train_heuristic_hrl(
     curriculum_epochs=200,
     min_scramble=1,
     max_scramble=20,
+    hybrid=False,
 ):
     optimizer = torch.optim.Adam(manager_model.parameters(), lr=1e-4)
     device = env.device
@@ -49,20 +50,27 @@ def train_heuristic_hrl(
         manager_steps = torch.zeros(batch_size, device=device)
 
         # Episode loop: each step selects exactly 1 new piece (max 8 steps)
-        for step in range(8):
+        max_steps = 5 if hybrid else 8
+        for step in range(max_steps):
             if not active_mask.any():
                 break
 
             manager_steps[active_mask] += 1
             valid_masks.append(active_mask.clone())
 
-            # 1. Manager forward pass
-            selected_piece, next_mask, dist = ManagerAgent(
-                model=manager_model
-            ).sample_subgoal(
-                state=state,
-                current_mask=current_mask.detach(),
-            )
+            if hybrid and step == 4:
+                # 1. Final shot: No Manager, just set next_mask to full ones
+                next_mask = torch.ones(batch_size, 8, device=device)
+                dist = None
+                selected_piece = None
+            else:
+                # 1. Manager forward pass
+                selected_piece, next_mask, dist = ManagerAgent(
+                    model=manager_model
+                ).sample_subgoal(
+                    state=state,
+                    current_mask=current_mask.detach(),
+                )
 
             # 2. Hand off to Worker (Greedy Rollout)
             active_indices = active_mask.nonzero(as_tuple=True)[0]
@@ -103,12 +111,13 @@ def train_heuristic_hrl(
                     active_mask[i] = False
 
             # 4. Store log probabilities, entropies, and rewards
-            saved_log_probs.append(dist.log_prob(selected_piece))
-            saved_entropies.append(dist.entropy())
+            if dist is not None:
+                saved_log_probs.append(dist.log_prob(selected_piece))
+                saved_entropies.append(dist.entropy())
             rewards.append(step_reward)
 
         # --- Policy Gradient Update ---
-        if not rewards:
+        if not saved_log_probs:
             continue
 
         returns = []
@@ -121,6 +130,11 @@ def train_heuristic_hrl(
         log_probs = torch.stack(saved_log_probs)
         entropies = torch.stack(saved_entropies)
         valid_masks = torch.stack(valid_masks)
+
+        # Truncate returns and valid_masks to match the number of manager actions
+        num_manager_actions = len(saved_log_probs)
+        returns = returns[:num_manager_actions]
+        valid_masks = valid_masks[:num_manager_actions]
 
         num_valid = valid_masks.sum()
 
@@ -170,13 +184,18 @@ if __name__ == "__main__":
         required=True,
         help="Path to saved worker model checkpoint",
     )
+    parser.add_argument(
+        "--hybrid",
+        action="store_true",
+        help="Train the manager to only predict the first 4 pieces.",
+    )
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     config = RunConfig(epochs=20_000, batch_size=4096)
 
     model_worker = load_model(args.model, device)
-    manager_config = ManagerModelConfig()
+    manager_config = ManagerModelConfig(is_hybrid=args.hybrid)
     model_manager = ManagerModel(
         state_dim=manager_config.state_dim,
         one_hot_depth=manager_config.one_hot_depth,
@@ -201,6 +220,7 @@ if __name__ == "__main__":
             worker_agent=worker_agent,
             env=env,
             epochs=config.epochs,
+            hybrid=args.hybrid,
         )
     except KeyboardInterrupt:
         print("\nTraining interrupted by user! Saving current model progress...")

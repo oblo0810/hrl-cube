@@ -10,7 +10,7 @@ from hrl_cube.scripts.solve import Solver
 
 
 def evaluate_ordering(
-    worker: WorkerAgent, initial_state: torch.Tensor, ordering: list[int]
+    worker: WorkerAgent, initial_state: torch.Tensor, ordering: list[int], one_shot_rest: bool = False
 ) -> dict:
     """Evaluates a specific ordering of pieces."""
     current_state = initial_state.clone()
@@ -29,6 +29,17 @@ def evaluate_ordering(
         total_expansions += result.num_expansions
         current_state = result.solved_state
 
+    if one_shot_rest and current_mask.sum().item() < 8:
+        current_mask = torch.ones(8, device=initial_state.device)
+        result = worker.search(current_state, current_mask)
+
+        if not result.solved:
+            return {"success": False, "total_moves": -1, "total_expansions": -1}
+
+        total_moves += result.num_moves
+        total_expansions += result.num_expansions
+        current_state = result.solved_state
+
     return {
         "success": True,
         "total_moves": total_moves,
@@ -37,7 +48,7 @@ def evaluate_ordering(
 
 
 def run_evaluation(
-    manager_path: str, worker_path: str, num_cubes: int = 100, scramble_length: int = 14, backtrack: bool = False
+    manager_path: str, worker_path: str, num_cubes: int = 100, scramble_length: int = 14, backtrack: bool = False, hybrid: bool = False, static: bool = False
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}\n")
@@ -59,6 +70,10 @@ def run_evaluation(
     }
     if backtrack:
         stats["manager_backtrack"] = {"successes": 0, "moves": [], "expansions": [], "tries": []}
+    if hybrid:
+        stats["manager_hybrid"] = {"successes": 0, "moves": [], "expansions": []}
+    if static:
+        stats["static_hybrid"] = {"successes": 0, "moves": [], "expansions": []}
 
     test_states = []
     for _ in range(num_cubes):
@@ -84,6 +99,22 @@ def run_evaluation(
                 stats["manager_backtrack"]["moves"].append(mgr_bt_res["total_moves"])
                 stats["manager_backtrack"]["expansions"].append(mgr_bt_res.get("total_expansions", 0))
                 stats["manager_backtrack"]["tries"].append(mgr_bt_res.get("tries", 0))
+
+        # 1c. Manager Hybrid Performance
+        if hybrid:
+            mgr_hyb_res = solver.solve_hybrid(state, hrl_steps=4)
+            if mgr_hyb_res.get("success"):
+                stats["manager_hybrid"]["successes"] += 1
+                stats["manager_hybrid"]["moves"].append(mgr_hyb_res["total_moves"])
+                stats["manager_hybrid"]["expansions"].append(mgr_hyb_res.get("total_expansions", 0))
+
+        # 1d. Static Hybrid Performance
+        if static:
+            static_res = evaluate_ordering(worker, state, [0, 1, 2, 3], one_shot_rest=True)
+            if static_res.get("success"):
+                stats["static_hybrid"]["successes"] += 1
+                stats["static_hybrid"]["moves"].append(static_res["total_moves"])
+                stats["static_hybrid"]["expansions"].append(static_res.get("total_expansions", 0))
 
         # 2. Random Ordering Performance
         rand_ordering = list(range(8))
@@ -140,6 +171,16 @@ if __name__ == "__main__":
         action="store_true",
         help="Evaluate the backtracking version of the manager alongside the baseline.",
     )
+    parser.add_argument(
+        "--hybrid",
+        action="store_true",
+        help="Evaluate the hybrid manager (4 HRL steps + 1 full shot).",
+    )
+    parser.add_argument(
+        "--static",
+        action="store_true",
+        help="Evaluate a static hybrid ordering (pieces 0, 1, 2, 3 then full shot).",
+    )
     args = parser.parse_args()
 
     run_evaluation(
@@ -148,4 +189,6 @@ if __name__ == "__main__":
         num_cubes=args.num_cubes,
         scramble_length=args.scramble,
         backtrack=args.backtrack,
+        hybrid=args.hybrid,
+        static=args.static,
     )

@@ -1,4 +1,5 @@
 import torch
+from hrl_cube.environments.environment import Environment
 
 # 2x2 facelet indexing uses 3x3 corner positions in URFDLB order.
 _FACELETS_2X2_IN_3X3 = torch.tensor(
@@ -241,7 +242,7 @@ def mask_cube_states(states, k_tensor):
     return apply_sticker_mask(states, sticker_mask)
 
 
-class Cube2x2Batch:
+class Cube2x2Batch(Environment):
     def __init__(self, batch_size: int, device: torch.device):
         """
         Initializes the batched 2x2 Rubik's Cube environment.
@@ -250,29 +251,14 @@ class Cube2x2Batch:
             batch_size: The number of cubes to simulate in parallel.
             device: The PyTorch device (CPU or CUDA) to store tensors on.
         """
-        self.batch_size = batch_size
-        self.device = device
-        self._solved_state = _SOLVED_STATE.to(device)
-        self.state = self._solved_state.repeat(batch_size, 1)
-        self.mask = torch.ones(batch_size, 24, dtype=torch.bool, device=device)
-        self.move_names = _MOVE_NAMES
-        self.move_perm = torch.stack(
-            [
-                _MOVE_PERMS_2X2["U"],
-                _MOVE_PERMS_2X2["U_INV"],
-                _MOVE_PERMS_2X2["D"],
-                _MOVE_PERMS_2X2["D_INV"],
-                _MOVE_PERMS_2X2["F"],
-                _MOVE_PERMS_2X2["F_INV"],
-                _MOVE_PERMS_2X2["B"],
-                _MOVE_PERMS_2X2["B_INV"],
-                _MOVE_PERMS_2X2["L"],
-                _MOVE_PERMS_2X2["L_INV"],
-                _MOVE_PERMS_2X2["R"],
-                _MOVE_PERMS_2X2["R_INV"],
-            ],
-            dim=0,
-        ).to(device)
+        super().__init__(
+            state_dim=24,
+            batch_size=batch_size,
+            device=device,
+            _solved_state=_SOLVED_STATE,
+            move_names=_MOVE_NAMES,
+            move_perms=[_MOVE_PERMS_2X2[m] for m in _MOVE_NAMES],
+        )
 
     def reset(self) -> torch.Tensor:
         self.state = self._solved_state.repeat(self.batch_size, 1)

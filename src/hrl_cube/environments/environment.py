@@ -30,7 +30,7 @@ class Environment(ABC):
         self.state = self._solved_state.repeat(batch_size, 1)
         self.mask = torch.ones(batch_size, state_dim, dtype=torch.bool, device=device)
         self.move_names = move_names
-        self.move_perms = torch.stack(move_perms, dim=0).to(device)
+        self.move_perm = torch.stack(move_perms, dim=0).to(device)
 
     @abstractmethod
     def reset(self) -> torch.Tensor:
@@ -109,9 +109,7 @@ class Environment(ABC):
         pass
 
     @abstractmethod
-    def check_if_solved(
-        self, states: torch.Tensor, mask: torch.Tensor
-    ) -> torch.Tensor:
+    def check_if_solved(self, states: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
         """
         Checks whether the given states are solved according to the provided mask.
 
