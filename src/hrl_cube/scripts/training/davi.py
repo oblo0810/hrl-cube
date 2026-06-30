@@ -12,6 +12,7 @@ import torch.nn.functional as F
 
 from hrl_cube.models.model import ResNetModel, ModelConfig
 from hrl_cube.environments.cube2 import Cube2x2Batch
+from hrl_cube.environments.fifteen_puzzle import FifteenPuzzleBatch
 
 
 # Best model so far: src/hrl_cube/scripts/saved_models/2026-05-27_15-36-22/model_final.pt
@@ -33,7 +34,7 @@ class RunConfig:
     training_iterations: int = 10_000
     convergence_check_interval: int = 50
     error_threshold: float = 0.05
-    cube_type: int = 2
+    env_name: str = "cube2"
 
     def save(self, save_dir: str):
         config_path = os.path.join(save_dir, "run_config.json")
@@ -87,7 +88,12 @@ def davi(
 
     model_theta = copy.deepcopy(model)
 
-    env = Cube2x2Batch(batch_size=run_config.batch_size, device=device)
+    if run_config.env_name == "cube2":
+        env = Cube2x2Batch(batch_size=run_config.batch_size, device=device)
+    elif run_config.env_name == "15puzzle":
+        env = FifteenPuzzleBatch(batch_size=run_config.batch_size, device=device)
+    else:
+        raise ValueError(f"Unknown environment {run_config.env_name}")
 
     try:
         for iteration in range(run_config.training_iterations):
@@ -151,15 +157,26 @@ def davi(
 
 
 if __name__ == "__main__":
-    # Hyperparameters scaled down for a 2x2 Cube (State space: ~3.6 million)
+    import argparse
+    parser = argparse.ArgumentParser(description="Train Worker (DAVI)")
+    parser.add_argument("--env", type=str, choices=["cube2", "15puzzle"], default="cube2", help="Environment to train on")
+    args = parser.parse_args()
+
+    max_scramble = 30 if args.env == "cube2" else 50
+    state_dim = 24 if args.env == "cube2" else 16
+    one_hot_depth = 6 if args.env == "cube2" else 16
+
     run_config = RunConfig(
         batch_size=4096,
-        max_scramble_length=30,  # 2x2 God's number is 11-14. 15 is plenty.
+        max_scramble_length=max_scramble,
         training_iterations=400_000,
-        convergence_check_interval=200,  # Check frequently so Model_Theta updates!
+        convergence_check_interval=200,
         error_threshold=0.05,
+        env_name=args.env,
     )
     model_config = ModelConfig(
+        state_dim=state_dim,
+        one_hot_depth=one_hot_depth,
         h1_dim=2048,
         resnet_dim=512,
         num_resnet_blocks=2,
