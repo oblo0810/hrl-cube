@@ -12,8 +12,6 @@ import torch.nn.functional as F
 
 from hrl_cube.environments.cube2 import (
     Cube2x2Batch,
-    apply_sticker_mask,
-    get_sticker_mask_from_piece_mask,
 )
 
 
@@ -260,8 +258,7 @@ class WorkerAgent:
 
             # --- Goal check (batched) ---
             flat_children = children.view(-1, self.env.state_dim)  # [B*12, 24]
-            flat_masks = get_sticker_mask_from_piece_mask(flat_children, piece_mask)
-            solved_flat = self.env.check_if_solved(flat_children, flat_masks)
+            solved_flat = self.env.check_if_solved(flat_children, piece_mask=piece_mask)
             solved_matrix = solved_flat.view(len(batch_nodes), self.num_actions)
 
             for i, node in enumerate(batch_nodes):
@@ -431,10 +428,8 @@ class WorkerAgent:
     # -- internals ----------------------------------------------------------
 
     def _expand(self, states: torch.Tensor) -> torch.Tensor:
-        """Apply all 12 moves to each state. Returns ``[B, 12, 24]``."""
-        perm = self.env.move_perm.unsqueeze(0).expand(states.shape[0], -1, -1)
-        states_exp = states.unsqueeze(1).expand(-1, self.num_actions, -1)
-        return torch.gather(states_exp, 2, perm)
+        """Apply all actions to each state. Returns ``[B, num_actions, state_dim]``."""
+        return self.env.expand(states)
 
     @torch.no_grad()
     def _heuristic(
@@ -443,8 +438,6 @@ class WorkerAgent:
         piece_mask: torch.Tensor,
     ) -> torch.Tensor:
         """Evaluate the value network on masked states. Returns ``[N]``."""
-        sticker_masks = get_sticker_mask_from_piece_mask(states, piece_mask)
-        one_hot = F.one_hot(states.long(), num_classes=6).float()
-        masked = apply_sticker_mask(one_hot, sticker_masks)
+        masked = self.env.get_masked_states(states, piece_mask)
         self.model.eval()
         return self.model(masked).squeeze(-1)

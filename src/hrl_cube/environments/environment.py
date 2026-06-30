@@ -61,15 +61,9 @@ class Environment(ABC):
         pass
 
     @abstractmethod
-    def apply_piece_mask(self, piece_mask: torch.Tensor) -> torch.Tensor:
+    def apply_internal_mask(self, states: torch.Tensor, internal_mask: torch.Tensor) -> torch.Tensor:
         """
-        Applies a piece-level mask to the environment.
-
-        Args:
-            piece_mask (torch.Tensor): A tensor indicating which pieces to mask.
-
-        Returns:
-            torch.Tensor: The resulting masked state.
+        Applies the internal environment mask directly to states.
         """
         pass
 
@@ -114,15 +108,35 @@ class Environment(ABC):
         pass
 
     @abstractmethod
-    def check_if_solved(self, states: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+    def check_if_solved(self, states: torch.Tensor, piece_mask: torch.Tensor | None = None) -> torch.Tensor:
         """
         Checks whether the given states are solved according to the provided mask.
 
         Args:
             states (torch.Tensor): The states to check.
-            mask (torch.Tensor): The mask to apply during the check.
+            piece_mask (torch.Tensor): The piece mask to apply during the check.
 
         Returns:
             torch.Tensor: A boolean tensor indicating which states are solved.
+        """
+        pass
+
+    @abstractmethod
+    def expand(self, states: torch.Tensor) -> torch.Tensor:
+        """
+        Applies all possible moves to the given states.
+
+        Args:
+            states: Tensor of shape [B, state_dim]
+            
+        Returns:
+            Tensor of shape [B, num_actions, state_dim]
+        """
+        pass
+
+    @abstractmethod
+    def get_masked_states(self, states: torch.Tensor, piece_mask: torch.Tensor) -> torch.Tensor:
+        """
+        Returns the one-hot encoded and masked states for the heuristic.
         """
         pass

@@ -11,7 +11,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from hrl_cube.models.model import ResNetModel, ModelConfig
-from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask
+from hrl_cube.environments.cube2 import Cube2x2Batch
 
 
 # Best model so far: src/hrl_cube/scripts/saved_models/2026-05-27_15-36-22/model_final.pt
@@ -105,10 +105,9 @@ def davi(
 
             # --- 3. Masking (same mask per cube across all its neighbors) ---
             num_actions = raw_states.shape[1]
-            masked_flat_batch = apply_sticker_mask(states_one_hot, flat_masks)
+            masked_flat_batch = env.apply_internal_mask(flat_states, flat_masks)
 
-            current_one_hot = F.one_hot(env.state, num_classes=6).float()
-            masked_current = apply_sticker_mask(current_one_hot, env.mask)
+            masked_current = env.apply_internal_mask(env.state, env.mask)
 
             with torch.no_grad():
                 next_state_costs = model_theta(masked_flat_batch).view(
