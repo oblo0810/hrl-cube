@@ -1,0 +1,9 @@
+{
+    "state_dim": 24,
+    "one_hot_depth": 6,
+    "h1_dim": 2048,
+    "resnet_dim": 512,
+    "num_resnet_blocks": 2,
+    "out_dim": 1,
+    "batch_norm": true
+}

@@ -182,6 +182,104 @@ class Solver:
             "tries": tries,
         }
 
+    def solve_hybrid(self, initial_state: torch.Tensor, hrl_steps: int = 4) -> dict:
+        """
+        Solves the cube by using the Manager for the first `hrl_steps` pieces,
+        and then letting the Worker solve the rest of the cube directly.
+        """
+        current_state = initial_state.clone().to(self.device)
+        current_mask = torch.zeros(8, device=self.device)
+
+        total_moves = 0
+        total_expansions = 0
+        steps = []
+
+        # 1. Manager-guided steps
+        for step_idx in range(hrl_steps):
+            next_mask_batched = self.manager.select_subgoal(
+                current_state.unsqueeze(0), current_mask.unsqueeze(0)
+            )
+            next_mask = next_mask_batched.squeeze(0)
+
+            diff = next_mask - current_mask
+            selected_piece = diff.nonzero(as_tuple=True)[0][0].item()
+
+            result = self.worker.search(current_state, next_mask, track_path=True)
+
+            if not result.solved:
+                return {
+                    "success": False,
+                    "total_moves": -1,
+                    "steps": steps,
+                    "reason": f"Worker failed to solve piece {selected_piece} at step {step_idx + 1}",
+                }
+
+            total_moves += result.num_moves
+            total_expansions += result.num_expansions
+            move_path = result.move_path or []
+            moves_notation = (
+                " ".join([self.env.move_names[a] for a in move_path])
+                if move_path
+                else "(already solved)"
+            )
+
+            steps.append(
+                {
+                    "step": step_idx + 1,
+                    "piece_solved": selected_piece,
+                    "mask_so_far": next_mask.clone().tolist(),
+                    "num_moves": result.num_moves,
+                    "num_expansions": result.num_expansions,
+                    "move_path": move_path,
+                    "moves_notation": moves_notation,
+                }
+            )
+
+            assert result.solved_state is not None
+            current_state = result.solved_state
+            current_mask = next_mask
+
+        # 2. Worker solves the rest directly
+        if current_mask.sum().item() < 8:
+            next_mask = torch.ones(8, device=self.device)
+            result = self.worker.search(current_state, next_mask, track_path=True)
+
+            if not result.solved:
+                return {
+                    "success": False,
+                    "total_moves": -1,
+                    "steps": steps,
+                    "reason": "Worker failed to solve the remaining pieces.",
+                }
+
+            total_moves += result.num_moves
+            total_expansions += result.num_expansions
+            move_path = result.move_path or []
+            moves_notation = (
+                " ".join([self.env.move_names[a] for a in move_path])
+                if move_path
+                else "(already solved)"
+            )
+
+            steps.append(
+                {
+                    "step": hrl_steps + 1,
+                    "piece_solved": "Rest of Cube",
+                    "mask_so_far": next_mask.clone().tolist(),
+                    "num_moves": result.num_moves,
+                    "num_expansions": result.num_expansions,
+                    "move_path": move_path,
+                    "moves_notation": moves_notation,
+                }
+            )
+
+        return {
+            "success": True,
+            "total_moves": total_moves,
+            "total_expansions": total_expansions,
+            "steps": steps,
+        }
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
@@ -210,6 +308,11 @@ if __name__ == "__main__":
         default=100,
         help="Maximum number of worker searches during backtracking.",
     )
+    parser.add_argument(
+        "--hybrid",
+        action="store_true",
+        help="Use hybrid mode: Manager solves first 4 pieces, Worker solves the rest directly.",
+    )
     args = parser.parse_args()
 
     print("Loading models...")
@@ -231,7 +334,9 @@ if __name__ == "__main__":
     scramble_state = solver.env.state[0].clone()
 
     print("\nSolving...")
-    if args.backtrack:
+    if args.hybrid:
+        result = solver.solve_hybrid(scramble_state, hrl_steps=4)
+    elif args.backtrack:
         result = solver.solve_backtracking(scramble_state, max_tries=args.max_tries)
     else:
         result = solver.solve(scramble_state)

@@ -1,0 +1,7 @@
+{
+    "model_type": "ManagerModel",
+    "env_name": "Cube2x2Batch",
+    "epochs": 10000,
+    "batch_size": 2048,
+    "max_scramble_length": 20
+}

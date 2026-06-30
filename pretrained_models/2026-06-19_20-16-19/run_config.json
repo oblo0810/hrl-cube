@@ -1,0 +1,8 @@
+{
+    "batch_size": 4096,
+    "max_scramble_length": 30,
+    "training_iterations": 400000,
+    "convergence_check_interval": 200,
+    "error_threshold": 0.05,
+    "cube_type": 2
+}

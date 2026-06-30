@@ -173,7 +173,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    config = RunConfig(epochs=10_000, batch_size=2048)
+    config = RunConfig(epochs=20_000, batch_size=4096)
 
     model_worker = load_model(args.model, device)
     manager_config = ManagerModelConfig()
@@ -191,7 +191,7 @@ if __name__ == "__main__":
         env=env,
         max_expansions=1,  # We don't actually run search
         weight=1.0,
-        batch_size=1,
+        batch_size=4096,
     )
 
     print(f"Starting Heuristic HRL Training on {device}...")
