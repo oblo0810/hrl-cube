@@ -59,7 +59,7 @@ def train_unsupervised_hrl(
         env.scramble(max_len=scramble_len)
         state = env.state
 
-        current_mask = torch.zeros(batch_size, 8, device=device)
+        current_mask = torch.zeros(batch_size, env.num_pieces, device=device)
         active_mask = torch.ones(batch_size, dtype=torch.bool, device=device)
 
         saved_log_probs = []
@@ -69,7 +69,7 @@ def train_unsupervised_hrl(
         manager_steps = torch.zeros(batch_size, device=device)
 
         # Episode loop: each step selects exactly 1 new piece (max 8 steps)
-        for step in range(8):
+        for step in range(env.num_pieces):
             if not active_mask.any():
                 break
 
@@ -113,7 +113,7 @@ def train_unsupervised_hrl(
                 if success[i]:
                     step_reward[i] = -steps_taken[i].float()  # Shorter paths = better
                     current_mask[i] = next_mask[i].detach()
-                    if current_mask[i].sum() == 8:
+                    if current_mask[i].sum() == env.num_pieces:
                         active_mask[i] = False  # Fully solved!
                         step_reward[i] += (
                             20.0  # Bonus for successfully finishing the puzzle!
@@ -163,7 +163,7 @@ def train_unsupervised_hrl(
         optimizer.step()
 
         # Calculate extra metrics for the progress bar
-        fully_solved_mask = current_mask.sum(dim=1) == 8
+        fully_solved_mask = current_mask.sum(dim=1) == env.num_pieces
         fully_solved = fully_solved_mask.sum().item()
         avg_pieces = current_mask.sum(dim=1).float().mean().item()
 

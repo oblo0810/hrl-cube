@@ -40,7 +40,7 @@ def train_heuristic_hrl(
         env.scramble(max_len=scramble_len)
         state = env.state  # We never update this state!
 
-        current_mask = torch.zeros(batch_size, 8, device=device)
+        current_mask = torch.zeros(batch_size, env.num_pieces, device=device)
         active_mask = torch.ones(batch_size, dtype=torch.bool, device=device)
 
         saved_log_probs = []
@@ -50,7 +50,7 @@ def train_heuristic_hrl(
         manager_steps = torch.zeros(batch_size, device=device)
 
         # Episode loop: each step selects exactly 1 new piece (max 8 steps)
-        max_steps = 5 if hybrid else 8
+        max_steps = 5 if hybrid else env.num_pieces
         for step in range(max_steps):
             if not active_mask.any():
                 break
@@ -60,7 +60,7 @@ def train_heuristic_hrl(
 
             if hybrid and step == 4:
                 # 1. Final shot: No Manager, just set next_mask to full ones
-                next_mask = torch.ones(batch_size, 8, device=device)
+                next_mask = torch.ones(batch_size, env.num_pieces, device=device)
                 dist = None
                 selected_piece = None
             else:
@@ -103,7 +103,7 @@ def train_heuristic_hrl(
                 if success[i]:
                     step_reward[i] = -steps_taken[i].float()
                     current_mask[i] = next_mask[i].detach()
-                    if current_mask[i].sum() == 8:
+                    if current_mask[i].sum() == env.num_pieces:
                         active_mask[i] = False
                         step_reward[i] += 20.0
                 else:
@@ -154,7 +154,7 @@ def train_heuristic_hrl(
         optimizer.step()
 
         # Metrics
-        fully_solved_mask = current_mask.sum(dim=1) == 8
+        fully_solved_mask = current_mask.sum(dim=1) == env.num_pieces
         fully_solved = fully_solved_mask.sum().item()
         avg_pieces = current_mask.sum(dim=1).float().mean().item()
 

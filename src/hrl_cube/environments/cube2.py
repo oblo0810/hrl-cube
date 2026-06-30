@@ -253,6 +253,8 @@ class Cube2x2Batch(Environment):
         """
         super().__init__(
             state_dim=24,
+            num_pieces=8,
+            num_classes=6,
             batch_size=batch_size,
             device=device,
             _solved_state=_SOLVED_STATE,

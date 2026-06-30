@@ -6,6 +6,8 @@ class Environment(ABC):
     def __init__(
         self,
         state_dim: int,
+        num_pieces: int,
+        num_classes: int,
         batch_size: int,
         device: torch.device,
         _solved_state: torch.Tensor,
@@ -24,6 +26,9 @@ class Environment(ABC):
             move_perms: A list of 1D tensors, where each tensor is a permutation
                 array representing the state transition for a specific move.
         """
+        self.state_dim = state_dim
+        self.num_pieces = num_pieces
+        self.num_classes = num_classes
         self.batch_size = batch_size
         self.device = device
         self._solved_state = _solved_state.to(device)

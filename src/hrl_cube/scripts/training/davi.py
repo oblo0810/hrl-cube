@@ -93,15 +93,15 @@ def davi(
         for iteration in range(run_config.training_iterations):
             # --- 1. Scramble Generation (mask before scramble) ---
             k_values = torch.randint(
-                low=1, high=9, size=(run_config.batch_size,), device=device
+                low=1, high=env.num_pieces + 1, size=(run_config.batch_size,), device=device
             )
             env.scramble(run_config.max_scramble_length, k_values=k_values)
 
             # --- 2. Next States ---
             raw_states, raw_masks = env.get_next_states_and_masks()
-            flat_states = raw_states.view(-1, 24).long()
-            flat_masks = raw_masks.view(-1, 24)
-            states_one_hot = F.one_hot(flat_states, num_classes=6).float()
+            flat_states = raw_states.view(-1, env.state_dim).long()
+            flat_masks = raw_masks.view(-1, env.state_dim)
+            states_one_hot = F.one_hot(flat_states, num_classes=env.num_classes).float()
 
             # --- 3. Masking (same mask per cube across all its neighbors) ---
             num_actions = raw_states.shape[1]

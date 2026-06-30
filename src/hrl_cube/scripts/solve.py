@@ -49,13 +49,13 @@ class Solver:
             Dictionary with success flag, total_moves, and step-by-step details.
         """
         current_state = initial_state.clone().to(self.device)
-        current_mask = torch.zeros(8, device=self.device)
+        current_mask = torch.zeros(self.env.num_pieces, device=self.device)
 
         total_moves = 0
         total_expansions = 0
         steps = []
 
-        for step_idx in range(8):
+        for step_idx in range(self.env.num_pieces):
             # 1. Manager queries: Which piece next?
             # select_subgoal expects batched inputs [1, 24] and [1, 8]
             next_mask_batched = self.manager.select_subgoal(
@@ -113,7 +113,7 @@ class Solver:
         Solves a single scrambled cube using DFS backtracking on Manager subgoals.
         """
         current_state = initial_state.clone().to(self.device)
-        current_mask = torch.zeros(8, device=self.device)
+        current_mask = torch.zeros(self.env.num_pieces, device=self.device)
 
         stack = []
 
@@ -161,7 +161,7 @@ class Solver:
                 }
                 new_steps = steps + [new_step]
 
-                if next_mask.sum().item() == 8:
+                if next_mask.sum().item() == self.env.num_pieces:
                     total_moves = sum(s["num_moves"] for s in new_steps)
                     total_expansions = sum(s["num_expansions"] for s in new_steps)
                     return {
@@ -188,7 +188,7 @@ class Solver:
         and then letting the Worker solve the rest of the cube directly.
         """
         current_state = initial_state.clone().to(self.device)
-        current_mask = torch.zeros(8, device=self.device)
+        current_mask = torch.zeros(self.env.num_pieces, device=self.device)
 
         total_moves = 0
         total_expansions = 0
@@ -240,8 +240,8 @@ class Solver:
             current_mask = next_mask
 
         # 2. Worker solves the rest directly
-        if current_mask.sum().item() < 8:
-            next_mask = torch.ones(8, device=self.device)
+        if current_mask.sum().item() < self.env.num_pieces:
+            next_mask = torch.ones(self.env.num_pieces, device=self.device)
             result = self.worker.search(current_state, next_mask, track_path=True)
 
             if not result.solved:

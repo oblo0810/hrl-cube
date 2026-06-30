@@ -259,7 +259,7 @@ class WorkerAgent:
             children = self._expand(parent_states)  # [B, 12, 24]
 
             # --- Goal check (batched) ---
-            flat_children = children.view(-1, 24)  # [B*12, 24]
+            flat_children = children.view(-1, self.env.state_dim)  # [B*12, 24]
             flat_masks = get_sticker_mask_from_piece_mask(flat_children, piece_mask)
             solved_flat = self.env.check_if_solved(flat_children, flat_masks)
             solved_matrix = solved_flat.view(len(batch_nodes), self.num_actions)
@@ -391,15 +391,16 @@ class WorkerAgent:
             active_piece_masks = piece_masks[active_indices]
 
             # Expand all 12 moves for active states -> [active_B, 12, 24]
+            # Expand all actions for active states -> [num_active, num_actions, state_dim]
             children = self._expand(active_states)
-            flat_children = children.view(-1, 24)
+            flat_children = children.view(-1, self.env.state_dim)
 
-            # Evaluate heuristic for all B*12 children
+            # Evaluate heuristic for all B*num_actions children
             expanded_masks = (
-                active_piece_masks.unsqueeze(1).expand(-1, 12, -1).reshape(-1, 8)
+                active_piece_masks.unsqueeze(1).expand(-1, self.num_actions, -1).reshape(-1, self.env.num_pieces)
             )
             costs = self._heuristic(flat_children, expanded_masks).view(
-                len(active_indices), 12
+                num_active, self.num_actions
             )
 
             # Pick best move (lowest cost)
