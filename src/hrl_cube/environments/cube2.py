@@ -1,5 +1,4 @@
 import torch
-from hrl_cube.environments.environment import Environment
 
 # 2x2 facelet indexing uses 3x3 corner positions in URFDLB order.
 _FACELETS_2X2_IN_3X3 = torch.tensor(
@@ -241,12 +240,8 @@ def mask_cube_states(states, k_tensor):
     sticker_mask = sample_visible_stickers(k_tensor, states.device)
     return apply_sticker_mask(states, sticker_mask)
 
-def apply_internal_mask_impl(states: torch.Tensor, internal_mask: torch.Tensor, num_classes: int) -> torch.Tensor:
-    one_hot = F.one_hot(states.long(), num_classes=num_classes).float()
-    return apply_sticker_mask(one_hot, internal_mask)
 
-
-class Cube2x2Batch(Environment):
+class Cube2x2Batch:
     def __init__(self, batch_size: int, device: torch.device):
         """
         Initializes the batched 2x2 Rubik's Cube environment.
@@ -255,16 +250,29 @@ class Cube2x2Batch(Environment):
             batch_size: The number of cubes to simulate in parallel.
             device: The PyTorch device (CPU or CUDA) to store tensors on.
         """
-        super().__init__(
-            state_dim=24,
-            num_pieces=8,
-            num_classes=6,
-            batch_size=batch_size,
-            device=device,
-            _solved_state=_SOLVED_STATE,
-            move_names=_MOVE_NAMES,
-            move_perms=[_MOVE_PERMS_2X2[m] for m in _MOVE_NAMES],
-        )
+        self.batch_size = batch_size
+        self.device = device
+        self._solved_state = _SOLVED_STATE.to(device)
+        self.state = self._solved_state.repeat(batch_size, 1)
+        self.mask = torch.ones(batch_size, 24, dtype=torch.bool, device=device)
+        self.move_names = _MOVE_NAMES
+        self.move_perm = torch.stack(
+            [
+                _MOVE_PERMS_2X2["U"],
+                _MOVE_PERMS_2X2["U_INV"],
+                _MOVE_PERMS_2X2["D"],
+                _MOVE_PERMS_2X2["D_INV"],
+                _MOVE_PERMS_2X2["F"],
+                _MOVE_PERMS_2X2["F_INV"],
+                _MOVE_PERMS_2X2["B"],
+                _MOVE_PERMS_2X2["B_INV"],
+                _MOVE_PERMS_2X2["L"],
+                _MOVE_PERMS_2X2["L_INV"],
+                _MOVE_PERMS_2X2["R"],
+                _MOVE_PERMS_2X2["R_INV"],
+            ],
+            dim=0,
+        ).to(device)
 
     def reset(self) -> torch.Tensor:
         self.state = self._solved_state.repeat(self.batch_size, 1)
@@ -337,32 +345,28 @@ class Cube2x2Batch(Environment):
         next_masks = torch.gather(mask, 2, perm)
         return next_states, next_masks
 
-    def expand(self, states: torch.Tensor) -> torch.Tensor:
-        perm = self.move_perm.unsqueeze(0).expand(states.shape[0], -1, -1)
-        states_exp = states.unsqueeze(1).expand(-1, self.move_perm.shape[0], -1)
-        return torch.gather(states_exp, 2, perm)
-
-    def get_masked_states(self, states: torch.Tensor, piece_mask: torch.Tensor) -> torch.Tensor:
-        sticker_masks = get_sticker_mask_from_piece_mask(states, piece_mask)
-        one_hot = F.one_hot(states.long(), num_classes=self.num_classes).float()
-        return apply_sticker_mask(one_hot, sticker_masks)
-
-    def apply_internal_mask(self, states: torch.Tensor, internal_mask: torch.Tensor) -> torch.Tensor:
-        return apply_internal_mask_impl(states, internal_mask, self.num_classes)
-
     def check_if_solved(
-        self, states: torch.Tensor, piece_mask: torch.Tensor | None = None
+        self, states: torch.Tensor, masks: torch.Tensor | None = None
     ) -> torch.Tensor:
         """Return a boolean tensor indicating which states are solved.
 
-        If `piece_mask` is provided, masked stickers count as solved.
+        If `masks` is provided, masked stickers count as solved (i.e. they are
+        ignored when checking correctness). `states` may have shape
+        [batch, 24] or [batch, num_actions, 24]. `masks` should match the
+        sticker dimension (either [batch,24] or [batch,num_actions,24]).
         """
         # Compare to solved state -> shape [..., 24]
         eq = states.eq(self._solved_state)
 
-        if piece_mask is None:
+        if masks is None:
             return eq.all(dim=-1)
-        
-        masks = get_sticker_mask_from_piece_mask(states, piece_mask)
+
+        # Ensure masks are on same device and boolean
+        masks = masks.to(eq.device)
+        if masks.dtype != torch.bool:
+            masks = masks.bool()
+
+        # If a sticker is masked (mask == False) we treat it as "solved" -> True
+        # So solved_sticker = eq | (~masks)
         solved_sticker = eq | (~masks)
         return solved_sticker.all(dim=-1)

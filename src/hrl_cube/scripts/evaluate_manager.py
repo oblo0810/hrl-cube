@@ -14,7 +14,7 @@ def evaluate_ordering(
 ) -> dict:
     """Evaluates a specific ordering of pieces."""
     current_state = initial_state.clone()
-    current_mask = torch.zeros(worker.env.num_pieces, device=initial_state.device)
+    current_mask = torch.zeros(8, device=initial_state.device)
     total_moves = 0
     total_expansions = 0
 
@@ -29,8 +29,8 @@ def evaluate_ordering(
         total_expansions += result.num_expansions
         current_state = result.solved_state
 
-    if one_shot_rest and current_mask.sum().item() < worker.env.num_pieces:
-        current_mask = torch.ones(worker.env.num_pieces, device=initial_state.device)
+    if one_shot_rest and current_mask.sum().item() < 8:
+        current_mask = torch.ones(8, device=initial_state.device)
         result = worker.search(current_state, current_mask)
 
         if not result.solved:
@@ -117,7 +117,7 @@ def run_evaluation(
                 stats["static_hybrid"]["expansions"].append(static_res.get("total_expansions", 0))
 
         # 2. Random Ordering Performance
-        rand_ordering = list(range(env.num_pieces))
+        rand_ordering = list(range(8))
         random.shuffle(rand_ordering)
         rand_res = evaluate_ordering(worker, state, rand_ordering)
         if rand_res["success"]:
@@ -126,7 +126,7 @@ def run_evaluation(
             stats["random"]["expansions"].append(rand_res["total_expansions"])
 
         # 3. No HRL Performance (Direct solve)
-        full_mask = torch.ones(env.num_pieces, device=device)
+        full_mask = torch.ones(8, device=device)
         direct_res = worker.search(state, full_mask)
         if direct_res.solved:
             stats["no_hrl"]["successes"] += 1

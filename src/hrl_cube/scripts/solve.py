@@ -28,7 +28,7 @@ class Solver:
         self.worker = WorkerAgent(
             heuristic_model=self.worker_net,
             env=self.env,
-            max_expansions=1000,
+            max_expansions=10000,
             weight=1.0,
             batch_size=100,
         )
@@ -49,13 +49,13 @@ class Solver:
             Dictionary with success flag, total_moves, and step-by-step details.
         """
         current_state = initial_state.clone().to(self.device)
-        current_mask = torch.zeros(self.env.num_pieces, device=self.device)
+        current_mask = torch.zeros(8, device=self.device)
 
         total_moves = 0
         total_expansions = 0
         steps = []
 
-        for step_idx in range(self.env.num_pieces):
+        for step_idx in range(8):
             # 1. Manager queries: Which piece next?
             # select_subgoal expects batched inputs [1, 24] and [1, 8]
             next_mask_batched = self.manager.select_subgoal(
@@ -104,7 +104,12 @@ class Solver:
             current_state = result.solved_state
             current_mask = next_mask
 
-        return {"success": True, "total_moves": total_moves, "total_expansions": total_expansions, "steps": steps}
+        return {
+            "success": True,
+            "total_moves": total_moves,
+            "total_expansions": total_expansions,
+            "steps": steps,
+        }
 
     def solve_backtracking(
         self, initial_state: torch.Tensor, max_tries: int = 100
@@ -113,7 +118,7 @@ class Solver:
         Solves a single scrambled cube using DFS backtracking on Manager subgoals.
         """
         current_state = initial_state.clone().to(self.device)
-        current_mask = torch.zeros(self.env.num_pieces, device=self.device)
+        current_mask = torch.zeros(8, device=self.device)
 
         stack = []
 
@@ -161,7 +166,7 @@ class Solver:
                 }
                 new_steps = steps + [new_step]
 
-                if next_mask.sum().item() == self.env.num_pieces:
+                if next_mask.sum().item() == 8:
                     total_moves = sum(s["num_moves"] for s in new_steps)
                     total_expansions = sum(s["num_expansions"] for s in new_steps)
                     return {
@@ -188,7 +193,7 @@ class Solver:
         and then letting the Worker solve the rest of the cube directly.
         """
         current_state = initial_state.clone().to(self.device)
-        current_mask = torch.zeros(self.env.num_pieces, device=self.device)
+        current_mask = torch.zeros(8, device=self.device)
 
         total_moves = 0
         total_expansions = 0
@@ -240,8 +245,8 @@ class Solver:
             current_mask = next_mask
 
         # 2. Worker solves the rest directly
-        if current_mask.sum().item() < self.env.num_pieces:
-            next_mask = torch.ones(self.env.num_pieces, device=self.device)
+        if current_mask.sum().item() < 8:
+            next_mask = torch.ones(8, device=self.device)
             result = self.worker.search(current_state, next_mask, track_path=True)
 
             if not result.solved:
@@ -305,7 +310,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--max-tries",
         type=int,
-        default=100,
+        default=1000,
         help="Maximum number of worker searches during backtracking.",
     )
     parser.add_argument(
