@@ -6,11 +6,14 @@ class Environment(ABC):
     def __init__(
         self,
         state_dim: int,
+        num_classes: int,
         batch_size: int,
         device: torch.device,
         _solved_state: torch.Tensor,
         move_names: tuple[str],
         move_perms: list[torch.Tensor],
+        mask_dim: int,
+        num_actions: int,
     ):
         """
         Initializes the base batched puzzle environment.
@@ -24,6 +27,8 @@ class Environment(ABC):
             move_perms: A list of 1D tensors, where each tensor is a permutation
                 array representing the state transition for a specific move.
         """
+        self.state_dim = state_dim
+        self.num_classes = num_classes
         self.batch_size = batch_size
         self.device = device
         self._solved_state = _solved_state.to(device)
@@ -31,6 +36,8 @@ class Environment(ABC):
         self.mask = torch.ones(batch_size, state_dim, dtype=torch.bool, device=device)
         self.move_names = move_names
         self.move_perm = torch.stack(move_perms, dim=0).to(device)
+        self.mask_dim = mask_dim
+        self.num_actions = num_actions
 
     @abstractmethod
     def reset(self) -> torch.Tensor:
@@ -119,5 +126,30 @@ class Environment(ABC):
 
         Returns:
             torch.Tensor: A boolean tensor indicating which states are solved.
+        """
+        pass
+
+    @abstractmethod
+    def expand(self, states: torch.Tensor) -> torch.Tensor:
+        """
+        Expands the given states to all possible next states based on valid moves.
+
+        Args:
+            states (torch.Tensor): The current states to expand.
+
+        Returns:
+            torch.Tensor: A tensor containing all possible next states.
+        """
+        pass
+
+    @abstractmethod
+    def get_masked_states(
+        self, states: torch.Tensor, piece_mask: torch.Tensor
+    ) -> torch.Tensor:
+        """
+        Retrieves the current states with the applied mask.
+
+        Returns:
+            torch.Tensor: The masked states.
         """
         pass

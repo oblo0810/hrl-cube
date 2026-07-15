@@ -1,5 +1,7 @@
 import torch
 
+from hrl_cube.environments.environment import Environment
+
 # 2x2 facelet indexing uses 3x3 corner positions in URFDLB order.
 _FACELETS_2X2_IN_3X3 = torch.tensor(
     [
@@ -241,7 +243,7 @@ def mask_cube_states(states, k_tensor):
     return apply_sticker_mask(states, sticker_mask)
 
 
-class Cube2x2Batch:
+class Cube2x2Batch(Environment):
     def __init__(self, batch_size: int, device: torch.device):
         """
         Initializes the batched 2x2 Rubik's Cube environment.
