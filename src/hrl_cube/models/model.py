@@ -10,15 +10,12 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from hrl_cube.environments.cube2 import (
-    Cube2x2Batch,
-    apply_sticker_mask,
-    get_sticker_mask_from_piece_mask,
-)
+from hrl_cube.environments.environment import Environment
 
 
 @dataclass
 class ModelConfig:
+    env_name: str = "Cube2x2Batch"
     state_dim: int = 24  # Redundant goal state dropped
     one_hot_depth: int = 6
     h1_dim: int = 1024
@@ -165,7 +162,7 @@ class WorkerAgent:
     def __init__(
         self,
         heuristic_model: ResNetModel,
-        env: Cube2x2Batch,
+        env: Environment,
         *,
         max_expansions: int = 1_000,
         weight: float = 1.0,
@@ -177,7 +174,7 @@ class WorkerAgent:
         self.max_expansions = max_expansions
         self.weight = weight
         self.batch_size = batch_size
-        self.num_actions = env.move_perm.shape[0]  # 12
+        self.num_actions = env.num_actions
 
     # -- public API ---------------------------------------------------------
 
@@ -203,11 +200,7 @@ class WorkerAgent:
         piece_mask = piece_mask.to(self.device)
 
         # Check if already solved
-        sticker_mask = get_sticker_mask_from_piece_mask(
-            state.unsqueeze(0),
-            piece_mask,
-        )
-        if self.env.check_if_solved(state.unsqueeze(0), sticker_mask).item():
+        if self.env.check_if_solved(state.unsqueeze(0), piece_mask).item():
             return SearchResult(
                 solved=True,
                 num_moves=0,
@@ -259,9 +252,8 @@ class WorkerAgent:
             children = self._expand(parent_states)  # [B, 12, 24]
 
             # --- Goal check (batched) ---
-            flat_children = children.view(-1, 24)  # [B*12, 24]
-            flat_masks = get_sticker_mask_from_piece_mask(flat_children, piece_mask)
-            solved_flat = self.env.check_if_solved(flat_children, flat_masks)
+            flat_children = children.reshape(-1, self.env.state_dim)  # [B*num_actions, state_dim]
+            solved_flat = self.env.check_if_solved(flat_children, piece_mask)
             solved_matrix = solved_flat.view(len(batch_nodes), self.num_actions)
 
             for i, node in enumerate(batch_nodes):
@@ -377,8 +369,7 @@ class WorkerAgent:
         move_counts = torch.zeros(b, dtype=torch.long, device=self.device)
 
         # Initial check
-        sticker_masks = get_sticker_mask_from_piece_mask(current_states, piece_masks)
-        solved_flags = self.env.check_if_solved(current_states, sticker_masks)
+        solved_flags = self.env.check_if_solved(current_states, piece_masks)
 
         active_mask = ~solved_flags
 
@@ -390,16 +381,16 @@ class WorkerAgent:
             active_states = current_states[active_indices]
             active_piece_masks = piece_masks[active_indices]
 
-            # Expand all 12 moves for active states -> [active_B, 12, 24]
+            # Expand all actions for active states -> [active_B, num_actions, state_dim]
             children = self._expand(active_states)
-            flat_children = children.view(-1, 24)
+            flat_children = children.reshape(-1, self.env.state_dim)
 
-            # Evaluate heuristic for all B*12 children
+            # Evaluate heuristic for all children
             expanded_masks = (
-                active_piece_masks.unsqueeze(1).expand(-1, 12, -1).reshape(-1, 8)
+                active_piece_masks.unsqueeze(1).expand(-1, self.num_actions, -1).reshape(-1, self.env.mask_dim)
             )
             costs = self._heuristic(flat_children, expanded_masks).view(
-                len(active_indices), 12
+                len(active_indices), self.num_actions
             )
 
             # Pick best move (lowest cost)
@@ -412,10 +403,7 @@ class WorkerAgent:
             move_counts[active_indices] += 1
 
             # Check if solved
-            next_sticker_masks = get_sticker_mask_from_piece_mask(
-                next_states, active_piece_masks
-            )
-            newly_solved = self.env.check_if_solved(next_states, next_sticker_masks)
+            newly_solved = self.env.check_if_solved(next_states, active_piece_masks)
 
             # Update tracking tensors
             solved_flags[active_indices[newly_solved]] = True
@@ -430,10 +418,8 @@ class WorkerAgent:
     # -- internals ----------------------------------------------------------
 
     def _expand(self, states: torch.Tensor) -> torch.Tensor:
-        """Apply all 12 moves to each state. Returns ``[B, 12, 24]``."""
-        perm = self.env.move_perm.unsqueeze(0).expand(states.shape[0], -1, -1)
-        states_exp = states.unsqueeze(1).expand(-1, self.num_actions, -1)
-        return torch.gather(states_exp, 2, perm)
+        """Apply all valid actions to each state. Returns ``[B, num_actions, state_dim]``."""
+        return self.env.expand(states)
 
     @torch.no_grad()
     def _heuristic(
@@ -442,8 +428,6 @@ class WorkerAgent:
         piece_mask: torch.Tensor,
     ) -> torch.Tensor:
         """Evaluate the value network on masked states. Returns ``[N]``."""
-        sticker_masks = get_sticker_mask_from_piece_mask(states, piece_mask)
-        one_hot = F.one_hot(states.long(), num_classes=6).float()
-        masked = apply_sticker_mask(one_hot, sticker_masks)
+        masked = self.env.get_masked_states(states, piece_mask)
         self.model.eval()
         return self.model(masked).squeeze(-1)

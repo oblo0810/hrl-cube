@@ -1,10 +1,9 @@
 import argparse
 import torch
 
-from hrl_cube.environments.cube2 import Cube2x2Batch
 from hrl_cube.models.model import WorkerAgent
 from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, _mask_logits
-from hrl_cube.scripts.utils import load_manager_model, load_model
+from hrl_cube.scripts.utils import load_manager_model, load_model, load_env_from_config
 
 
 class Solver:
@@ -20,8 +19,8 @@ class Solver:
             device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.device = device
 
-        # Load environment
-        self.env = Cube2x2Batch(batch_size=1, device=device)
+        # Load environment from config
+        self.env = load_env_from_config(manager_model_path, batch_size=1, device=device)
 
         # Load Worker
         self.worker_net = load_model(worker_model_path, device)
@@ -49,13 +48,13 @@ class Solver:
             Dictionary with success flag, total_moves, and step-by-step details.
         """
         current_state = initial_state.clone().to(self.device)
-        current_mask = torch.zeros(8, device=self.device)
+        current_mask = torch.zeros(self.env.mask_dim, device=self.device)
 
         total_moves = 0
         total_expansions = 0
         steps = []
 
-        for step_idx in range(8):
+        for step_idx in range(self.env.mask_dim):
             # 1. Manager queries: Which piece next?
             # select_subgoal expects batched inputs [1, 24] and [1, 8]
             next_mask_batched = self.manager.select_subgoal(
@@ -118,7 +117,7 @@ class Solver:
         Solves a single scrambled cube using DFS backtracking on Manager subgoals.
         """
         current_state = initial_state.clone().to(self.device)
-        current_mask = torch.zeros(8, device=self.device)
+        current_mask = torch.zeros(self.env.mask_dim, device=self.device)
 
         stack = []
 
@@ -166,7 +165,7 @@ class Solver:
                 }
                 new_steps = steps + [new_step]
 
-                if next_mask.sum().item() == 8:
+                if next_mask.sum().item() == self.env.mask_dim:
                     total_moves = sum(s["num_moves"] for s in new_steps)
                     total_expansions = sum(s["num_expansions"] for s in new_steps)
                     return {
@@ -187,13 +186,15 @@ class Solver:
             "tries": tries,
         }
 
-    def solve_hybrid(self, initial_state: torch.Tensor, hrl_steps: int = 4) -> dict:
+    def solve_hybrid(self, initial_state: torch.Tensor, hrl_steps: int | None = None) -> dict:
         """
-        Solves the cube by using the Manager for the first `hrl_steps` pieces,
-        and then letting the Worker solve the rest of the cube directly.
+        Solves the puzzle by using the Manager for the first `hrl_steps` subgoals,
+        and then letting the Worker solve the rest directly.
         """
+        if hrl_steps is None:
+            hrl_steps = self.env.mask_dim // 2
         current_state = initial_state.clone().to(self.device)
-        current_mask = torch.zeros(8, device=self.device)
+        current_mask = torch.zeros(self.env.mask_dim, device=self.device)
 
         total_moves = 0
         total_expansions = 0
@@ -245,8 +246,8 @@ class Solver:
             current_mask = next_mask
 
         # 2. Worker solves the rest directly
-        if current_mask.sum().item() < 8:
-            next_mask = torch.ones(8, device=self.device)
+        if current_mask.sum().item() < self.env.mask_dim:
+            next_mask = torch.ones(self.env.mask_dim, device=self.device)
             result = self.worker.search(current_state, next_mask, track_path=True)
 
             if not result.solved:
@@ -269,7 +270,7 @@ class Solver:
             steps.append(
                 {
                     "step": hrl_steps + 1,
-                    "piece_solved": "Rest of Cube",
+                    "piece_solved": "Rest of Puzzle",
                     "mask_so_far": next_mask.clone().tolist(),
                     "num_moves": result.num_moves,
                     "num_expansions": result.num_expansions,
@@ -288,7 +289,7 @@ class Solver:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Solve a scrambled 2x2 cube using HRL."
+        description="Solve a scrambled puzzle using HRL."
     )
     parser.add_argument(
         "--worker-model", type=str, required=True, help="Path to worker checkpoint"
@@ -316,7 +317,13 @@ if __name__ == "__main__":
     parser.add_argument(
         "--hybrid",
         action="store_true",
-        help="Use hybrid mode: Manager solves first 4 pieces, Worker solves the rest directly.",
+        help="Use hybrid mode: Manager solves first subgoals, Worker solves the rest directly.",
+    )
+    parser.add_argument(
+        "--hrl-steps",
+        type=int,
+        default=None,
+        help="How many subgoals the manager suggests before one-shotting the rest in hybrid mode.",
     )
     args = parser.parse_args()
 
@@ -340,7 +347,7 @@ if __name__ == "__main__":
 
     print("\nSolving...")
     if args.hybrid:
-        result = solver.solve_hybrid(scramble_state, hrl_steps=4)
+        result = solver.solve_hybrid(scramble_state, hrl_steps=args.hrl_steps)
     elif args.backtrack:
         result = solver.solve_backtracking(scramble_state, max_tries=args.max_tries)
     else:
@@ -348,7 +355,7 @@ if __name__ == "__main__":
 
     if result["success"]:
         tries_info = f" (in {result['tries']} tries)" if "tries" in result else ""
-        print(f"\n✅ Cube Solved in {result['total_moves']} total moves{tries_info}!\n")
+        print(f"\n✅ Puzzle Solved in {result['total_moves']} total moves{tries_info}!\n")
         for step in result["steps"]:
             print(f"Step {step['step']}: Manager picked piece {step['piece_solved']}")
             print(

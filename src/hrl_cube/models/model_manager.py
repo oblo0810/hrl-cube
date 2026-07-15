@@ -10,6 +10,7 @@ from torch.distributions import Categorical
 
 @dataclass
 class ManagerModelConfig:
+    env_name: str = "Cube2x2Batch"
     state_dim: int = 24
     one_hot_depth: int = 6
     mask_dim: int = 8

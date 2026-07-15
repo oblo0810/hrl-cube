@@ -8,7 +8,7 @@ import torch.nn.functional as F
 from torch.distributions import Categorical
 from tqdm import tqdm
 
-from hrl_cube.environments.cube2 import Cube2x2Batch
+from hrl_cube.environments import make_env
 from hrl_cube.models.model import WorkerAgent
 from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, ManagerModelConfig
 from hrl_cube.scripts.utils import load_model, save_final_model
@@ -59,7 +59,7 @@ def train_unsupervised_hrl(
         env.scramble(max_len=scramble_len)
         state = env.state
 
-        current_mask = torch.zeros(batch_size, 8, device=device)
+        current_mask = torch.zeros(batch_size, env.mask_dim, device=device)
         active_mask = torch.ones(batch_size, dtype=torch.bool, device=device)
 
         saved_log_probs = []
@@ -68,8 +68,8 @@ def train_unsupervised_hrl(
         valid_masks = []
         manager_steps = torch.zeros(batch_size, device=device)
 
-        # Episode loop: each step selects exactly 1 new piece (max 8 steps)
-        for step in range(8):
+        # Episode loop: each step selects exactly 1 new piece
+        for step in range(env.mask_dim):
             if not active_mask.any():
                 break
 
@@ -113,7 +113,7 @@ def train_unsupervised_hrl(
                 if success[i]:
                     step_reward[i] = -steps_taken[i].float()  # Shorter paths = better
                     current_mask[i] = next_mask[i].detach()
-                    if current_mask[i].sum() == 8:
+                    if current_mask[i].sum() == env.mask_dim:
                         active_mask[i] = False  # Fully solved!
                         step_reward[i] += (
                             20.0  # Bonus for successfully finishing the puzzle!
@@ -163,7 +163,7 @@ def train_unsupervised_hrl(
         optimizer.step()
 
         # Calculate extra metrics for the progress bar
-        fully_solved_mask = current_mask.sum(dim=1) == 8
+        fully_solved_mask = current_mask.sum(dim=1) == env.mask_dim
         fully_solved = fully_solved_mask.sum().item()
         avg_pieces = current_mask.sum(dim=1).float().mean().item()
 
@@ -200,14 +200,26 @@ if __name__ == "__main__":
         default=1000,
         help="Number of training iterations",
     )
+    parser.add_argument(
+        "--env",
+        type=str,
+        default="Cube2x2Batch",
+        help="Environment name",
+    )
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    config = RunConfig(epochs=args.epochs)
+    config = RunConfig(env_name=args.env, epochs=args.epochs)
 
     # Initialize complex objects outside of the configuration
+    env = make_env(args.env, batch_size=config.batch_size, device=device)
     model_worker = load_model(args.model, device)
-    manager_config = ManagerModelConfig()
+    manager_config = ManagerModelConfig(
+        env_name=args.env,
+        state_dim=env.state_dim,
+        one_hot_depth=env.num_classes,
+        mask_dim=env.mask_dim,
+    )
     model_manager = ManagerModel(
         state_dim=manager_config.state_dim,
         one_hot_depth=manager_config.one_hot_depth,
@@ -216,7 +228,6 @@ if __name__ == "__main__":
         num_resnet_blocks=manager_config.num_resnet_blocks,
     ).to(device)
     agent_manager = ManagerAgent(model=model_manager)
-    env = Cube2x2Batch(batch_size=config.batch_size, device=device)
 
     worker_agent = WorkerAgent(
         heuristic_model=model_worker,

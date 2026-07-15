@@ -3,7 +3,7 @@ import os
 import torch
 from tqdm import tqdm
 
-from hrl_cube.environments.cube2 import Cube2x2Batch
+from hrl_cube.environments import make_env
 from hrl_cube.models.model import WorkerAgent
 from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, ManagerModelConfig
 from hrl_cube.scripts.utils import load_model, save_final_model
@@ -22,6 +22,7 @@ def train_heuristic_hrl(
     min_scramble=1,
     max_scramble=20,
     hybrid=False,
+    hybrid_steps=None,
 ):
     optimizer = torch.optim.Adam(manager_model.parameters(), lr=1e-4)
     device = env.device
@@ -40,7 +41,7 @@ def train_heuristic_hrl(
         env.scramble(max_len=scramble_len)
         state = env.state  # We never update this state!
 
-        current_mask = torch.zeros(batch_size, 8, device=device)
+        current_mask = torch.zeros(batch_size, env.mask_dim, device=device)
         active_mask = torch.ones(batch_size, dtype=torch.bool, device=device)
 
         saved_log_probs = []
@@ -49,8 +50,8 @@ def train_heuristic_hrl(
         valid_masks = []
         manager_steps = torch.zeros(batch_size, device=device)
 
-        # Episode loop: each step selects exactly 1 new piece (max 8 steps)
-        max_steps = 5 if hybrid else 8
+        h_steps = (env.mask_dim // 2) if hybrid_steps is None else hybrid_steps
+        max_steps = (h_steps + 1) if hybrid else env.mask_dim
         for step in range(max_steps):
             if not active_mask.any():
                 break
@@ -58,9 +59,9 @@ def train_heuristic_hrl(
             manager_steps[active_mask] += 1
             valid_masks.append(active_mask.clone())
 
-            if hybrid and step == 4:
-                # 1. Final shot: No Manager, just set next_mask to full ones
-                next_mask = torch.ones(batch_size, 8, device=device)
+            if hybrid and step == h_steps:
+                # Final shot: No Manager, just set next_mask to full ones
+                next_mask = torch.ones(batch_size, env.mask_dim, device=device)
                 dist = None
                 selected_piece = None
             else:
@@ -103,7 +104,7 @@ def train_heuristic_hrl(
                 if success[i]:
                     step_reward[i] = -steps_taken[i].float()
                     current_mask[i] = next_mask[i].detach()
-                    if current_mask[i].sum() == 8:
+                    if current_mask[i].sum() == env.mask_dim:
                         active_mask[i] = False
                         step_reward[i] += 20.0
                 else:
@@ -154,7 +155,7 @@ def train_heuristic_hrl(
         optimizer.step()
 
         # Metrics
-        fully_solved_mask = current_mask.sum(dim=1) == 8
+        fully_solved_mask = current_mask.sum(dim=1) == env.mask_dim
         fully_solved = fully_solved_mask.sum().item()
         avg_pieces = current_mask.sum(dim=1).float().mean().item()
 
@@ -187,15 +188,35 @@ if __name__ == "__main__":
     parser.add_argument(
         "--hybrid",
         action="store_true",
-        help="Train the manager to only predict the first 4 pieces.",
+        help="Train the manager to only predict up to hybrid_steps pieces before one-shotting.",
+    )
+    parser.add_argument(
+        "--hybrid-steps",
+        type=int,
+        default=None,
+        help="How many piece subgoals the manager suggests before one-shotting the rest in hybrid mode.",
+    )
+    parser.add_argument(
+        "--env",
+        type=str,
+        default="Cube2x2Batch",
+        help="Environment name",
     )
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     config = RunConfig(epochs=20_000, batch_size=4096)
+    config.env_name = args.env
 
+    env = make_env(args.env, batch_size=config.batch_size, device=device)
     model_worker = load_model(args.model, device)
-    manager_config = ManagerModelConfig(is_hybrid=args.hybrid)
+    manager_config = ManagerModelConfig(
+        env_name=args.env,
+        state_dim=env.state_dim,
+        one_hot_depth=env.num_classes,
+        mask_dim=env.mask_dim,
+        is_hybrid=args.hybrid,
+    )
     model_manager = ManagerModel(
         state_dim=manager_config.state_dim,
         one_hot_depth=manager_config.one_hot_depth,
@@ -203,7 +224,6 @@ if __name__ == "__main__":
         hidden_dim=manager_config.hidden_dim,
         num_resnet_blocks=manager_config.num_resnet_blocks,
     ).to(device)
-    env = Cube2x2Batch(batch_size=config.batch_size, device=device)
 
     worker_agent = WorkerAgent(
         heuristic_model=model_worker,
@@ -221,6 +241,7 @@ if __name__ == "__main__":
             env=env,
             epochs=config.epochs,
             hybrid=args.hybrid,
+            hybrid_steps=args.hybrid_steps,
         )
     except KeyboardInterrupt:
         print("\nTraining interrupted by user! Saving current model progress...")

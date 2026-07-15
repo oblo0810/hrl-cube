@@ -10,8 +10,9 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+import argparse
 from hrl_cube.models.model import ResNetModel, ModelConfig
-from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask
+from hrl_cube.environments import make_env
 
 
 # Best model so far: src/hrl_cube/scripts/saved_models/2026-05-27_15-36-22/model_final.pt
@@ -28,12 +29,13 @@ def log(msg: str, log_file: str):
 
 @dataclass
 class RunConfig:
+    env_name: str = "Cube2x2Batch"
     batch_size: int = 2048
     max_scramble_length: int = 20
     training_iterations: int = 10_000
     convergence_check_interval: int = 50
     error_threshold: float = 0.05
-    cube_type: int = 2
+    puzzle_type: int = 2
 
     def save(self, save_dir: str):
         config_path = os.path.join(save_dir, "run_config.json")
@@ -72,6 +74,11 @@ def davi(
 
     running_error = run_config.error_threshold
 
+    env = make_env(run_config.env_name, batch_size=run_config.batch_size, device=device)
+    model_config.env_name = run_config.env_name
+    model_config.state_dim = env.state_dim
+    model_config.one_hot_depth = env.num_classes
+
     model = ResNetModel(
         state_dim=model_config.state_dim,
         one_hot_depth=model_config.one_hot_depth,
@@ -87,28 +94,23 @@ def davi(
 
     model_theta = copy.deepcopy(model)
 
-    env = Cube2x2Batch(batch_size=run_config.batch_size, device=device)
-
     try:
         for iteration in range(run_config.training_iterations):
             # --- 1. Scramble Generation (mask before scramble) ---
             k_values = torch.randint(
-                low=1, high=9, size=(run_config.batch_size,), device=device
+                low=1, high=env.mask_dim + 1, size=(run_config.batch_size,), device=device
             )
             env.scramble(run_config.max_scramble_length, k_values=k_values)
 
             # --- 2. Next States ---
             raw_states, raw_masks = env.get_next_states_and_masks()
-            flat_states = raw_states.view(-1, 24).long()
-            flat_masks = raw_masks.view(-1, 24)
-            states_one_hot = F.one_hot(flat_states, num_classes=6).float()
-
-            # --- 3. Masking (same mask per cube across all its neighbors) ---
             num_actions = raw_states.shape[1]
-            masked_flat_batch = apply_sticker_mask(states_one_hot, flat_masks)
+            flat_states = raw_states.reshape(-1, env.state_dim)
+            flat_masks = raw_masks.reshape(-1, raw_masks.shape[-1])
 
-            current_one_hot = F.one_hot(env.state, num_classes=6).float()
-            masked_current = apply_sticker_mask(current_one_hot, env.mask)
+            # --- 3. Masking ---
+            masked_flat_batch = env.get_masked_states(flat_states, flat_masks)
+            masked_current = env.get_masked_states(env.state, env.mask)
 
             with torch.no_grad():
                 next_state_costs = model_theta(masked_flat_batch).view(
@@ -152,8 +154,13 @@ def davi(
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Run DAVI training")
+    parser.add_argument("--env", type=str, default="Cube2x2Batch", help="Environment name")
+    args = parser.parse_args()
+
     # Hyperparameters scaled down for a 2x2 Cube (State space: ~3.6 million)
     run_config = RunConfig(
+        env_name=args.env,
         batch_size=4096,
         max_scramble_length=30,  # 2x2 God's number is 11-14. 15 is plenty.
         training_iterations=400_000,

@@ -27,4 +27,3 @@ __all__ = [
     "mask_cube_states",
     "sample_visible_stickers",
 ]
-

@@ -4,7 +4,6 @@ import random
 import torch
 from tqdm import tqdm
 
-from hrl_cube.environments.cube2 import Cube2x2Batch
 from hrl_cube.models.model import WorkerAgent
 from hrl_cube.scripts.solve import Solver
 
@@ -14,7 +13,7 @@ def evaluate_ordering(
 ) -> dict:
     """Evaluates a specific ordering of pieces."""
     current_state = initial_state.clone()
-    current_mask = torch.zeros(8, device=initial_state.device)
+    current_mask = torch.zeros(worker.env.mask_dim, device=initial_state.device)
     total_moves = 0
     total_expansions = 0
 
@@ -29,8 +28,8 @@ def evaluate_ordering(
         total_expansions += result.num_expansions
         current_state = result.solved_state
 
-    if one_shot_rest and current_mask.sum().item() < 8:
-        current_mask = torch.ones(8, device=initial_state.device)
+    if one_shot_rest and current_mask.sum().item() < worker.env.mask_dim:
+        current_mask = torch.ones(worker.env.mask_dim, device=initial_state.device)
         result = worker.search(current_state, current_mask)
 
         if not result.solved:
@@ -102,7 +101,7 @@ def run_evaluation(
 
         # 1c. Manager Hybrid Performance
         if hybrid:
-            mgr_hyb_res = solver.solve_hybrid(state, hrl_steps=4)
+            mgr_hyb_res = solver.solve_hybrid(state, hrl_steps=env.mask_dim // 2)
             if mgr_hyb_res.get("success"):
                 stats["manager_hybrid"]["successes"] += 1
                 stats["manager_hybrid"]["moves"].append(mgr_hyb_res["total_moves"])
@@ -110,14 +109,15 @@ def run_evaluation(
 
         # 1d. Static Hybrid Performance
         if static:
-            static_res = evaluate_ordering(worker, state, [0, 1, 2, 3], one_shot_rest=True)
+            half_mask = env.mask_dim // 2
+            static_res = evaluate_ordering(worker, state, list(range(half_mask)), one_shot_rest=True)
             if static_res.get("success"):
                 stats["static_hybrid"]["successes"] += 1
                 stats["static_hybrid"]["moves"].append(static_res["total_moves"])
                 stats["static_hybrid"]["expansions"].append(static_res.get("total_expansions", 0))
 
         # 2. Random Ordering Performance
-        rand_ordering = list(range(8))
+        rand_ordering = list(range(env.mask_dim))
         random.shuffle(rand_ordering)
         rand_res = evaluate_ordering(worker, state, rand_ordering)
         if rand_res["success"]:
@@ -126,7 +126,7 @@ def run_evaluation(
             stats["random"]["expansions"].append(rand_res["total_expansions"])
 
         # 3. No HRL Performance (Direct solve)
-        full_mask = torch.ones(8, device=device)
+        full_mask = torch.ones(env.mask_dim, device=device)
         direct_res = worker.search(state, full_mask)
         if direct_res.solved:
             stats["no_hrl"]["successes"] += 1

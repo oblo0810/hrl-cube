@@ -3,11 +3,11 @@ import torch
 from hrl_cube.models.model import ResNetModel
 
 from datetime import datetime
-
-
 import json
 from hrl_cube.models.model import ModelConfig
 from hrl_cube.models.model_manager import ManagerModel, ManagerModelConfig
+from hrl_cube.environments import Environment, make_env
+
 
 def load_model(model_path: str, device: torch.device) -> ResNetModel:
     """Load a saved worker model from disk, reading model_config.json if available."""
@@ -15,7 +15,8 @@ def load_model(model_path: str, device: torch.device) -> ResNetModel:
     if os.path.exists(config_path):
         with open(config_path, "r") as f:
             config_dict = json.load(f)
-        config = ModelConfig(**config_dict)
+        filtered_dict = {k: v for k, v in config_dict.items() if hasattr(ModelConfig, k)}
+        config = ModelConfig(**filtered_dict)
         model = ResNetModel(
             state_dim=config.state_dim,
             one_hot_depth=config.one_hot_depth,
@@ -29,11 +30,11 @@ def load_model(model_path: str, device: torch.device) -> ResNetModel:
         model.eval()
         return model
 
-    for state_dim in [48, 24]:
+    for state_dim in [48, 24, 16]:
         try:
             model = ResNetModel(
                 state_dim=state_dim,
-                one_hot_depth=6,
+                one_hot_depth=6 if state_dim != 16 else 16,
                 h1_dim=1024,
                 resnet_dim=256,
                 num_resnet_blocks=2,
@@ -49,13 +50,15 @@ def load_model(model_path: str, device: torch.device) -> ResNetModel:
 
     raise RuntimeError(f"Could not load model from {model_path}")
 
+
 def load_manager_model(model_path: str, device: torch.device) -> ManagerModel:
     """Load a saved manager model from disk, reading manager_model_config.json if available."""
     config_path = os.path.join(os.path.dirname(model_path), "manager_model_config.json")
     if os.path.exists(config_path):
         with open(config_path, "r") as f:
             config_dict = json.load(f)
-        config = ManagerModelConfig(**config_dict)
+        filtered_dict = {k: v for k, v in config_dict.items() if hasattr(ManagerModelConfig, k)}
+        config = ManagerModelConfig(**filtered_dict)
     else:
         config = ManagerModelConfig()
 
@@ -71,6 +74,22 @@ def load_manager_model(model_path: str, device: torch.device) -> ManagerModel:
     return model
 
 
+def load_env_from_config(model_path: str, batch_size: int, device: torch.device) -> Environment:
+    """Read env_name from model_config.json or manager_model_config.json (defaulting to Cube2x2Batch) and instantiate the environment."""
+    model_dir = os.path.dirname(model_path)
+    for cfg_name in ["model_config.json", "manager_model_config.json", "run_config.json"]:
+        cfg_path = os.path.join(model_dir, cfg_name)
+        if os.path.exists(cfg_path):
+            try:
+                with open(cfg_path, "r") as f:
+                    data = json.load(f)
+                if "env_name" in data and data["env_name"]:
+                    return make_env(data["env_name"], batch_size=batch_size, device=device)
+            except Exception:
+                pass
+    return make_env("Cube2x2Batch", batch_size=batch_size, device=device)
+
+
 def save_final_model(model: torch.nn.Module, base_dir: str = "saved_models") -> str:
     run_timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     save_dir = os.path.join(base_dir, run_timestamp)
@@ -79,3 +98,4 @@ def save_final_model(model: torch.nn.Module, base_dir: str = "saved_models") -> 
     torch.save(model.state_dict(), save_path)
     print(f"\n✅ Training Complete! Final model saved to: {save_path}")
     return save_dir
+
