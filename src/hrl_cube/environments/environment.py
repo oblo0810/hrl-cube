@@ -11,21 +11,26 @@ class Environment(ABC):
         device: torch.device,
         _solved_state: torch.Tensor,
         move_names: tuple[str],
-        move_perms: list[torch.Tensor],
-        mask_dim: int,
-        num_actions: int,
+        move_perms: list[torch.Tensor] | None = None,
+        mask_dim: int | None = None,
+        num_actions: int | None = None,
+        num_pieces: int | None = None,
     ):
         """
         Initializes the base batched puzzle environment.
 
         Args:
             state_dim: The total number of elements in a single state representation.
+            num_classes: The number of distinct values/classes each element in the state can take.
             batch_size: The number of environment instances to run in parallel.
             device: The PyTorch device (CPU or CUDA) to use for tensor operations.
             _solved_state: A 1D tensor representing the canonical solved state.
             move_names: A tuple of string names for each valid move.
             move_perms: A list of 1D tensors, where each tensor is a permutation
                 array representing the state transition for a specific move.
+            mask_dim: The dimension of the subgoal piece mask (defaults to num_pieces or state_dim).
+            num_actions: The number of available actions (defaults to len(move_names)).
+            num_pieces: Alias for mask_dim representing the number of pieces in the puzzle.
         """
         self.state_dim = state_dim
         self.num_classes = num_classes
@@ -35,9 +40,13 @@ class Environment(ABC):
         self.state = self._solved_state.repeat(batch_size, 1)
         self.mask = torch.ones(batch_size, state_dim, dtype=torch.bool, device=device)
         self.move_names = move_names
-        self.move_perm = torch.stack(move_perms, dim=0).to(device)
-        self.mask_dim = mask_dim
-        self.num_actions = num_actions
+        if move_perms and len(move_perms) > 0:
+            self.move_perm = torch.stack(move_perms, dim=0).to(device)
+        else:
+            self.move_perm = torch.empty(0, device=device)
+        self.mask_dim = mask_dim if mask_dim is not None else (num_pieces if num_pieces is not None else state_dim)
+        self.num_pieces = self.mask_dim
+        self.num_actions = num_actions if num_actions is not None else len(move_names)
 
     @abstractmethod
     def reset(self) -> torch.Tensor:
@@ -116,13 +125,13 @@ class Environment(ABC):
         pass
 
     @abstractmethod
-    def check_if_solved(self, states: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
+    def check_if_solved(self, states: torch.Tensor, mask: torch.Tensor | None = None) -> torch.Tensor:
         """
         Checks whether the given states are solved according to the provided mask.
 
         Args:
             states (torch.Tensor): The states to check.
-            mask (torch.Tensor): The mask to apply during the check.
+            mask (torch.Tensor | None): The mask to apply during the check.
 
         Returns:
             torch.Tensor: A boolean tensor indicating which states are solved.
@@ -147,9 +156,14 @@ class Environment(ABC):
         self, states: torch.Tensor, piece_mask: torch.Tensor
     ) -> torch.Tensor:
         """
-        Retrieves the current states with the applied mask.
+        Retrieves the one-hot encoded and masked states for neural network processing.
+
+        Args:
+            states (torch.Tensor): The current states.
+            piece_mask (torch.Tensor): The mask over pieces/stickers.
 
         Returns:
-            torch.Tensor: The masked states.
+            torch.Tensor: The masked states ready for neural network evaluation.
         """
         pass
+

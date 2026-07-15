@@ -252,29 +252,31 @@ class Cube2x2Batch(Environment):
             batch_size: The number of cubes to simulate in parallel.
             device: The PyTorch device (CPU or CUDA) to store tensors on.
         """
-        self.batch_size = batch_size
-        self.device = device
-        self._solved_state = _SOLVED_STATE.to(device)
-        self.state = self._solved_state.repeat(batch_size, 1)
-        self.mask = torch.ones(batch_size, 24, dtype=torch.bool, device=device)
-        self.move_names = _MOVE_NAMES
-        self.move_perm = torch.stack(
-            [
-                _MOVE_PERMS_2X2["U"],
-                _MOVE_PERMS_2X2["U_INV"],
-                _MOVE_PERMS_2X2["D"],
-                _MOVE_PERMS_2X2["D_INV"],
-                _MOVE_PERMS_2X2["F"],
-                _MOVE_PERMS_2X2["F_INV"],
-                _MOVE_PERMS_2X2["B"],
-                _MOVE_PERMS_2X2["B_INV"],
-                _MOVE_PERMS_2X2["L"],
-                _MOVE_PERMS_2X2["L_INV"],
-                _MOVE_PERMS_2X2["R"],
-                _MOVE_PERMS_2X2["R_INV"],
-            ],
-            dim=0,
-        ).to(device)
+        move_perms = [
+            _MOVE_PERMS_2X2["U"],
+            _MOVE_PERMS_2X2["U_INV"],
+            _MOVE_PERMS_2X2["D"],
+            _MOVE_PERMS_2X2["D_INV"],
+            _MOVE_PERMS_2X2["F"],
+            _MOVE_PERMS_2X2["F_INV"],
+            _MOVE_PERMS_2X2["B"],
+            _MOVE_PERMS_2X2["B_INV"],
+            _MOVE_PERMS_2X2["L"],
+            _MOVE_PERMS_2X2["L_INV"],
+            _MOVE_PERMS_2X2["R"],
+            _MOVE_PERMS_2X2["R_INV"],
+        ]
+        super().__init__(
+            state_dim=24,
+            num_classes=6,
+            batch_size=batch_size,
+            device=device,
+            _solved_state=_SOLVED_STATE,
+            move_names=_MOVE_NAMES,
+            move_perms=move_perms,
+            mask_dim=8,
+            num_actions=12,
+        )
 
     def reset(self) -> torch.Tensor:
         self.state = self._solved_state.repeat(self.batch_size, 1)
@@ -334,10 +336,22 @@ class Cube2x2Batch(Environment):
             return lengths, action_ids
         return lengths
 
+    def expand(self, states: torch.Tensor) -> torch.Tensor:
+        """Expands the given states [batch, 24] to all possible next states based on valid moves -> [batch, 12, 24]."""
+        perm = self.move_perm.unsqueeze(0).expand(states.shape[0], -1, -1)
+        states_exp = states.unsqueeze(1).expand(-1, self.num_actions, -1)
+        return torch.gather(states_exp, 2, perm)
+
+    def get_masked_states(
+        self, states: torch.Tensor, piece_mask: torch.Tensor
+    ) -> torch.Tensor:
+        """Returns one-hot encoded and masked states for neural network processing -> [batch, 24, 6]."""
+        sticker_mask = get_sticker_mask_from_piece_mask(states, piece_mask)
+        one_hot = torch.nn.functional.one_hot(states.long(), num_classes=self.num_classes).float()
+        return apply_sticker_mask(one_hot, sticker_mask)
+
     def get_next_states(self) -> torch.Tensor:
-        perm = self.move_perm.unsqueeze(0).expand(self.batch_size, -1, -1)
-        state = self.state.unsqueeze(1).expand(-1, self.move_perm.shape[0], -1)
-        return torch.gather(state, 2, perm)
+        return self.expand(self.state)
 
     def get_next_states_and_masks(self) -> tuple[torch.Tensor, torch.Tensor]:
         perm = self.move_perm.unsqueeze(0).expand(self.batch_size, -1, -1)
@@ -348,27 +362,37 @@ class Cube2x2Batch(Environment):
         return next_states, next_masks
 
     def check_if_solved(
-        self, states: torch.Tensor, masks: torch.Tensor | None = None
+        self, states: torch.Tensor, mask: torch.Tensor | None = None
     ) -> torch.Tensor:
         """Return a boolean tensor indicating which states are solved.
 
-        If `masks` is provided, masked stickers count as solved (i.e. they are
+        If `mask` is provided, masked stickers/pieces count as solved (i.e. they are
         ignored when checking correctness). `states` may have shape
-        [batch, 24] or [batch, num_actions, 24]. `masks` should match the
-        sticker dimension (either [batch,24] or [batch,num_actions,24]).
+        [batch, 24] or [batch, num_actions, 24]. `mask` should match either
+        the sticker dimension ([..., 24]) or piece dimension ([..., 8]).
         """
-        # Compare to solved state -> shape [..., 24]
         eq = states.eq(self._solved_state)
 
-        if masks is None:
+        if mask is None:
             return eq.all(dim=-1)
 
-        # Ensure masks are on same device and boolean
-        masks = masks.to(eq.device)
-        if masks.dtype != torch.bool:
-            masks = masks.bool()
+        mask = mask.to(eq.device)
+        if mask.shape[-1] == self.mask_dim and self.mask_dim != self.state_dim:
+            if states.dim() == 3 and mask.dim() == 2:
+                mask_expanded = mask.unsqueeze(1).expand(-1, states.shape[1], -1)
+                flat_states = states.reshape(-1, self.state_dim)
+                flat_masks = mask_expanded.reshape(-1, self.mask_dim)
+                mask = get_sticker_mask_from_piece_mask(flat_states, flat_masks).reshape(states.shape)
+            elif states.dim() == 3 and mask.dim() == 3:
+                flat_states = states.reshape(-1, self.state_dim)
+                flat_masks = mask.reshape(-1, self.mask_dim)
+                mask = get_sticker_mask_from_piece_mask(flat_states, flat_masks).reshape(states.shape)
+            else:
+                mask = get_sticker_mask_from_piece_mask(states, mask)
 
-        # If a sticker is masked (mask == False) we treat it as "solved" -> True
-        # So solved_sticker = eq | (~masks)
-        solved_sticker = eq | (~masks)
+        if mask.dtype != torch.bool:
+            mask = mask.bool()
+
+        solved_sticker = eq | (~mask)
         return solved_sticker.all(dim=-1)
+
