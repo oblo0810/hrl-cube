@@ -106,7 +106,11 @@ class FifteenPuzzleBatch(Environment):
 
         if max_len == 0:
             if return_action_ids:
-                return torch.zeros(self.batch_size, dtype=torch.int64, device=self.device), torch.empty(0, self.batch_size, dtype=torch.int64, device=self.device)
+                return torch.zeros(
+                    self.batch_size, dtype=torch.int64, device=self.device
+                ), torch.empty(
+                    0, self.batch_size, dtype=torch.int64, device=self.device
+                )
             return torch.zeros(self.batch_size, dtype=torch.int64, device=self.device)
 
         lengths = torch.randint(0, max_len + 1, (self.batch_size,), device=self.device)
@@ -142,7 +146,9 @@ class FifteenPuzzleBatch(Environment):
             action_ids_tensor = (
                 torch.stack(action_ids_list, dim=0)
                 if action_ids_list
-                else torch.empty(0, self.batch_size, dtype=torch.int64, device=self.device)
+                else torch.empty(
+                    0, self.batch_size, dtype=torch.int64, device=self.device
+                )
             )
             return lengths, action_ids_tensor
         return lengths
@@ -155,7 +161,9 @@ class FifteenPuzzleBatch(Environment):
         next_masks = self.mask.unsqueeze(1).expand(-1, 4, -1)
         return next_states, next_masks
 
-    def check_if_solved(self, states: torch.Tensor, mask: torch.Tensor | None = None) -> torch.Tensor:
+    def check_if_solved(
+        self, states: torch.Tensor, mask: torch.Tensor | None = None
+    ) -> torch.Tensor:
         target = self._solved_state.to(states.device)
         matches = states.eq(target)
 
@@ -178,4 +186,3 @@ class FifteenPuzzleBatch(Environment):
         one_hot = F.one_hot(states.long(), num_classes=16).float()
         masked = one_hot * piece_mask.unsqueeze(1)
         return masked
-

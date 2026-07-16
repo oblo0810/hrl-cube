@@ -10,7 +10,7 @@ class Environment(ABC):
         batch_size: int,
         device: torch.device,
         _solved_state: torch.Tensor,
-        move_names: tuple[str],
+        move_names: tuple[str, ...],
         move_perms: list[torch.Tensor] | None = None,
         mask_dim: int | None = None,
         num_actions: int | None = None,
@@ -44,7 +44,11 @@ class Environment(ABC):
             self.move_perm = torch.stack(move_perms, dim=0).to(device)
         else:
             self.move_perm = torch.empty(0, device=device)
-        self.mask_dim = mask_dim if mask_dim is not None else (num_pieces if num_pieces is not None else state_dim)
+        self.mask_dim = (
+            mask_dim
+            if mask_dim is not None
+            else (num_pieces if num_pieces is not None else state_dim)
+        )
         self.num_pieces = self.mask_dim
         self.num_actions = num_actions if num_actions is not None else len(move_names)
 
@@ -125,7 +129,9 @@ class Environment(ABC):
         pass
 
     @abstractmethod
-    def check_if_solved(self, states: torch.Tensor, mask: torch.Tensor | None = None) -> torch.Tensor:
+    def check_if_solved(
+        self, states: torch.Tensor, mask: torch.Tensor | None = None
+    ) -> torch.Tensor:
         """
         Checks whether the given states are solved according to the provided mask.
 
@@ -166,4 +172,3 @@ class Environment(ABC):
             torch.Tensor: The masked states ready for neural network evaluation.
         """
         pass
-
