@@ -6,7 +6,7 @@ PUZZLE_SIZE = 16
 
 
 class PancakePuzzleBatch(Environment):
-    def __init__(self, batch_size: int, device: torch.device, number_of_pancakes: int):
+    def __init__(self, batch_size: int, device: torch.device):
         """
         Initializes the batched 16-Pancake-Puzzle Environment.
         """
@@ -21,7 +21,7 @@ class PancakePuzzleBatch(Environment):
             move_names=self._move_names,
             move_perms=[],
             mask_dim=PUZZLE_SIZE,
-            num_actions=PUZZLE_SIZE,
+            num_actions=PUZZLE_SIZE - 1,
             num_pieces=PUZZLE_SIZE,
         )
 
@@ -46,8 +46,78 @@ class PancakePuzzleBatch(Environment):
 
     def expand(self, states: torch.Tensor) -> torch.Tensor:
         """
-        Apply all 16 moves (0-15) to each state.
-        Returns: [B, 16, 16]
+        Apply all 15 moves (1-15) to each state.
+        Returns: [B, 15,16]
         """
         # x[:3] = x[:3].flip(0)
         B = states.shape[0]
+        print(states.shape)
+        print(states.unsqueeze(1).shape)
+        exp_states = states.unsqueeze(1).repeat(1, 15, 1)
+
+    def scramble(
+        self,
+        max_len: int,
+        k_values: torch.Tensor | None = None,
+        return_action_ids: bool = False,
+    ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
+        """
+        Scrambles the environment batches by applying random valid moves.
+
+        Args:
+            max_len: Maximum length of the scramble sequence.
+            k_values: Optional tensor of k values for scrambling.
+            return_action_ids: Whether to return the sequence of action IDs.
+
+        Returns:
+            Either the lengths of scrambles, or a tuple of (lengths, action_ids).
+        """
+        pass
+
+    def get_masked_states(
+        self, states: torch.Tensor, piece_mask: torch.Tensor
+    ) -> torch.Tensor:
+        """
+        Retrieves the one-hot encoded and masked states for neural network processing.
+
+        Args:
+            states (torch.Tensor): The current states.
+            piece_mask (torch.Tensor): The mask over pieces/stickers.
+
+        Returns:
+            torch.Tensor: The masked states ready for neural network evaluation.
+        """
+        pass
+
+    def check_if_solved(
+        self, states: torch.Tensor, mask: torch.Tensor | None = None
+    ) -> torch.Tensor:
+        """
+        Checks whether the given states are solved according to the provided mask.
+
+        Args:
+            states (torch.Tensor): The states to check.
+            mask (torch.Tensor | None): The mask to apply during the check.
+
+        Returns:
+            torch.Tensor: A boolean tensor indicating which states are solved.
+        """
+        pass
+
+    def get_next_states(self) -> torch.Tensor:
+        """
+        Retrieves all possible next states from the current state.
+
+        Returns:
+            torch.Tensor: Tensor of next states for the batch.
+        """
+        pass
+
+    def get_next_states_and_masks(self) -> tuple[torch.Tensor, torch.Tensor]:
+        """
+        Retrieves all possible next states and their corresponding masks.
+
+        Returns:
+            tuple[torch.Tensor, torch.Tensor]: A tuple of (next_states, next_masks).
+        """
+        pass
