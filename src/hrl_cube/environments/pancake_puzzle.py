@@ -46,14 +46,21 @@ class PancakePuzzleBatch(Environment):
 
     def expand(self, states: torch.Tensor) -> torch.Tensor:
         """
-        Apply all 15 moves (1-15) to each state.
-        Returns: [B, 15,16]
+        Apply all 16 moves (0-15) to each state.
+        Returns: [B, 16, 16]
         """
         # x[:3] = x[:3].flip(0)
-        B = states.shape[0]
-        print(states.shape)
-        print(states.unsqueeze(1).shape)
-        exp_states = states.unsqueeze(1).repeat(1, 15, 1)
+        B, M, N = states.shape
+
+        rows = torch.arange(M, device=self.device).unsqueeze(1)
+        cols = torch.arange(N, device=self.device).unsqueeze(0)
+
+        flip_ends = torch.clamp(rows, max=N - 1)
+
+        indices_2d = torch.where(cols <= flip_ends, flip_ends - cols, cols)
+        indices_3d = indices_2d.unsqueeze(0).expand(B, M, N)
+
+        return torch.gather(states, dim=-1, index=indices_3d)
 
     def scramble(
         self,
@@ -72,7 +79,10 @@ class PancakePuzzleBatch(Environment):
         Returns:
             Either the lengths of scrambles, or a tuple of (lengths, action_ids).
         """
-        pass
+        if k_values is not None:
+            rand = torch.rand(self.batch_size, PUZZLE_SIZE, device=self.device)
+            ranks = rand.argsort(dim=1).argsort(dim=1)
+            self.mask = ranks >= (PUZZLE_SIZE - k_values.unsqueeze(1))
 
     def get_masked_states(
         self, states: torch.Tensor, piece_mask: torch.Tensor
