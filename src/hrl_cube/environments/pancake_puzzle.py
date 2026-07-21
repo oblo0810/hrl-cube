@@ -49,8 +49,12 @@ class PancakePuzzleBatch(Environment):
         Apply all 16 moves (0-15) to each state.
         Returns: [B, 16, 16]
         """
-        # x[:3] = x[:3].flip(0)
-        B, M, N = states.shape
+        # x[:k+1] = x[:k+1].flip(0)
+        # expand states
+        B = states.shape[0]
+        exp_states = states.unsqueeze(1).repeat(1, PUZZLE_SIZE, 1)
+
+        M, N = PUZZLE_SIZE, PUZZLE_SIZE
 
         rows = torch.arange(M, device=self.device).unsqueeze(1)
         cols = torch.arange(N, device=self.device).unsqueeze(0)
@@ -60,7 +64,7 @@ class PancakePuzzleBatch(Environment):
         indices_2d = torch.where(cols <= flip_ends, flip_ends - cols, cols)
         indices_3d = indices_2d.unsqueeze(0).expand(B, M, N)
 
-        return torch.gather(states, dim=-1, index=indices_3d)
+        return torch.gather(exp_states, dim=-1, index=indices_3d)
 
     def scramble(
         self,
@@ -115,6 +119,9 @@ class PancakePuzzleBatch(Environment):
 
             self.state = torch.where(active.unsqueeze(1), new_state, self.state)
             self.mask = torch.where(active.unsqueeze(1), new_mask, self.mask)
+
+            if return_action_ids:
+                action_ids_list.append(moves.squeeze(1))
 
         if return_action_ids:
             action_ids_tensor = (
