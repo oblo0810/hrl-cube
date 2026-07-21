@@ -84,6 +84,49 @@ class PancakePuzzleBatch(Environment):
             ranks = rand.argsort(dim=1).argsort(dim=1)
             self.mask = ranks >= (PUZZLE_SIZE - k_values.unsqueeze(1))
 
+        cols = torch.arange(PUZZLE_SIZE, device=self.device).unsqueeze(0)
+
+        if max_len == 0:
+            if return_action_ids:
+                return torch.zeros(
+                    self.batch_size, dtype=torch.int64, device=self.device
+                ), torch.empty(
+                    0, self.batch_size, dtype=torch.int64, device=self.device
+                )
+            return torch.zeros(self.batch_size, dtype=torch.int64, device=self.device)
+
+        lengths = torch.randint(0, max_len + 1, (self.batch_size,), device=self.device)
+
+        action_ids_list = []
+
+        for step in range(max_len):
+            active = step < lengths
+            if not active.any():
+                break
+
+            # do moves in batch
+            moves = torch.randint(
+                0, PUZZLE_SIZE, (self.batch_size,), device=self.device
+            ).unsqueeze(1)
+            flip_idx = torch.where(cols <= moves, moves - cols, cols)
+
+            new_state = torch.gather(self.state, dim=-1, index=flip_idx)
+            new_mask = torch.gather(self.mask, dim=-1, index=flip_idx)
+
+            self.state = torch.where(active.unsqueeze(1), new_state, self.state)
+            self.mask = torch.where(active.unsqueeze(1), new_mask, self.mask)
+
+        if return_action_ids:
+            action_ids_tensor = (
+                torch.stack(action_ids_list, dim=0)
+                if action_ids_list
+                else torch.empty(
+                    0, self.batch_size, dtype=torch.int64, device=self.device
+                )
+            )
+            return lengths, action_ids_tensor
+        return lengths
+
     def get_masked_states(
         self, states: torch.Tensor, piece_mask: torch.Tensor
     ) -> torch.Tensor:

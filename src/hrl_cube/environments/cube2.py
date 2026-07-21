@@ -347,7 +347,9 @@ class Cube2x2Batch(Environment):
     ) -> torch.Tensor:
         """Returns one-hot encoded and masked states for neural network processing -> [batch, 24, 6]."""
         sticker_mask = get_sticker_mask_from_piece_mask(states, piece_mask)
-        one_hot = torch.nn.functional.one_hot(states.long(), num_classes=self.num_classes).float()
+        one_hot = torch.nn.functional.one_hot(
+            states.long(), num_classes=self.num_classes
+        ).float()
         return apply_sticker_mask(one_hot, sticker_mask)
 
     def get_next_states(self) -> torch.Tensor:
@@ -382,11 +384,15 @@ class Cube2x2Batch(Environment):
                 mask_expanded = mask.unsqueeze(1).expand(-1, states.shape[1], -1)
                 flat_states = states.reshape(-1, self.state_dim)
                 flat_masks = mask_expanded.reshape(-1, self.mask_dim)
-                mask = get_sticker_mask_from_piece_mask(flat_states, flat_masks).reshape(states.shape)
+                mask = get_sticker_mask_from_piece_mask(
+                    flat_states, flat_masks
+                ).reshape(states.shape)
             elif states.dim() == 3 and mask.dim() == 3:
                 flat_states = states.reshape(-1, self.state_dim)
                 flat_masks = mask.reshape(-1, self.mask_dim)
-                mask = get_sticker_mask_from_piece_mask(flat_states, flat_masks).reshape(states.shape)
+                mask = get_sticker_mask_from_piece_mask(
+                    flat_states, flat_masks
+                ).reshape(states.shape)
             else:
                 mask = get_sticker_mask_from_piece_mask(states, mask)
 
@@ -395,4 +401,3 @@ class Cube2x2Batch(Environment):
 
         solved_sticker = eq | (~mask)
         return solved_sticker.all(dim=-1)
-
