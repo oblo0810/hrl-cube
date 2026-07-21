@@ -21,7 +21,7 @@ class PancakePuzzleBatch(Environment):
             move_names=self._move_names,
             move_perms=[],
             mask_dim=PUZZLE_SIZE,
-            num_actions=PUZZLE_SIZE - 1,
+            num_actions=PUZZLE_SIZE,
             num_pieces=PUZZLE_SIZE,
         )
 
@@ -140,7 +140,9 @@ class PancakePuzzleBatch(Environment):
         Returns:
             torch.Tensor: The masked states ready for neural network evaluation.
         """
-        pass
+        one_hot = F.one_hot(states.long(), num_classes=self.num_classes).float()
+        masked = one_hot * piece_mask.unsqueeze(-1)
+        return masked
 
     def check_if_solved(
         self, states: torch.Tensor, mask: torch.Tensor | None = None
@@ -155,7 +157,20 @@ class PancakePuzzleBatch(Environment):
         Returns:
             torch.Tensor: A boolean tensor indicating which states are solved.
         """
-        pass
+        target = self._solved_state.to(states.device)
+        matches = states.eq(target)
+
+        if mask is None:
+            return matches.all(dim=-1)
+
+        mask = mask.to(states.device)
+        if states.dim() == 3 and mask.dim() == 2:
+            mask = mask.unsqueeze(1).expand(-1, states.shape[1], -1)
+
+        if mask.dtype != torch.bool:
+            mask = mask.bool()
+
+        return (matches | ~mask).all(dim=-1)
 
     def get_next_states(self) -> torch.Tensor:
         """
@@ -164,7 +179,7 @@ class PancakePuzzleBatch(Environment):
         Returns:
             torch.Tensor: Tensor of next states for the batch.
         """
-        pass
+        return self.expand(self.state)
 
     def get_next_states_and_masks(self) -> tuple[torch.Tensor, torch.Tensor]:
         """
@@ -173,4 +188,7 @@ class PancakePuzzleBatch(Environment):
         Returns:
             tuple[torch.Tensor, torch.Tensor]: A tuple of (next_states, next_masks).
         """
-        pass
+        next_states = self.expand(self.state)
+        next_masks = self.expand(self.mask)
+
+        return next_states, next_masks
