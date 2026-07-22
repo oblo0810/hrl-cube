@@ -98,7 +98,10 @@ def davi(
         for iteration in range(run_config.training_iterations):
             # --- 1. Scramble Generation (mask before scramble) ---
             k_values = torch.randint(
-                low=1, high=env.mask_dim + 1, size=(run_config.batch_size,), device=device
+                low=1,
+                high=env.mask_dim + 1,
+                size=(run_config.batch_size,),
+                device=device,
             )
             env.scramble(run_config.max_scramble_length, k_values=k_values)
 
@@ -153,26 +156,53 @@ def davi(
     return model, log_file
 
 
+CUBE2_RUN_CONFIG = RunConfig(
+    env_name="Cube2x2Batch",
+    batch_size=4096,
+    max_scramble_length=30,  # 2x2 God's number is 11-14. 15 is plenty.
+    training_iterations=400_000,
+    convergence_check_interval=200,  # Check frequently so Model_Theta updates!
+    error_threshold=0.05,
+)
+
+CUBE2_MODEL_CONFIG = ModelConfig(
+    env_name="Cube2x2Batch",
+    h1_dim=2048,
+    resnet_dim=512,
+    num_resnet_blocks=2,
+    batch_norm=True,
+)
+
+
+PANCAKE_PUZZLE_RUN_CONFIG = RunConfig(
+    env_name="PancakePuzzleBatch",
+    batch_size=4096,
+    max_scramble_length=25,
+    training_iterations=400_000,
+    convergence_check_interval=200,
+    error_threshold=0.05,
+)
+
+PANCAKE_PUZZLE_MODEL_CONFIG = ModelConfig(
+    env_name="PancakePuzzleBatch",
+    state_dim=16,
+    one_hot_depth=16,
+    h1_dim=2048,
+    resnet_dim=512,
+    num_resnet_blocks=2,
+    batch_norm=True,
+)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run DAVI training")
-    parser.add_argument("--env", type=str, default="Cube2x2Batch", help="Environment name")
+    parser.add_argument(
+        "--env", type=str, default="Cube2x2Batch", help="Environment name"
+    )
     args = parser.parse_args()
 
-    # Hyperparameters scaled down for a 2x2 Cube (State space: ~3.6 million)
-    run_config = RunConfig(
-        env_name=args.env,
-        batch_size=4096,
-        max_scramble_length=30,  # 2x2 God's number is 11-14. 15 is plenty.
-        training_iterations=400_000,
-        convergence_check_interval=200,  # Check frequently so Model_Theta updates!
-        error_threshold=0.05,
-    )
-    model_config = ModelConfig(
-        h1_dim=2048,
-        resnet_dim=512,
-        num_resnet_blocks=2,
-        batch_norm=True,
-    )
+    run_config = PANCAKE_PUZZLE_RUN_CONFIG
+    model_config = PANCAKE_PUZZLE_MODEL_CONFIG
 
     model, log_file = davi(run_config, model_config)
     save_dir = save_final_model(model)
