@@ -1,22 +1,18 @@
 """
-Test script: scramble a cube and use WorkerAgent (BWAS) to solve only
-the 4 white-face pieces (piece IDs 0-3, i.e. UBL, UBR, UFR, UFL).
+Test script: scramble an environment and use WorkerAgent (BWAS) to solve a partial mask.
 """
 
-import torch
 import sys
 from pathlib import Path
+
+import torch
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from hrl_cube.environments.cube2 import Cube2x2Batch, get_sticker_mask_from_piece_mask
+from hrl_cube.environments import make_env
 from hrl_cube.models.model import WorkerAgent
-from hrl_cube.scripts.tests import load_model, get_scramble_sequence, print_cube_state
-
-
-# Pieces 0-3 contain white (color 0); pieces 4-7 do not.
-WHITE_PIECE_MASK = torch.tensor([1, 1, 1, 1, 0, 0, 0, 0], dtype=torch.long)
+from hrl_cube.scripts.tests import get_scramble_sequence, load_model, print_cube_state
 
 """
 run with
@@ -28,7 +24,7 @@ def main():
     import argparse
 
     parser = argparse.ArgumentParser(
-        description="Test WorkerAgent BWAS on white pieces"
+        description="Test WorkerAgent BWAS on partial state"
     )
     parser.add_argument(
         "--model",
@@ -60,6 +56,12 @@ def main():
         default=100,
         help="BWAS batch size",
     )
+    parser.add_argument(
+        "--env",
+        type=str,
+        default="Cube2x2Batch",
+        help="Environment name",
+    )
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -70,8 +72,8 @@ def main():
     model = load_model(args.model, device)
 
     # --- Create environment and scramble ---
-    env = Cube2x2Batch(batch_size=1, device=device)
-    k_values = torch.tensor([8], device=device)  # All stickers visible
+    env = make_env(args.env, batch_size=1, device=device)
+    k_values = torch.tensor([env.mask_dim], device=device)  # All stickers visible
     scramble_res = env.scramble(
         args.scramble, k_values=k_values, return_action_ids=True
     )
@@ -87,11 +89,17 @@ def main():
         f"Scramble sequence: {' '.join(scramble_moves) if scramble_moves else '<none>'}\n"
     )
 
-    print_cube_state(env)
+    if "Cube" in args.env:
+        print_cube_state(env)
+    else:
+        print(f"State: {env.state[0]}")
 
-    # --- Check if white pieces are already solved ---
-    piece_mask = WHITE_PIECE_MASK.to(device)
-    sticker_mask = get_sticker_mask_from_piece_mask(env.state, piece_mask)
+    # --- Check if partial state is already solved ---
+    # Create a generic piece mask solving half of the pieces
+    piece_mask = torch.ones(env.mask_dim, dtype=torch.long, device=device)
+    piece_mask[env.mask_dim // 2 :] = 0
+
+    sticker_mask = env.apply_piece_mask(piece_mask)
 
     print("=" * 60)
     print("MASKED STATE")
@@ -100,11 +108,11 @@ def main():
         sticker_mask.bool(), env.state, torch.tensor(-1, device=device)
     )
     print(f"Masked State tensor: {masked_state}")
-    print(f"Sticker Mask (visible=True): {sticker_mask.bool()}")
+    print(f"Sticker/Tile Mask (visible=True): {sticker_mask.bool()}")
     print()
 
     already_solved = env.check_if_solved(env.state, sticker_mask).item()
-    print(f"White pieces already solved: {already_solved}\n")
+    print(f"Target pieces already solved: {already_solved}\n")
 
     # --- Run BWAS ---
     worker = WorkerAgent(

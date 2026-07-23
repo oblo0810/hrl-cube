@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask
+from hrl_cube.environments import make_env
 from hrl_cube.models.model import ResNetModel
 from hrl_cube.scripts.utils import load_model
 
@@ -31,6 +31,12 @@ def main():
         default=5,
         help="Number of random moves to scramble the cube",
     )
+    parser.add_argument(
+        "--env",
+        type=str,
+        default="Cube2x2Batch",
+        help="Environment to use",
+    )
 
     args = parser.parse_args()
 
@@ -42,8 +48,8 @@ def main():
     model = load_model(args.model, device)
 
     # Create environment and scramble
-    env = Cube2x2Batch(batch_size=1, device=device)
-    k_values = torch.tensor([4], device=device)  # All stickers visible
+    env = make_env(args.env, batch_size=1, device=device)
+    k_values = torch.tensor([env.mask_dim], device=device)  # All pieces visible
     scramble_res = env.scramble(
         args.scramble, k_values=k_values, return_action_ids=True
     )
@@ -59,7 +65,7 @@ def main():
         int(lengths[0].item()) if isinstance(lengths, torch.Tensor) else int(lengths[0])
     )
 
-    # Build human-readable scramble sequence for the first cube
+    # Build human-readable scramble sequence
     scramble_moves = []
     if action_ids is not None and num_moves_for_cube > 0:
         # action_ids shape: [max_len, batch_size]
@@ -68,16 +74,15 @@ def main():
             scramble_moves.append(env.move_names[int(a)])
 
     print(
-        f"Cube scrambled with {args.scramble} random moves (applied {num_moves_for_cube} moves)\n"
+        f"Environment: {args.env} scrambled with {args.scramble} random moves (applied {num_moves_for_cube} moves)\n"
     )
     if scramble_moves:
         print("Scramble sequence:", " ".join(scramble_moves))
     else:
         print("Scramble sequence: <none>")
 
-    # Prepare cube state for model
-    state_one_hot = F.one_hot(env.state, num_classes=6).float()
-    masked_state = apply_sticker_mask(state_one_hot, env.mask)
+    # Prepare state for model
+    masked_state = env.get_masked_states(env.state, env.mask)
 
     # Get model output
     with torch.no_grad():
@@ -93,13 +98,13 @@ def main():
 
     # Get next states and their costs
     next_states, next_masks = env.get_next_states_and_masks()
+    num_actions = next_states.shape[1]
+    
     with torch.no_grad():
-        next_state_costs = model(
-            apply_sticker_mask(
-                F.one_hot(next_states.view(-1, 24).long(), num_classes=6).float(),
-                next_masks.view(-1, 24),
-            )
-        ).view(1, 12)
+        flat_next_states = next_states.view(-1, env.state_dim)
+        flat_next_masks = next_masks.view(-1, env.mask_dim)
+        masked_next_states = env.get_masked_states(flat_next_states, flat_next_masks)
+        next_state_costs = model(masked_next_states).view(1, num_actions)
 
     print("=" * 60)
     print("MODEL OUTPUT")
@@ -107,14 +112,14 @@ def main():
     print(f"Current state value: {model_output.item():.4f}\n")
 
     print("Cost for each action:")
-    move_names = ("U", "U'", "D", "D'", "F", "F'", "B", "B'", "L", "L'", "R", "R'")
-    for i, name in enumerate(move_names):
+    for i in range(num_actions):
         cost = next_state_costs[0, i].item()
+        name = env.move_names[i]
         print(f"  {i:2d}. {name:3s} -> cost: {cost:7.4f}")
 
     min_cost_action = next_state_costs.argmin(dim=1)[0].item()
     min_cost = next_state_costs.min().item()
-    print(f"\nBest action: {move_names[min_cost_action]} (cost: {min_cost:.4f})")
+    print(f"\nBest action: {env.move_names[min_cost_action]} (cost: {min_cost:.4f})")
     print("=" * 60)
 
 

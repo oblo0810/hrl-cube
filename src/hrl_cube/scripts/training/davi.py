@@ -36,6 +36,11 @@ class RunConfig:
     convergence_check_interval: int = 50
     error_threshold: float = 0.05
     puzzle_type: int = 2
+    # Curriculum learning: start with short scrambles, increase on model_theta update
+    curriculum: bool = False
+    curriculum_start: int = 3
+    curriculum_step: int = 1
+    curriculum_max: int = 20
 
     def save(self, save_dir: str):
         config_path = os.path.join(save_dir, "run_config.json")
@@ -74,6 +79,17 @@ def davi(
 
     running_error = run_config.error_threshold
 
+    # Curriculum learning state
+    if run_config.curriculum:
+        current_scramble_length = run_config.curriculum_start
+        log(
+            f"Curriculum learning enabled: starting at scramble depth {current_scramble_length}, "
+            f"stepping by {run_config.curriculum_step} up to {run_config.curriculum_max}",
+            log_file,
+        )
+    else:
+        current_scramble_length = run_config.max_scramble_length
+
     env = make_env(run_config.env_name, batch_size=run_config.batch_size, device=device)
     model_config.env_name = run_config.env_name
     model_config.state_dim = env.state_dim
@@ -103,7 +119,8 @@ def davi(
                 size=(run_config.batch_size,),
                 device=device,
             )
-            env.scramble(run_config.max_scramble_length, k_values=k_values)
+            env.reset()
+            env.scramble(current_scramble_length, k_values=k_values)
 
             # --- 2. Next States ---
             raw_states, raw_masks = env.get_next_states_and_masks()
@@ -136,7 +153,10 @@ def davi(
             )
 
             if iteration % (run_config.convergence_check_interval // 10) == 0:
-                log(f"Iteration {iteration} | Loss: {loss:.4f}", log_file)
+                log(
+                    f"Iteration {iteration} | Loss: {loss:.4f} | Scramble: {current_scramble_length}",
+                    log_file,
+                )
 
             if (
                 iteration % run_config.convergence_check_interval == 0
@@ -148,6 +168,20 @@ def davi(
                     log_file,
                 )
                 model_theta.load_state_dict(model.state_dict())
+
+                # Curriculum: increase scramble depth
+                if (
+                    run_config.curriculum
+                    and current_scramble_length < run_config.curriculum_max
+                ):
+                    current_scramble_length = min(
+                        current_scramble_length + run_config.curriculum_step,
+                        run_config.curriculum_max,
+                    )
+                    log(
+                        f"Curriculum: increasing scramble depth to {current_scramble_length}",
+                        log_file,
+                    )
     except KeyboardInterrupt:
         log(
             "\nTraining interrupted by user! Saving current model progress...", log_file
@@ -177,10 +211,14 @@ CUBE2_MODEL_CONFIG = ModelConfig(
 PANCAKE_PUZZLE_RUN_CONFIG = RunConfig(
     env_name="PancakePuzzleBatch",
     batch_size=4096,
-    max_scramble_length=25,
-    training_iterations=400_000,
-    convergence_check_interval=200,
-    error_threshold=0.05,
+    max_scramble_length=20,
+    training_iterations=500_000,
+    convergence_check_interval=1_000,
+    error_threshold=0.06,
+    curriculum=True,
+    curriculum_start=3,
+    curriculum_step=1,
+    curriculum_max=20,
 )
 
 PANCAKE_PUZZLE_MODEL_CONFIG = ModelConfig(
@@ -188,8 +226,8 @@ PANCAKE_PUZZLE_MODEL_CONFIG = ModelConfig(
     state_dim=16,
     one_hot_depth=16,
     h1_dim=2048,
-    resnet_dim=512,
-    num_resnet_blocks=2,
+    resnet_dim=1024,
+    num_resnet_blocks=4,
     batch_norm=True,
 )
 
@@ -197,12 +235,19 @@ PANCAKE_PUZZLE_MODEL_CONFIG = ModelConfig(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run DAVI training")
     parser.add_argument(
-        "--env", type=str, default="Cube2x2Batch", help="Environment name"
+        "--env", type=str, default="PancakePuzzleBatch", help="Environment name"
     )
     args = parser.parse_args()
 
-    run_config = PANCAKE_PUZZLE_RUN_CONFIG
-    model_config = PANCAKE_PUZZLE_MODEL_CONFIG
+    configs = {
+        "Cube2x2Batch": (CUBE2_RUN_CONFIG, CUBE2_MODEL_CONFIG),
+        "PancakePuzzleBatch": (PANCAKE_PUZZLE_RUN_CONFIG, PANCAKE_PUZZLE_MODEL_CONFIG),
+    }
+
+    if args.env not in configs:
+        raise ValueError(f"Unknown env '{args.env}'. Available: {list(configs.keys())}")
+
+    run_config, model_config = configs[args.env]
 
     model, log_file = davi(run_config, model_config)
     save_dir = save_final_model(model)

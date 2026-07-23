@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 
 from hrl_cube.environments.cube2 import Cube2x2Batch, apply_sticker_mask
+from hrl_cube.environments.environment import Environment
 from hrl_cube.models.model import ResNetModel
 from hrl_cube.scripts.utils import load_model
 
@@ -23,7 +24,11 @@ def get_scramble_sequence(
     if action_ids is None:
         return []
 
-    num_moves = int(lengths[batch_idx].item()) if isinstance(lengths, torch.Tensor) else int(lengths[batch_idx])
+    num_moves = (
+        int(lengths[batch_idx].item())
+        if isinstance(lengths, torch.Tensor)
+        else int(lengths[batch_idx])
+    )
     if num_moves == 0:
         return []
 
@@ -68,7 +73,7 @@ def print_model_costs(model: ResNetModel, env: Cube2x2Batch, move_names: tuple):
     print("=" * 60)
 
 
-def print_cube_state(env: Cube2x2Batch):
+def print_cube_state(env: Environment):
     """Print cube state and mask information."""
     print("=" * 60)
     print("CURRENT STATE")
@@ -77,4 +82,3 @@ def print_cube_state(env: Cube2x2Batch):
     print(f"State shape: {env.state.shape}")
     print(f"Mask (visible=True): {env.mask}")
     print()
-
