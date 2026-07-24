@@ -11,7 +11,7 @@ class PancakePuzzleBatch(Environment):
         Initializes the batched 16-Pancake-Puzzle Environment.
         """
         self._solved_state = torch.arange(PUZZLE_SIZE, device=device)
-        self._move_names = tuple([str(n) for n in range(16)])
+        self._move_names = tuple([str(n) for n in range(1, PUZZLE_SIZE)])
         super().__init__(
             state_dim=PUZZLE_SIZE,
             num_classes=PUZZLE_SIZE,
@@ -21,7 +21,7 @@ class PancakePuzzleBatch(Environment):
             move_names=self._move_names,
             move_perms=[],
             mask_dim=PUZZLE_SIZE,
-            num_actions=PUZZLE_SIZE,
+            num_actions=PUZZLE_SIZE - 1,
             num_pieces=PUZZLE_SIZE,
         )
 
@@ -46,17 +46,17 @@ class PancakePuzzleBatch(Environment):
 
     def expand(self, states: torch.Tensor) -> torch.Tensor:
         """
-        Apply all 16 moves (0-15) to each state.
-        Returns: [B, 16, 16]
+        Apply all 15 moves (1-15) to each state.
+        Returns: [B, 15, 16]
         """
         # x[:k+1] = x[:k+1].flip(0)
         # expand states
         B = states.shape[0]
-        exp_states = states.unsqueeze(1).repeat(1, PUZZLE_SIZE, 1)
+        exp_states = states.unsqueeze(1).repeat(1, PUZZLE_SIZE - 1, 1)
 
-        M, N = PUZZLE_SIZE, PUZZLE_SIZE
+        M, N = PUZZLE_SIZE - 1, PUZZLE_SIZE
 
-        rows = torch.arange(M, device=self.device).unsqueeze(1)
+        rows = torch.arange(1, M + 1, device=self.device).unsqueeze(1)
         cols = torch.arange(N, device=self.device).unsqueeze(0)
 
         flip_ends = torch.clamp(rows, max=N - 1)
@@ -110,7 +110,7 @@ class PancakePuzzleBatch(Environment):
 
             # do moves in batch
             moves = torch.randint(
-                0, PUZZLE_SIZE, (self.batch_size,), device=self.device
+                1, PUZZLE_SIZE, (self.batch_size,), device=self.device
             ).unsqueeze(1)
             flip_idx = torch.where(cols <= moves, moves - cols, cols)
 
@@ -121,7 +121,7 @@ class PancakePuzzleBatch(Environment):
             self.mask = torch.where(active.unsqueeze(1), new_mask, self.mask)
 
             if return_action_ids:
-                action_ids_list.append(moves.squeeze(1))
+                action_ids_list.append(moves.squeeze(1) - 1)
 
         if return_action_ids:
             action_ids_tensor = (
