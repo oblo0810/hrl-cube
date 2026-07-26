@@ -14,13 +14,19 @@ class Solver:
         worker_model_path: str,
         manager_model_path: str,
         device: torch.device | None = None,
+        env_name: str | None = None,
     ):
         if device is None:
             device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.device = device
 
-        # Load environment from config
-        self.env = load_env_from_config(manager_model_path, batch_size=1, device=device)
+        # Load environment
+        if env_name is not None:
+            from hrl_cube.environments import make_env
+            self.env = make_env(env_name, batch_size=1, device=device)
+        else:
+            path_to_check = manager_model_path if manager_model_path else worker_model_path
+            self.env = load_env_from_config(path_to_check, batch_size=1, device=device)
 
         # Load Worker
         self.worker_net = load_model(worker_model_path, device)
@@ -33,7 +39,17 @@ class Solver:
         )
 
         # Load Manager
-        self.manager_net = load_manager_model(manager_model_path, device)
+        if manager_model_path:
+            self.manager_net = load_manager_model(manager_model_path, device)
+        else:
+            from hrl_cube.models.model_manager import ManagerModel
+            self.manager_net = ManagerModel(
+                state_dim=self.env.state_dim,
+                one_hot_depth=self.env.num_classes,
+                mask_dim=self.env.mask_dim,
+                hidden_dim=256,
+                num_resnet_blocks=4,
+            ).to(device)
         self.manager_net.eval()
         self.manager = ManagerAgent(model=self.manager_net)
 
@@ -304,6 +320,12 @@ if __name__ == "__main__":
         help="Length of random scramble to test",
     )
     parser.add_argument(
+        "--env",
+        type=str,
+        default=None,
+        help="Environment name (e.g. PancakePuzzleBatch). If omitted, infers from config.",
+    )
+    parser.add_argument(
         "--backtrack",
         action="store_true",
         help="Use backtracking if the worker fails.",
@@ -328,7 +350,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     print("Loading models...")
-    solver = Solver(args.worker_model, args.manager_model)
+    solver = Solver(args.worker_model, args.manager_model, env_name=args.env)
 
     print(f"\nGenerating scramble of max length {args.scramble_length}...")
     solver.env.reset()

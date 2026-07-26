@@ -18,11 +18,9 @@ import random
 import torch
 from tqdm import tqdm
 
-from hrl_cube.environments.cube2 import Cube2x2Batch
+from hrl_cube.environments import make_env
 from hrl_cube.models.model import WorkerAgent
 from hrl_cube.scripts.utils import load_model
-
-ALL_ORDERINGS = list(itertools.permutations(range(8)))  # 40,320
 
 
 def actions_to_notation(action_ids: list[int], move_names: tuple[str, ...]) -> str:
@@ -39,7 +37,7 @@ def evaluate_ordering_verbose(
 ) -> dict:
     """Evaluate a single ordering stateully, tracking move paths."""
     current_state = initial_state.clone()
-    current_mask = torch.zeros(8, device=initial_state.device)
+    current_mask = torch.zeros(len(ordering), device=initial_state.device)
     total_moves = 0
     steps: list[dict] = []
 
@@ -107,6 +105,7 @@ def print_solution(
 
 
 def run_experiment(
+    env_name: str,
     model_path: str,
     num_orderings: int = 200,
     scramble_length: int = 8,
@@ -117,7 +116,8 @@ def run_experiment(
     print(f"Device: {device}\n")
 
     model = load_model(model_path, device)
-    env = Cube2x2Batch(batch_size=1, device=device)
+    env = make_env(env_name, batch_size=1, device=device)
+    num_pieces = env.num_pieces
 
     worker = WorkerAgent(
         heuristic_model=model,
@@ -130,20 +130,18 @@ def run_experiment(
     move_names = env.move_names
 
     # --- Scramble one cube and capture the exact moves ---
-    # Use a fixed scramble length (not random) for clarity
     env.reset()
-    k_values = torch.tensor([8], device=device)  # all pieces visible
-    action_ids = torch.randint(
-        0, env.move_perm.shape[0], (scramble_length,), device=device
+    k_values = torch.tensor([num_pieces], device=device)  # all pieces visible
+    
+    lengths, action_ids = env.scramble(
+        scramble_length, k_values=k_values, return_action_ids=True
     )
-
-    # Apply moves manually so we know the exact sequence
-    for step in range(scramble_length):
-        perm = env.move_perm[action_ids[step]].unsqueeze(0)
-        env.state = env.state.gather(1, perm)
+    
+    actual_length = lengths[0].item()
+    action_ids_applied = action_ids[:actual_length, 0]
 
     scramble_state = env.state[0].clone()
-    scramble_moves = [move_names[a.item()] for a in action_ids]
+    scramble_moves = [move_names[a.item()] for a in action_ids_applied]
 
     print("=" * 60)
     print("  TRANSPARENT ORDERING EXPERIMENT")
@@ -153,10 +151,19 @@ def run_experiment(
 
     # --- Select orderings to test ---
     if exhaustive:
-        orderings = ALL_ORDERINGS
-        print(f"\n  Testing ALL {len(orderings):,} orderings...")
+        import math
+        total_perms = math.factorial(num_pieces)
+        if total_perms > 100_000:
+            print(f"\n  Warning: Exhaustive mode will evaluate {total_perms:,} orderings! This will take a long time.")
+        orderings = list(itertools.permutations(range(num_pieces)))
+        print(f"\n  Testing ALL {total_perms:,} orderings...")
     else:
-        orderings = random.sample(ALL_ORDERINGS, min(num_orderings, len(ALL_ORDERINGS)))
+        orderings_set = set()
+        while len(orderings_set) < num_orderings:
+            p = list(range(num_pieces))
+            random.shuffle(p)
+            orderings_set.add(tuple(p))
+        orderings = list(orderings_set)
         print(f"\n  Testing {len(orderings)} random orderings...")
 
     # --- Evaluate all orderings ---
@@ -206,6 +213,9 @@ if __name__ == "__main__":
         "--model", type=str, required=True, help="Path to trained worker checkpoint"
     )
     parser.add_argument(
+        "--env", type=str, default="Cube2x2Batch", help="Environment name (default: Cube2x2Batch)"
+    )
+    parser.add_argument(
         "--num-orderings",
         type=int,
         default=200,
@@ -231,6 +241,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     run_experiment(
+        env_name=args.env,
         model_path=args.model,
         num_orderings=args.num_orderings,
         scramble_length=args.scramble_length,

@@ -205,7 +205,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    config = RunConfig(epochs=20_000, batch_size=4096)
+    config = RunConfig(epochs=5_000, batch_size=8192)
     config.env_name = args.env
 
     env = make_env(args.env, batch_size=config.batch_size, device=device)

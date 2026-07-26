@@ -209,7 +209,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    config = RunConfig(env_name=args.env, epochs=args.epochs)
+    config = RunConfig(
+        env_name=args.env, epochs=args.epochs, batch_size=1028, max_scramble_length=30
+    )
 
     # Initialize complex objects outside of the configuration
     env = make_env(args.env, batch_size=config.batch_size, device=device)

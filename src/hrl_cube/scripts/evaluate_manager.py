@@ -47,12 +47,19 @@ def evaluate_ordering(
 
 
 def run_evaluation(
-    manager_path: str, worker_path: str, num_cubes: int = 100, scramble_length: int = 14, backtrack: bool = False, hybrid: bool = False, static: bool = False
+    manager_path: str, 
+    worker_path: str, 
+    num_cubes: int = 100, 
+    scramble_length: int = 14, 
+    backtrack: bool = False, 
+    hybrid: bool = False, 
+    static: bool = False,
+    env_name: str | None = None,
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}\n")
 
-    solver = Solver(worker_path, manager_path, device)
+    solver = Solver(worker_path, manager_path, device, env_name=env_name)
     worker = solver.worker
     worker.max_expansions = 10_000
     env = solver.env
@@ -167,6 +174,12 @@ if __name__ == "__main__":
     parser.add_argument("--num-cubes", type=int, default=100)
     parser.add_argument("--scramble", type=int, default=14)
     parser.add_argument(
+        "--env",
+        type=str,
+        default=None,
+        help="Environment name (e.g. PancakePuzzleBatch). If not provided, inferred from model configs.",
+    )
+    parser.add_argument(
         "--backtrack",
         action="store_true",
         help="Evaluate the backtracking version of the manager alongside the baseline.",
@@ -191,4 +204,5 @@ if __name__ == "__main__":
         backtrack=args.backtrack,
         hybrid=args.hybrid,
         static=args.static,
+        env_name=args.env,
     )

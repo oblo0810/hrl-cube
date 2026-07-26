@@ -21,11 +21,9 @@ import statistics
 import torch
 from tqdm import tqdm
 
-from hrl_cube.environments.cube2 import Cube2x2Batch
+from hrl_cube.environments import make_env
 from hrl_cube.models.model import WorkerAgent
 from hrl_cube.scripts.utils import load_model
-
-ALL_ORDERINGS = list(itertools.permutations(range(8)))  # 40,320
 
 
 def evaluate_ordering(
@@ -49,7 +47,7 @@ def evaluate_ordering(
         Moves needed at each step (partial list on failure).
     """
     current_state = initial_state.clone()
-    current_mask = torch.zeros(8, device=initial_state.device)
+    current_mask = torch.zeros(len(ordering), device=initial_state.device)
     total_moves = 0
     step_moves: list[int] = []
 
@@ -71,6 +69,7 @@ def evaluate_ordering(
 
 
 def run_experiment(
+    env_name: str,
     model_path: str,
     num_cubes: int = 20,
     num_orderings: int = 200,
@@ -84,7 +83,8 @@ def run_experiment(
     model = load_model(model_path, device)
 
     # Environment only used for move permutations / goal checking by the Worker
-    env = Cube2x2Batch(batch_size=num_cubes, device=device)
+    env = make_env(env_name, batch_size=num_cubes, device=device)
+    num_pieces = env.num_pieces
 
     worker = WorkerAgent(
         heuristic_model=model,
@@ -99,15 +99,24 @@ def run_experiment(
     all_states = env.state.clone()  # [num_cubes, 24]
 
     if exhaustive:
-        orderings_to_test = ALL_ORDERINGS
-        print(f"Exhaustive mode: testing all {len(ALL_ORDERINGS):,} orderings per cube")
+        import math
+        total_perms = math.factorial(num_pieces)
+        if total_perms > 100_000:
+            print(f"Warning: Exhaustive mode will evaluate {total_perms:,} orderings! This will take a long time.")
+        # Create a generator so we don't blow up memory
+        orderings_to_test = list(itertools.permutations(range(num_pieces)))
+        print(f"Exhaustive mode: testing all {total_perms:,} orderings per state")
     else:
-        orderings_to_test = random.sample(
-            ALL_ORDERINGS, min(num_orderings, len(ALL_ORDERINGS))
-        )
-        print(f"Sampling {len(orderings_to_test)} random orderings per cube")
+        # Generate random unique orderings
+        orderings_set = set()
+        while len(orderings_set) < num_orderings:
+            p = list(range(num_pieces))
+            random.shuffle(p)
+            orderings_set.add(tuple(p))
+        orderings_to_test = list(orderings_set)
+        print(f"Sampling {len(orderings_to_test)} random orderings per state")
 
-    total_searches = num_cubes * len(orderings_to_test) * 8
+    total_searches = num_cubes * len(orderings_to_test) * num_pieces
     print(
         f"Cubes: {num_cubes} | Max scramble: {max_scramble} | Max expansions: {max_expansions}"
     )
@@ -235,6 +244,12 @@ if __name__ == "__main__":
         help="Path to trained worker value-network checkpoint",
     )
     parser.add_argument(
+        "--env",
+        type=str,
+        default="Cube2x2Batch",
+        help="Environment name (default: Cube2x2Batch)",
+    )
+    parser.add_argument(
         "--num-cubes",
         type=int,
         default=20,
@@ -266,6 +281,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     run_experiment(
+        env_name=args.env,
         model_path=args.model,
         num_cubes=args.num_cubes,
         num_orderings=args.num_orderings,
