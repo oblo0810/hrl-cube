@@ -5,6 +5,33 @@ from hrl_cube.environments.environment import Environment
 PUZZLE_SIZE = 16
 
 
+def resolve_piece_mask(
+    states: torch.Tensor, piece_mask: torch.Tensor
+) -> torch.Tensor:
+    """Map an identity-indexed piece mask onto the positions its pancakes occupy.
+
+    ``piece_mask[p]`` says "pancake ``p`` belongs to the subgoal". Because a
+    pancake's id is the value stored at its position, the position-indexed mask
+    is just a gather by the state. This is the pancake analogue of
+    ``cube2.get_sticker_mask_from_piece_mask`` and keeps the subgoal attached to
+    the pancakes as they move, which is the convention the heuristic is trained
+    under.
+
+    Args:
+        states: ``[..., 16]`` integer states.
+        piece_mask: ``[16]``, ``[batch, 16]`` or ``[batch, num_actions, 16]``.
+
+    Returns:
+        A position-indexed mask broadcast to the shape of ``states``.
+    """
+    piece_mask = piece_mask.to(states.device)
+    if piece_mask.dim() == 1:
+        piece_mask = piece_mask.unsqueeze(0).expand(states.shape[0], -1)
+    if states.dim() == 3 and piece_mask.dim() == 2:
+        piece_mask = piece_mask.unsqueeze(1).expand(-1, states.shape[1], -1)
+    return piece_mask.gather(-1, states.long())
+
+
 class PancakePuzzleBatch(Environment):
     def __init__(self, batch_size: int, device: torch.device):
         """
@@ -115,10 +142,9 @@ class PancakePuzzleBatch(Environment):
             flip_idx = torch.where(cols <= moves, moves - cols, cols)
 
             new_state = torch.gather(self.state, dim=-1, index=flip_idx)
-            new_mask = torch.gather(self.mask, dim=-1, index=flip_idx)
 
             self.state = torch.where(active.unsqueeze(1), new_state, self.state)
-            self.mask = torch.where(active.unsqueeze(1), new_mask, self.mask)
+            # self.mask is identity-indexed, so a flip leaves it unchanged.
 
             if return_action_ids:
                 action_ids_list.append(moves.squeeze(1) - 1)
@@ -142,14 +168,14 @@ class PancakePuzzleBatch(Environment):
 
         Args:
             states (torch.Tensor): The current states.
-            piece_mask (torch.Tensor): The mask over pieces/stickers.
+            piece_mask (torch.Tensor): Identity-indexed mask over pancakes.
 
         Returns:
             torch.Tensor: The masked states ready for neural network evaluation.
         """
         one_hot = F.one_hot(states.long(), num_classes=self.num_classes).float()
-        masked = one_hot * piece_mask.unsqueeze(-1)
-        return masked
+        pos_mask = resolve_piece_mask(states, piece_mask)
+        return one_hot * pos_mask.unsqueeze(-1).to(one_hot.dtype)
 
     def check_if_solved(
         self, states: torch.Tensor, mask: torch.Tensor | None = None
@@ -159,7 +185,8 @@ class PancakePuzzleBatch(Environment):
 
         Args:
             states (torch.Tensor): The states to check.
-            mask (torch.Tensor | None): The mask to apply during the check.
+            mask (torch.Tensor | None): Identity-indexed mask over pancakes.
+                A state counts as solved when every masked pancake is home.
 
         Returns:
             torch.Tensor: A boolean tensor indicating which states are solved.
@@ -170,14 +197,9 @@ class PancakePuzzleBatch(Environment):
         if mask is None:
             return matches.all(dim=-1)
 
-        mask = mask.to(states.device)
-        if states.dim() == 3 and mask.dim() == 2:
-            mask = mask.unsqueeze(1).expand(-1, states.shape[1], -1)
+        pos_mask = resolve_piece_mask(states, mask).bool()
 
-        if mask.dtype != torch.bool:
-            mask = mask.bool()
-
-        return (matches | ~mask).all(dim=-1)
+        return (matches | ~pos_mask).all(dim=-1)
 
     def get_next_states(self) -> torch.Tensor:
         """
@@ -196,6 +218,7 @@ class PancakePuzzleBatch(Environment):
             tuple[torch.Tensor, torch.Tensor]: A tuple of (next_states, next_masks).
         """
         next_states = self.expand(self.state)
-        next_masks = self.expand(self.mask)
+        # Identity-indexed, so every child carries the parent's mask unchanged.
+        next_masks = self.mask.unsqueeze(1).expand(-1, self.num_actions, -1)
 
         return next_states, next_masks

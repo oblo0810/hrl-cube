@@ -107,20 +107,28 @@ def train_unsupervised_hrl(
                     ]
 
             # 3. Calculate Reward
-            step_reward = torch.zeros(batch_size, device=device)
+            # Kept branch-free: a Python loop over the batch here costs one GPU
+            # sync per element per step (~131k syncs/epoch at batch 8192).
+            acted = active_mask
+            succeeded = acted & success
+            failed = acted & ~success
 
-            for i in active_indices:
-                if success[i]:
-                    step_reward[i] = -steps_taken[i].float()  # Shorter paths = better
-                    current_mask[i] = next_mask[i].detach()
-                    if current_mask[i].sum() == env.mask_dim:
-                        active_mask[i] = False  # Fully solved!
-                        step_reward[i] += (
-                            20.0  # Bonus for successfully finishing the puzzle!
-                        )
-                else:
-                    step_reward[i] = -5.0  # Harsher penalty for worker failure
-                    active_mask[i] = False
+            step_reward = torch.zeros(batch_size, device=device)
+            # Shorter paths = better
+            step_reward = torch.where(succeeded, -steps_taken.float(), step_reward)
+            # Harsher penalty for worker failure
+            step_reward = torch.where(failed, -5.0, step_reward)
+
+            current_mask = torch.where(
+                succeeded.unsqueeze(1), next_mask.detach(), current_mask
+            )
+
+            # Bonus for successfully finishing the puzzle
+            completed = succeeded & (current_mask.sum(dim=1) == env.mask_dim)
+            step_reward = step_reward + completed.float() * 20.0
+
+            # An episode ends on worker failure or once every piece is placed.
+            active_mask = succeeded & ~completed
 
             # 4. Store log probabilities, entropies, and rewards
             saved_log_probs.append(dist.log_prob(selected_piece))
@@ -145,14 +153,24 @@ def train_unsupervised_hrl(
 
         num_valid = valid_masks.sum()
 
-        # Normalize returns for stability
+        # Per-timestep baseline: subtract the mean return of the *other episodes
+        # at the same step*. A single pooled mean makes the advantage mostly
+        # encode which timestep an action came from, which gets worse the longer
+        # the episode (16 subgoals for pancakes vs 8 for the cube).
+        valid_f = valid_masks.float()
+        step_counts = valid_f.sum(dim=1, keepdim=True)
+        step_baseline = (returns * valid_f).sum(dim=1, keepdim=True) / step_counts.clamp(
+            min=1.0
+        )
+        advantages = (returns - step_baseline) * valid_f
+
+        # Steps with a single surviving episode carry no comparison, so their
+        # baseline is the return itself and the advantage is already 0.
         if num_valid > 1:
-            mean_return = returns[valid_masks].mean()
-            std_return = returns[valid_masks].std()
-            returns = (returns - mean_return) / (std_return + 1e-8)
+            advantages = advantages / (advantages[valid_masks].std() + 1e-8)
 
         # REINFORCE loss + entropy bonus to prevent collapse
-        policy_loss = -(log_probs * returns * valid_masks.float()).sum() / num_valid
+        policy_loss = -(log_probs * advantages * valid_masks.float()).sum() / num_valid
         entropy_bonus = -(entropies * valid_masks.float()).sum() / num_valid
 
         loss = policy_loss + entropy_coeff * entropy_bonus

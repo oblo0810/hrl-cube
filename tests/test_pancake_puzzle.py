@@ -2,7 +2,11 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from hrl_cube.environments.pancake_puzzle import PancakePuzzleBatch, PUZZLE_SIZE
+from hrl_cube.environments.pancake_puzzle import (
+    PancakePuzzleBatch,
+    PUZZLE_SIZE,
+    resolve_piece_mask,
+)
 from hrl_cube.environments import make_env, Environment
 
 
@@ -232,14 +236,42 @@ class TestCheckIfSolved:
         assert result.all()
 
     def test_partial_mask_detects_failure(self, env):
-        """If masked positions are wrong, it should detect failure."""
+        """If a masked pancake is away from home, it should detect failure."""
         env.reset()
         state = env.state.clone()
-        state[:, 0] = 15  # Break position 0
+        # Swap pancakes 0 and 15 -- still a valid permutation, but 0 is not home
+        state[:, 0], state[:, 15] = state[:, 15].clone(), state[:, 0].clone()
         mask = torch.zeros(4, 16, dtype=torch.bool, device=env.device)
-        mask[:, 0] = True  # We care about position 0
+        mask[:, 0] = True  # We care about pancake 0
         result = env.check_if_solved(state, mask)
         assert not result.any()
+
+    def test_mask_follows_the_pancake_not_the_slot(self, env):
+        """A subgoal names a pancake; it stays attached as that pancake moves.
+
+        This is the convention the heuristic is trained under (davi.py masks
+        before scrambling), and what WorkerAgent relies on when it holds a
+        static mask fixed across a rollout.
+        """
+        env.reset()
+        state = env.state.clone()
+        # Move pancake 3 to slot 9 and pancake 9 to slot 3.
+        state[:, 3], state[:, 9] = state[:, 9].clone(), state[:, 3].clone()
+
+        mask = torch.zeros(4, 16, dtype=torch.bool, device=env.device)
+        mask[:, 3] = True
+
+        # Slot 3 holds the *right value for a different pancake*; the subgoal is
+        # about pancake 3, which is at slot 9 -> not solved.
+        assert not env.check_if_solved(state, mask).any()
+
+        # The heuristic input must show pancake 3 where it actually is (slot 9),
+        # otherwise the network is blind to what it has to move.
+        masked = env.get_masked_states(state, mask)
+        visible = (masked.sum(-1) > 0)
+        assert visible[:, 9].all(), "pancake 3's true slot must be visible"
+        assert not visible[:, 3].any(), "the empty home slot must not be visible"
+        assert visible.sum(-1).eq(1).all(), "exactly one pancake is in the subgoal"
 
     def test_empty_mask_always_solved(self, env):
         """Zero mask means we don't care about any position -> always solved."""
@@ -327,27 +359,42 @@ class TestGetNextStates:
         assert next_states.shape == (4, 16, 16)
         assert next_masks.shape == (4, 16, 16)
 
-    def test_masks_permute_correctly_with_states(self, env):
-        """Each child's mask should be the parent mask with the same flip applied."""
+    def test_masks_carry_over_and_resolve_correctly(self, env):
+        """Masks are identity-indexed, so a flip leaves them unchanged.
+
+        The *resolved* position mask still permutes with the state, which is the
+        invariant DAVI actually depends on.
+        """
         env.reset()
         k_values = torch.tensor([6, 10, 12, 16], device=env.device)
         env.scramble(max_len=5, k_values=k_values)
 
         next_states, next_masks = env.get_next_states_and_masks()
 
-        for action_k in [0, 1, 5, 10, 15]:
+        # Action a flips a prefix of length a + 2 (the identity move was removed).
+        for action_k in range(env.num_actions):
+            span = action_k + 2
             for b in range(env.batch_size):
-                # Manually apply flip k to state and mask
                 expected_state = env.state[b].clone()
-                expected_mask = env.mask[b].clone()
-                expected_state[: action_k + 1] = expected_state[: action_k + 1].flip(0)
-                expected_mask[: action_k + 1] = expected_mask[: action_k + 1].flip(0)
+                expected_state[:span] = expected_state[:span].flip(0)
 
                 assert torch.equal(next_states[b, action_k], expected_state), (
                     f"State mismatch: action={action_k}, batch={b}"
                 )
-                assert torch.equal(next_masks[b, action_k], expected_mask), (
-                    f"Mask mismatch: action={action_k}, batch={b}"
+                assert torch.equal(next_masks[b, action_k], env.mask[b]), (
+                    f"Identity mask should be unchanged: action={action_k}, batch={b}"
+                )
+
+                # Resolved masks still follow the pancakes through the flip.
+                parent_resolved = resolve_piece_mask(env.state, env.mask)[b]
+                expected_resolved = parent_resolved.clone()
+                expected_resolved[:span] = expected_resolved[:span].flip(0)
+                child_resolved = resolve_piece_mask(
+                    next_states[b, action_k].unsqueeze(0),
+                    next_masks[b, action_k].unsqueeze(0),
+                )[0]
+                assert torch.equal(child_resolved, expected_resolved), (
+                    f"Resolved mask mismatch: action={action_k}, batch={b}"
                 )
 
 
