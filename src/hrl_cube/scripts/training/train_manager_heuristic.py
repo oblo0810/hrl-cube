@@ -39,7 +39,7 @@ def train_heuristic_hrl(
 
         env.reset()
         env.scramble(max_len=scramble_len)
-        state = env.state  # We never update this state!
+        state = env.state
 
         current_mask = torch.zeros(batch_size, env.mask_dim, device=device)
         active_mask = torch.ones(batch_size, dtype=torch.bool, device=device)
@@ -52,6 +52,7 @@ def train_heuristic_hrl(
 
         h_steps = (env.mask_dim // 2) if hybrid_steps is None else hybrid_steps
         max_steps = (h_steps + 1) if hybrid else env.mask_dim
+
         for step in range(max_steps):
             if not active_mask.any():
                 break
@@ -98,8 +99,6 @@ def train_heuristic_hrl(
                     ]
 
             # 3. Calculate Reward
-            # Kept branch-free: a Python loop over the batch here costs one GPU
-            # sync per element per step (~131k syncs/epoch at batch 8192).
             acted = active_mask
             succeeded = acted & success
             failed = acted & ~success
