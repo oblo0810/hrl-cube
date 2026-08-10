@@ -1,0 +1,7 @@
+{
+    "model_type": "ManagerModel",
+    "env_name": "PancakePuzzleBatch",
+    "epochs": 5000,
+    "batch_size": 8192,
+    "max_scramble_length": 20
+}

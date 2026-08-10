@@ -1,0 +1,10 @@
+{
+    "env_name": "PancakePuzzleBatch",
+    "state_dim": 16,
+    "one_hot_depth": 16,
+    "h1_dim": 2048,
+    "resnet_dim": 1024,
+    "num_resnet_blocks": 4,
+    "out_dim": 1,
+    "batch_norm": true
+}

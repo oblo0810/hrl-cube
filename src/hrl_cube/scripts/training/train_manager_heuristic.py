@@ -152,9 +152,9 @@ def train_heuristic_hrl(
         # the episode (16 subgoals for pancakes vs 8 for the cube).
         valid_f = valid_masks.float()
         step_counts = valid_f.sum(dim=1, keepdim=True)
-        step_baseline = (returns * valid_f).sum(dim=1, keepdim=True) / step_counts.clamp(
-            min=1.0
-        )
+        step_baseline = (returns * valid_f).sum(
+            dim=1, keepdim=True
+        ) / step_counts.clamp(min=1.0)
         advantages = (returns - step_baseline) * valid_f
 
         # Steps with a single surviving episode carry no comparison, so their

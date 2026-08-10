@@ -1,0 +1,1180 @@
+Training on: cuda
+Curriculum learning enabled: starting at scramble depth 5, stepping by 5 up to 30
+Iteration 0 | Loss: 0.7968 | Scramble: 5
+Iteration 100 | Loss: 0.1382 | Scramble: 5
+Iteration 200 | Loss: 0.1196 | Scramble: 5
+Iteration 300 | Loss: 0.1170 | Scramble: 5
+Iteration 400 | Loss: 0.1198 | Scramble: 5
+Iteration 500 | Loss: 0.1149 | Scramble: 5
+Iteration 600 | Loss: 0.1172 | Scramble: 5
+Iteration 700 | Loss: 0.1070 | Scramble: 5
+Iteration 800 | Loss: 0.1069 | Scramble: 5
+Iteration 900 | Loss: 0.1112 | Scramble: 5
+Iteration 1000 | Loss: 0.1071 | Scramble: 5
+Iteration 1100 | Loss: 0.1026 | Scramble: 5
+Iteration 1200 | Loss: 0.1014 | Scramble: 5
+Iteration 1300 | Loss: 0.1067 | Scramble: 5
+Iteration 1400 | Loss: 0.1031 | Scramble: 5
+Iteration 1500 | Loss: 0.1010 | Scramble: 5
+Iteration 1600 | Loss: 0.0994 | Scramble: 5
+Iteration 1700 | Loss: 0.0985 | Scramble: 5
+Iteration 1800 | Loss: 0.0992 | Scramble: 5
+Iteration 1900 | Loss: 0.0961 | Scramble: 5
+Iteration 2000 | Loss: 0.0909 | Scramble: 5
+Iteration 2100 | Loss: 0.1005 | Scramble: 5
+Iteration 2200 | Loss: 0.0994 | Scramble: 5
+Iteration 2300 | Loss: 0.0944 | Scramble: 5
+Iteration 2400 | Loss: 0.0906 | Scramble: 5
+Iteration 2500 | Loss: 0.0891 | Scramble: 5
+Iteration 2600 | Loss: 0.0888 | Scramble: 5
+Iteration 2700 | Loss: 0.0970 | Scramble: 5
+Iteration 2800 | Loss: 0.0987 | Scramble: 5
+Iteration 2900 | Loss: 0.0962 | Scramble: 5
+Iteration 3000 | Loss: 0.0940 | Scramble: 5
+Iteration 3100 | Loss: 0.0933 | Scramble: 5
+Iteration 3200 | Loss: 0.0926 | Scramble: 5
+Iteration 3300 | Loss: 0.0879 | Scramble: 5
+Iteration 3400 | Loss: 0.0953 | Scramble: 5
+Iteration 3500 | Loss: 0.0894 | Scramble: 5
+Iteration 3600 | Loss: 0.0909 | Scramble: 5
+Iteration 3700 | Loss: 0.0943 | Scramble: 5
+Iteration 3800 | Loss: 0.0888 | Scramble: 5
+Iteration 3900 | Loss: 0.0909 | Scramble: 5
+Iteration 4000 | Loss: 0.0872 | Scramble: 5
+Iteration 4100 | Loss: 0.0893 | Scramble: 5
+Iteration 4200 | Loss: 0.0909 | Scramble: 5
+Iteration 4300 | Loss: 0.0850 | Scramble: 5
+Iteration 4400 | Loss: 0.0911 | Scramble: 5
+Iteration 4500 | Loss: 0.0888 | Scramble: 5
+Iteration 4600 | Loss: 0.0944 | Scramble: 5
+Iteration 4700 | Loss: 0.0928 | Scramble: 5
+Iteration 4800 | Loss: 0.0868 | Scramble: 5
+Iteration 4900 | Loss: 0.1014 | Scramble: 5
+Iteration 5000 | Loss: 0.0907 | Scramble: 5
+Iteration 5100 | Loss: 0.0898 | Scramble: 5
+Iteration 5200 | Loss: 0.0903 | Scramble: 5
+Iteration 5300 | Loss: 0.0915 | Scramble: 5
+Iteration 5400 | Loss: 0.0887 | Scramble: 5
+Iteration 5500 | Loss: 0.0880 | Scramble: 5
+Iteration 5600 | Loss: 0.0921 | Scramble: 5
+Iteration 5700 | Loss: 0.0886 | Scramble: 5
+Iteration 5800 | Loss: 0.0885 | Scramble: 5
+Iteration 5900 | Loss: 0.0865 | Scramble: 5
+Iteration 6000 | Loss: 0.0820 | Scramble: 5
+Iteration 6100 | Loss: 0.0832 | Scramble: 5
+Iteration 6200 | Loss: 0.0834 | Scramble: 5
+Iteration 6300 | Loss: 0.0866 | Scramble: 5
+Iteration 6400 | Loss: 0.0885 | Scramble: 5
+Iteration 6500 | Loss: 0.0883 | Scramble: 5
+Iteration 6600 | Loss: 0.0870 | Scramble: 5
+Iteration 6700 | Loss: 0.0864 | Scramble: 5
+Iteration 6800 | Loss: 0.0843 | Scramble: 5
+Iteration 6900 | Loss: 0.0831 | Scramble: 5
+Iteration 7000 | Loss: 0.0883 | Scramble: 5
+Iteration 7100 | Loss: 0.0859 | Scramble: 5
+Iteration 7200 | Loss: 0.0843 | Scramble: 5
+Iteration 7300 | Loss: 0.0841 | Scramble: 5
+Iteration 7400 | Loss: 0.0854 | Scramble: 5
+Iteration 7500 | Loss: 0.0823 | Scramble: 5
+Iteration 7600 | Loss: 0.0869 | Scramble: 5
+Iteration 7700 | Loss: 0.0840 | Scramble: 5
+Iteration 7800 | Loss: 0.0883 | Scramble: 5
+Iteration 7900 | Loss: 0.0887 | Scramble: 5
+Iteration 8000 | Loss: 0.0837 | Scramble: 5
+Iteration 8100 | Loss: 0.0865 | Scramble: 5
+Iteration 8200 | Loss: 0.0822 | Scramble: 5
+Iteration 8300 | Loss: 0.0838 | Scramble: 5
+Iteration 8400 | Loss: 0.0884 | Scramble: 5
+Iteration 8500 | Loss: 0.0862 | Scramble: 5
+Iteration 8600 | Loss: 0.0820 | Scramble: 5
+Iteration 8700 | Loss: 0.0859 | Scramble: 5
+Iteration 8800 | Loss: 0.0838 | Scramble: 5
+Iteration 8900 | Loss: 0.0770 | Scramble: 5
+Iteration 9000 | Loss: 0.0853 | Scramble: 5
+Iteration 9100 | Loss: 0.0877 | Scramble: 5
+Iteration 9200 | Loss: 0.0853 | Scramble: 5
+Iteration 9300 | Loss: 0.0812 | Scramble: 5
+Iteration 9400 | Loss: 0.0853 | Scramble: 5
+Iteration 9500 | Loss: 0.0830 | Scramble: 5
+Iteration 9600 | Loss: 0.0839 | Scramble: 5
+Iteration 9700 | Loss: 0.0860 | Scramble: 5
+Iteration 9800 | Loss: 0.0817 | Scramble: 5
+Iteration 9900 | Loss: 0.0781 | Scramble: 5
+Iteration 10000 | Loss: 0.0779 | Scramble: 5
+Iteration 10100 | Loss: 0.0829 | Scramble: 5
+Iteration 10200 | Loss: 0.0850 | Scramble: 5
+Iteration 10300 | Loss: 0.0829 | Scramble: 5
+Iteration 10400 | Loss: 0.0784 | Scramble: 5
+Iteration 10500 | Loss: 0.0801 | Scramble: 5
+Iteration 10600 | Loss: 0.0842 | Scramble: 5
+Iteration 10700 | Loss: 0.0818 | Scramble: 5
+Iteration 10800 | Loss: 0.0874 | Scramble: 5
+Iteration 10900 | Loss: 0.0835 | Scramble: 5
+Iteration 11000 | Loss: 0.0794 | Scramble: 5
+Iteration 11100 | Loss: 0.0824 | Scramble: 5
+Iteration 11200 | Loss: 0.0808 | Scramble: 5
+Iteration 11300 | Loss: 0.0758 | Scramble: 5
+Iteration 11400 | Loss: 0.0808 | Scramble: 5
+Iteration 11500 | Loss: 0.0833 | Scramble: 5
+Iteration 11600 | Loss: 0.0845 | Scramble: 5
+Iteration 11700 | Loss: 0.0810 | Scramble: 5
+Iteration 11800 | Loss: 0.0857 | Scramble: 5
+Iteration 11900 | Loss: 0.0751 | Scramble: 5
+Iteration 12000 | Loss: 0.0736 | Scramble: 5
+Iteration 12100 | Loss: 0.0774 | Scramble: 5
+Iteration 12200 | Loss: 0.0818 | Scramble: 5
+Iteration 12300 | Loss: 0.0750 | Scramble: 5
+Iteration 12400 | Loss: 0.0780 | Scramble: 5
+Iteration 12500 | Loss: 0.0794 | Scramble: 5
+Iteration 12600 | Loss: 0.0767 | Scramble: 5
+Iteration 12700 | Loss: 0.0849 | Scramble: 5
+Iteration 12800 | Loss: 0.0813 | Scramble: 5
+Iteration 12900 | Loss: 0.0800 | Scramble: 5
+Iteration 13000 | Loss: 0.0759 | Scramble: 5
+Iteration 13100 | Loss: 0.0813 | Scramble: 5
+Iteration 13200 | Loss: 0.0794 | Scramble: 5
+Iteration 13300 | Loss: 0.0761 | Scramble: 5
+Iteration 13400 | Loss: 0.0792 | Scramble: 5
+Iteration 13500 | Loss: 0.0768 | Scramble: 5
+Iteration 13600 | Loss: 0.0760 | Scramble: 5
+Iteration 13700 | Loss: 0.0716 | Scramble: 5
+Iteration 13800 | Loss: 0.0770 | Scramble: 5
+Iteration 13900 | Loss: 0.0802 | Scramble: 5
+Iteration 14000 | Loss: 0.0745 | Scramble: 5
+Iteration 14100 | Loss: 0.0789 | Scramble: 5
+Iteration 14200 | Loss: 0.0863 | Scramble: 5
+Iteration 14300 | Loss: 0.0804 | Scramble: 5
+Iteration 14400 | Loss: 0.0771 | Scramble: 5
+Iteration 14500 | Loss: 0.0767 | Scramble: 5
+Iteration 14600 | Loss: 0.0771 | Scramble: 5
+Iteration 14700 | Loss: 0.0733 | Scramble: 5
+Iteration 14800 | Loss: 0.0766 | Scramble: 5
+Iteration 14900 | Loss: 0.0787 | Scramble: 5
+Iteration 15000 | Loss: 0.0733 | Scramble: 5
+Iteration 15100 | Loss: 0.0806 | Scramble: 5
+Iteration 15200 | Loss: 0.0800 | Scramble: 5
+Iteration 15300 | Loss: 0.0740 | Scramble: 5
+Iteration 15400 | Loss: 0.0784 | Scramble: 5
+Iteration 15500 | Loss: 0.0777 | Scramble: 5
+Iteration 15600 | Loss: 0.0739 | Scramble: 5
+Iteration 15700 | Loss: 0.0762 | Scramble: 5
+Iteration 15800 | Loss: 0.0675 | Scramble: 5
+Iteration 15900 | Loss: 0.0716 | Scramble: 5
+Iteration 16000 | Loss: 0.0757 | Scramble: 5
+Iteration 16100 | Loss: 0.0779 | Scramble: 5
+Iteration 16200 | Loss: 0.0752 | Scramble: 5
+Iteration 16300 | Loss: 0.0820 | Scramble: 5
+Iteration 16400 | Loss: 0.0770 | Scramble: 5
+Iteration 16500 | Loss: 0.0751 | Scramble: 5
+Iteration 16600 | Loss: 0.0775 | Scramble: 5
+Iteration 16700 | Loss: 0.0758 | Scramble: 5
+Iteration 16800 | Loss: 0.0775 | Scramble: 5
+Iteration 16900 | Loss: 0.0781 | Scramble: 5
+Iteration 17000 | Loss: 0.0738 | Scramble: 5
+Iteration 17100 | Loss: 0.0786 | Scramble: 5
+Iteration 17200 | Loss: 0.0712 | Scramble: 5
+Iteration 17300 | Loss: 0.0735 | Scramble: 5
+Iteration 17400 | Loss: 0.0744 | Scramble: 5
+Iteration 17500 | Loss: 0.0763 | Scramble: 5
+Iteration 17600 | Loss: 0.0763 | Scramble: 5
+Iteration 17700 | Loss: 0.0760 | Scramble: 5
+Iteration 17800 | Loss: 0.0733 | Scramble: 5
+Iteration 17900 | Loss: 0.0691 | Scramble: 5
+Iteration 18000 | Loss: 0.0733 | Scramble: 5
+Iteration 18100 | Loss: 0.0776 | Scramble: 5
+Iteration 18200 | Loss: 0.0711 | Scramble: 5
+Iteration 18300 | Loss: 0.0739 | Scramble: 5
+Iteration 18400 | Loss: 0.0683 | Scramble: 5
+Iteration 18500 | Loss: 0.0749 | Scramble: 5
+Iteration 18600 | Loss: 0.0700 | Scramble: 5
+Iteration 18700 | Loss: 0.0736 | Scramble: 5
+Iteration 18800 | Loss: 0.0673 | Scramble: 5
+Iteration 18900 | Loss: 0.0731 | Scramble: 5
+Iteration 19000 | Loss: 0.0734 | Scramble: 5
+Iteration 19100 | Loss: 0.0710 | Scramble: 5
+Iteration 19200 | Loss: 0.0749 | Scramble: 5
+Iteration 19300 | Loss: 0.0706 | Scramble: 5
+Iteration 19400 | Loss: 0.0726 | Scramble: 5
+Iteration 19500 | Loss: 0.0694 | Scramble: 5
+Iteration 19600 | Loss: 0.0709 | Scramble: 5
+Iteration 19700 | Loss: 0.0729 | Scramble: 5
+Iteration 19800 | Loss: 0.0750 | Scramble: 5
+Iteration 19900 | Loss: 0.0673 | Scramble: 5
+Iteration 20000 | Loss: 0.0719 | Scramble: 5
+Iteration 20100 | Loss: 0.0740 | Scramble: 5
+Iteration 20200 | Loss: 0.0740 | Scramble: 5
+Iteration 20300 | Loss: 0.0751 | Scramble: 5
+Iteration 20400 | Loss: 0.0740 | Scramble: 5
+Iteration 20500 | Loss: 0.0702 | Scramble: 5
+Iteration 20600 | Loss: 0.0712 | Scramble: 5
+Iteration 20700 | Loss: 0.0724 | Scramble: 5
+Iteration 20800 | Loss: 0.0715 | Scramble: 5
+Iteration 20900 | Loss: 0.0789 | Scramble: 5
+Iteration 21000 | Loss: 0.0693 | Scramble: 5
+Iteration 21100 | Loss: 0.0673 | Scramble: 5
+Iteration 21200 | Loss: 0.0689 | Scramble: 5
+Iteration 21300 | Loss: 0.0672 | Scramble: 5
+Iteration 21400 | Loss: 0.0635 | Scramble: 5
+Iteration 21500 | Loss: 0.0674 | Scramble: 5
+Iteration 21600 | Loss: 0.0736 | Scramble: 5
+Iteration 21700 | Loss: 0.0708 | Scramble: 5
+Iteration 21800 | Loss: 0.0725 | Scramble: 5
+Iteration 21900 | Loss: 0.0679 | Scramble: 5
+Iteration 22000 | Loss: 0.0716 | Scramble: 5
+Iteration 22100 | Loss: 0.0712 | Scramble: 5
+Iteration 22200 | Loss: 0.0672 | Scramble: 5
+Iteration 22300 | Loss: 0.0733 | Scramble: 5
+Iteration 22400 | Loss: 0.0690 | Scramble: 5
+Iteration 22500 | Loss: 0.0671 | Scramble: 5
+Iteration 22600 | Loss: 0.0703 | Scramble: 5
+Iteration 22700 | Loss: 0.0727 | Scramble: 5
+Iteration 22800 | Loss: 0.0721 | Scramble: 5
+Iteration 22900 | Loss: 0.0750 | Scramble: 5
+Iteration 23000 | Loss: 0.0684 | Scramble: 5
+Iteration 23100 | Loss: 0.0726 | Scramble: 5
+Iteration 23200 | Loss: 0.0680 | Scramble: 5
+Iteration 23300 | Loss: 0.0670 | Scramble: 5
+Iteration 23400 | Loss: 0.0689 | Scramble: 5
+Iteration 23500 | Loss: 0.0690 | Scramble: 5
+Iteration 23600 | Loss: 0.0681 | Scramble: 5
+Iteration 23700 | Loss: 0.0665 | Scramble: 5
+Iteration 23800 | Loss: 0.0705 | Scramble: 5
+Iteration 23900 | Loss: 0.0705 | Scramble: 5
+Iteration 24000 | Loss: 0.0670 | Scramble: 5
+Iteration 24100 | Loss: 0.0640 | Scramble: 5
+Iteration 24200 | Loss: 0.0696 | Scramble: 5
+Iteration 24300 | Loss: 0.0815 | Scramble: 5
+Iteration 24400 | Loss: 0.0702 | Scramble: 5
+Iteration 24500 | Loss: 0.0660 | Scramble: 5
+Iteration 24600 | Loss: 0.0684 | Scramble: 5
+Iteration 24700 | Loss: 0.0716 | Scramble: 5
+Iteration 24800 | Loss: 0.0666 | Scramble: 5
+Iteration 24900 | Loss: 0.0702 | Scramble: 5
+Iteration 25000 | Loss: 0.0633 | Scramble: 5
+Iteration 25100 | Loss: 0.0710 | Scramble: 5
+Iteration 25200 | Loss: 0.0664 | Scramble: 5
+Iteration 25300 | Loss: 0.0698 | Scramble: 5
+Iteration 25400 | Loss: 0.0673 | Scramble: 5
+Iteration 25500 | Loss: 0.0632 | Scramble: 5
+Iteration 25600 | Loss: 0.0671 | Scramble: 5
+Iteration 25700 | Loss: 0.0646 | Scramble: 5
+Iteration 25800 | Loss: 0.0686 | Scramble: 5
+Iteration 25900 | Loss: 0.0745 | Scramble: 5
+Iteration 26000 | Loss: 0.0697 | Scramble: 5
+Iteration 26100 | Loss: 0.0705 | Scramble: 5
+Iteration 26200 | Loss: 0.0660 | Scramble: 5
+Iteration 26300 | Loss: 0.0682 | Scramble: 5
+Iteration 26400 | Loss: 0.0674 | Scramble: 5
+Iteration 26500 | Loss: 0.0672 | Scramble: 5
+Iteration 26600 | Loss: 0.0675 | Scramble: 5
+Iteration 26700 | Loss: 0.0652 | Scramble: 5
+Iteration 26800 | Loss: 0.0669 | Scramble: 5
+Iteration 26900 | Loss: 0.0729 | Scramble: 5
+Iteration 27000 | Loss: 0.0640 | Scramble: 5
+Iteration 27100 | Loss: 0.0689 | Scramble: 5
+Iteration 27200 | Loss: 0.0678 | Scramble: 5
+Iteration 27300 | Loss: 0.0691 | Scramble: 5
+Iteration 27400 | Loss: 0.0697 | Scramble: 5
+Iteration 27500 | Loss: 0.0680 | Scramble: 5
+Iteration 27600 | Loss: 0.0661 | Scramble: 5
+Iteration 27700 | Loss: 0.0671 | Scramble: 5
+Iteration 27800 | Loss: 0.0643 | Scramble: 5
+Iteration 27900 | Loss: 0.0677 | Scramble: 5
+Iteration 28000 | Loss: 0.0658 | Scramble: 5
+Iteration 28100 | Loss: 0.0671 | Scramble: 5
+Iteration 28200 | Loss: 0.0699 | Scramble: 5
+Iteration 28300 | Loss: 0.0705 | Scramble: 5
+Iteration 28400 | Loss: 0.0658 | Scramble: 5
+Iteration 28500 | Loss: 0.0660 | Scramble: 5
+Iteration 28600 | Loss: 0.0651 | Scramble: 5
+Iteration 28700 | Loss: 0.0697 | Scramble: 5
+Iteration 28800 | Loss: 0.0676 | Scramble: 5
+Iteration 28900 | Loss: 0.0655 | Scramble: 5
+Iteration 29000 | Loss: 0.0690 | Scramble: 5
+Iteration 29100 | Loss: 0.0665 | Scramble: 5
+Iteration 29200 | Loss: 0.0715 | Scramble: 5
+Iteration 29300 | Loss: 0.0651 | Scramble: 5
+Iteration 29400 | Loss: 0.0695 | Scramble: 5
+Iteration 29500 | Loss: 0.0677 | Scramble: 5
+Iteration 29600 | Loss: 0.0690 | Scramble: 5
+Iteration 29700 | Loss: 0.0654 | Scramble: 5
+Iteration 29800 | Loss: 0.0647 | Scramble: 5
+Iteration 29900 | Loss: 0.0607 | Scramble: 5
+Iteration 30000 | Loss: 0.0663 | Scramble: 5
+Iteration 30100 | Loss: 0.0672 | Scramble: 5
+Iteration 30200 | Loss: 0.0648 | Scramble: 5
+Iteration 30300 | Loss: 0.0658 | Scramble: 5
+Iteration 30400 | Loss: 0.0676 | Scramble: 5
+Iteration 30500 | Loss: 0.0676 | Scramble: 5
+Iteration 30600 | Loss: 0.0693 | Scramble: 5
+Iteration 30700 | Loss: 0.0639 | Scramble: 5
+Iteration 30800 | Loss: 0.0643 | Scramble: 5
+Iteration 30900 | Loss: 0.0712 | Scramble: 5
+Iteration 31000 | Loss: 0.0668 | Scramble: 5
+Iteration 31100 | Loss: 0.0653 | Scramble: 5
+Iteration 31200 | Loss: 0.0654 | Scramble: 5
+Iteration 31300 | Loss: 0.0647 | Scramble: 5
+Iteration 31400 | Loss: 0.0627 | Scramble: 5
+Iteration 31500 | Loss: 0.0634 | Scramble: 5
+Iteration 31600 | Loss: 0.0632 | Scramble: 5
+Iteration 31700 | Loss: 0.0656 | Scramble: 5
+Iteration 31800 | Loss: 0.0655 | Scramble: 5
+Iteration 31900 | Loss: 0.0647 | Scramble: 5
+Iteration 32000 | Loss: 0.0638 | Scramble: 5
+Iteration 32100 | Loss: 0.0663 | Scramble: 5
+Iteration 32200 | Loss: 0.0661 | Scramble: 5
+Iteration 32300 | Loss: 0.0640 | Scramble: 5
+Iteration 32400 | Loss: 0.0636 | Scramble: 5
+Iteration 32500 | Loss: 0.0645 | Scramble: 5
+Iteration 32600 | Loss: 0.0692 | Scramble: 5
+Iteration 32700 | Loss: 0.0632 | Scramble: 5
+Iteration 32800 | Loss: 0.0685 | Scramble: 5
+Iteration 32900 | Loss: 0.0685 | Scramble: 5
+Iteration 33000 | Loss: 0.0682 | Scramble: 5
+Iteration 33100 | Loss: 0.0670 | Scramble: 5
+Iteration 33200 | Loss: 0.0660 | Scramble: 5
+Iteration 33300 | Loss: 0.0636 | Scramble: 5
+Iteration 33400 | Loss: 0.0664 | Scramble: 5
+Iteration 33500 | Loss: 0.0631 | Scramble: 5
+Iteration 33600 | Loss: 0.0593 | Scramble: 5
+Iteration 33700 | Loss: 0.0673 | Scramble: 5
+Iteration 33800 | Loss: 0.0677 | Scramble: 5
+Iteration 33900 | Loss: 0.0617 | Scramble: 5
+Iteration 34000 | Loss: 0.0623 | Scramble: 5
+Iteration 34100 | Loss: 0.0668 | Scramble: 5
+Iteration 34200 | Loss: 0.0650 | Scramble: 5
+Iteration 34300 | Loss: 0.0618 | Scramble: 5
+Iteration 34400 | Loss: 0.0621 | Scramble: 5
+Iteration 34500 | Loss: 0.0613 | Scramble: 5
+Iteration 34600 | Loss: 0.0632 | Scramble: 5
+Iteration 34700 | Loss: 0.0662 | Scramble: 5
+Iteration 34800 | Loss: 0.0656 | Scramble: 5
+Iteration 34900 | Loss: 0.0659 | Scramble: 5
+Iteration 35000 | Loss: 0.0625 | Scramble: 5
+Iteration 35100 | Loss: 0.0585 | Scramble: 5
+Iteration 35200 | Loss: 0.0658 | Scramble: 5
+Iteration 35300 | Loss: 0.0601 | Scramble: 5
+Iteration 35400 | Loss: 0.0634 | Scramble: 5
+Iteration 35500 | Loss: 0.0605 | Scramble: 5
+Iteration 35600 | Loss: 0.0633 | Scramble: 5
+Iteration 35700 | Loss: 0.0630 | Scramble: 5
+Iteration 35800 | Loss: 0.0606 | Scramble: 5
+Iteration 35900 | Loss: 0.0628 | Scramble: 5
+Iteration 36000 | Loss: 0.0632 | Scramble: 5
+Iteration 36100 | Loss: 0.0657 | Scramble: 5
+Iteration 36200 | Loss: 0.0630 | Scramble: 5
+Iteration 36300 | Loss: 0.0643 | Scramble: 5
+Iteration 36400 | Loss: 0.0639 | Scramble: 5
+Iteration 36500 | Loss: 0.0639 | Scramble: 5
+Iteration 36600 | Loss: 0.0682 | Scramble: 5
+Iteration 36700 | Loss: 0.0648 | Scramble: 5
+Iteration 36800 | Loss: 0.0670 | Scramble: 5
+Iteration 36900 | Loss: 0.0602 | Scramble: 5
+Iteration 37000 | Loss: 0.0669 | Scramble: 5
+Iteration 37100 | Loss: 0.0623 | Scramble: 5
+Iteration 37200 | Loss: 0.0636 | Scramble: 5
+Iteration 37300 | Loss: 0.0613 | Scramble: 5
+Iteration 37400 | Loss: 0.0612 | Scramble: 5
+Iteration 37500 | Loss: 0.0628 | Scramble: 5
+Iteration 37600 | Loss: 0.0615 | Scramble: 5
+Iteration 37700 | Loss: 0.0586 | Scramble: 5
+Iteration 37800 | Loss: 0.0641 | Scramble: 5
+Iteration 37900 | Loss: 0.0661 | Scramble: 5
+Iteration 38000 | Loss: 0.0594 | Scramble: 5
+Iteration 38000 | Loss: 0.0594
+Overwriting Model_Theta with current model parameters for next iteration...
+Curriculum: increasing scramble depth to 10
+Iteration 38100 | Loss: 0.0370 | Scramble: 10
+Iteration 38200 | Loss: 0.0326 | Scramble: 10
+Iteration 38300 | Loss: 0.0308 | Scramble: 10
+Iteration 38400 | Loss: 0.0293 | Scramble: 10
+Iteration 38500 | Loss: 0.0287 | Scramble: 10
+Iteration 38600 | Loss: 0.0264 | Scramble: 10
+Iteration 38700 | Loss: 0.0258 | Scramble: 10
+Iteration 38800 | Loss: 0.0275 | Scramble: 10
+Iteration 38900 | Loss: 0.0271 | Scramble: 10
+Iteration 39000 | Loss: 0.0248 | Scramble: 10
+Iteration 39000 | Loss: 0.0248
+Overwriting Model_Theta with current model parameters for next iteration...
+Curriculum: increasing scramble depth to 15
+Iteration 39100 | Loss: 0.0213 | Scramble: 15
+Iteration 39200 | Loss: 0.0180 | Scramble: 15
+Iteration 39300 | Loss: 0.0164 | Scramble: 15
+Iteration 39400 | Loss: 0.0150 | Scramble: 15
+Iteration 39500 | Loss: 0.0139 | Scramble: 15
+Iteration 39600 | Loss: 0.0140 | Scramble: 15
+Iteration 39700 | Loss: 0.0144 | Scramble: 15
+Iteration 39800 | Loss: 0.0136 | Scramble: 15
+Iteration 39900 | Loss: 0.0128 | Scramble: 15
+Iteration 40000 | Loss: 0.0142 | Scramble: 15
+Iteration 40000 | Loss: 0.0142
+Overwriting Model_Theta with current model parameters for next iteration...
+Curriculum: increasing scramble depth to 20
+Iteration 40100 | Loss: 0.0175 | Scramble: 20
+Iteration 40200 | Loss: 0.0146 | Scramble: 20
+Iteration 40300 | Loss: 0.0145 | Scramble: 20
+Iteration 40400 | Loss: 0.0124 | Scramble: 20
+Iteration 40500 | Loss: 0.0116 | Scramble: 20
+Iteration 40600 | Loss: 0.0124 | Scramble: 20
+Iteration 40700 | Loss: 0.0121 | Scramble: 20
+Iteration 40800 | Loss: 0.0093 | Scramble: 20
+Iteration 40900 | Loss: 0.0095 | Scramble: 20
+Iteration 41000 | Loss: 0.0093 | Scramble: 20
+Iteration 41000 | Loss: 0.0093
+Overwriting Model_Theta with current model parameters for next iteration...
+Curriculum: increasing scramble depth to 25
+Iteration 41100 | Loss: 0.0183 | Scramble: 25
+Iteration 41200 | Loss: 0.0133 | Scramble: 25
+Iteration 41300 | Loss: 0.0131 | Scramble: 25
+Iteration 41400 | Loss: 0.0121 | Scramble: 25
+Iteration 41500 | Loss: 0.0110 | Scramble: 25
+Iteration 41600 | Loss: 0.0101 | Scramble: 25
+Iteration 41700 | Loss: 0.0100 | Scramble: 25
+Iteration 41800 | Loss: 0.0104 | Scramble: 25
+Iteration 41900 | Loss: 0.0092 | Scramble: 25
+Iteration 42000 | Loss: 0.0106 | Scramble: 25
+Iteration 42000 | Loss: 0.0106
+Overwriting Model_Theta with current model parameters for next iteration...
+Curriculum: increasing scramble depth to 30
+Iteration 42100 | Loss: 0.0167 | Scramble: 30
+Iteration 42200 | Loss: 0.0157 | Scramble: 30
+Iteration 42300 | Loss: 0.0133 | Scramble: 30
+Iteration 42400 | Loss: 0.0121 | Scramble: 30
+Iteration 42500 | Loss: 0.0108 | Scramble: 30
+Iteration 42600 | Loss: 0.0103 | Scramble: 30
+Iteration 42700 | Loss: 0.0113 | Scramble: 30
+Iteration 42800 | Loss: 0.0117 | Scramble: 30
+Iteration 42900 | Loss: 0.0101 | Scramble: 30
+Iteration 43000 | Loss: 0.0101 | Scramble: 30
+Iteration 43000 | Loss: 0.0101
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 43100 | Loss: 0.0216 | Scramble: 30
+Iteration 43200 | Loss: 0.0201 | Scramble: 30
+Iteration 43300 | Loss: 0.0169 | Scramble: 30
+Iteration 43400 | Loss: 0.0178 | Scramble: 30
+Iteration 43500 | Loss: 0.0161 | Scramble: 30
+Iteration 43600 | Loss: 0.0173 | Scramble: 30
+Iteration 43700 | Loss: 0.0156 | Scramble: 30
+Iteration 43800 | Loss: 0.0173 | Scramble: 30
+Iteration 43900 | Loss: 0.0182 | Scramble: 30
+Iteration 44000 | Loss: 0.0159 | Scramble: 30
+Iteration 44000 | Loss: 0.0159
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 44100 | Loss: 0.0250 | Scramble: 30
+Iteration 44200 | Loss: 0.0238 | Scramble: 30
+Iteration 44300 | Loss: 0.0230 | Scramble: 30
+Iteration 44400 | Loss: 0.0228 | Scramble: 30
+Iteration 44500 | Loss: 0.0228 | Scramble: 30
+Iteration 44600 | Loss: 0.0215 | Scramble: 30
+Iteration 44700 | Loss: 0.0216 | Scramble: 30
+Iteration 44800 | Loss: 0.0209 | Scramble: 30
+Iteration 44900 | Loss: 0.0201 | Scramble: 30
+Iteration 45000 | Loss: 0.0183 | Scramble: 30
+Iteration 45000 | Loss: 0.0183
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 45100 | Loss: 0.0270 | Scramble: 30
+Iteration 45200 | Loss: 0.0297 | Scramble: 30
+Iteration 45300 | Loss: 0.0241 | Scramble: 30
+Iteration 45400 | Loss: 0.0243 | Scramble: 30
+Iteration 45500 | Loss: 0.0247 | Scramble: 30
+Iteration 45600 | Loss: 0.0238 | Scramble: 30
+Iteration 45700 | Loss: 0.0225 | Scramble: 30
+Iteration 45800 | Loss: 0.0233 | Scramble: 30
+Iteration 45900 | Loss: 0.0224 | Scramble: 30
+Iteration 46000 | Loss: 0.0235 | Scramble: 30
+Iteration 46000 | Loss: 0.0235
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 46100 | Loss: 0.0312 | Scramble: 30
+Iteration 46200 | Loss: 0.0305 | Scramble: 30
+Iteration 46300 | Loss: 0.0318 | Scramble: 30
+Iteration 46400 | Loss: 0.0326 | Scramble: 30
+Iteration 46500 | Loss: 0.0297 | Scramble: 30
+Iteration 46600 | Loss: 0.0290 | Scramble: 30
+Iteration 46700 | Loss: 0.0300 | Scramble: 30
+Iteration 46800 | Loss: 0.0299 | Scramble: 30
+Iteration 46900 | Loss: 0.0271 | Scramble: 30
+Iteration 47000 | Loss: 0.0281 | Scramble: 30
+Iteration 47000 | Loss: 0.0281
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 47100 | Loss: 0.0372 | Scramble: 30
+Iteration 47200 | Loss: 0.0341 | Scramble: 30
+Iteration 47300 | Loss: 0.0327 | Scramble: 30
+Iteration 47400 | Loss: 0.0361 | Scramble: 30
+Iteration 47500 | Loss: 0.0313 | Scramble: 30
+Iteration 47600 | Loss: 0.0334 | Scramble: 30
+Iteration 47700 | Loss: 0.0319 | Scramble: 30
+Iteration 47800 | Loss: 0.0323 | Scramble: 30
+Iteration 47900 | Loss: 0.0302 | Scramble: 30
+Iteration 48000 | Loss: 0.0332 | Scramble: 30
+Iteration 48000 | Loss: 0.0332
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 48100 | Loss: 0.0364 | Scramble: 30
+Iteration 48200 | Loss: 0.0375 | Scramble: 30
+Iteration 48300 | Loss: 0.0350 | Scramble: 30
+Iteration 48400 | Loss: 0.0367 | Scramble: 30
+Iteration 48500 | Loss: 0.0345 | Scramble: 30
+Iteration 48600 | Loss: 0.0344 | Scramble: 30
+Iteration 48700 | Loss: 0.0347 | Scramble: 30
+Iteration 48800 | Loss: 0.0328 | Scramble: 30
+Iteration 48900 | Loss: 0.0346 | Scramble: 30
+Iteration 49000 | Loss: 0.0333 | Scramble: 30
+Iteration 49000 | Loss: 0.0333
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 49100 | Loss: 0.0393 | Scramble: 30
+Iteration 49200 | Loss: 0.0381 | Scramble: 30
+Iteration 49300 | Loss: 0.0415 | Scramble: 30
+Iteration 49400 | Loss: 0.0420 | Scramble: 30
+Iteration 49500 | Loss: 0.0365 | Scramble: 30
+Iteration 49600 | Loss: 0.0395 | Scramble: 30
+Iteration 49700 | Loss: 0.0356 | Scramble: 30
+Iteration 49800 | Loss: 0.0403 | Scramble: 30
+Iteration 49900 | Loss: 0.0401 | Scramble: 30
+Iteration 50000 | Loss: 0.0367 | Scramble: 30
+Iteration 50000 | Loss: 0.0367
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 50100 | Loss: 0.0399 | Scramble: 30
+Iteration 50200 | Loss: 0.0406 | Scramble: 30
+Iteration 50300 | Loss: 0.0405 | Scramble: 30
+Iteration 50400 | Loss: 0.0416 | Scramble: 30
+Iteration 50500 | Loss: 0.0408 | Scramble: 30
+Iteration 50600 | Loss: 0.0395 | Scramble: 30
+Iteration 50700 | Loss: 0.0394 | Scramble: 30
+Iteration 50800 | Loss: 0.0377 | Scramble: 30
+Iteration 50900 | Loss: 0.0389 | Scramble: 30
+Iteration 51000 | Loss: 0.0370 | Scramble: 30
+Iteration 51000 | Loss: 0.0370
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 51100 | Loss: 0.0458 | Scramble: 30
+Iteration 51200 | Loss: 0.0431 | Scramble: 30
+Iteration 51300 | Loss: 0.0411 | Scramble: 30
+Iteration 51400 | Loss: 0.0423 | Scramble: 30
+Iteration 51500 | Loss: 0.0403 | Scramble: 30
+Iteration 51600 | Loss: 0.0442 | Scramble: 30
+Iteration 51700 | Loss: 0.0424 | Scramble: 30
+Iteration 51800 | Loss: 0.0434 | Scramble: 30
+Iteration 51900 | Loss: 0.0382 | Scramble: 30
+Iteration 52000 | Loss: 0.0407 | Scramble: 30
+Iteration 52000 | Loss: 0.0407
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 52100 | Loss: 0.0424 | Scramble: 30
+Iteration 52200 | Loss: 0.0442 | Scramble: 30
+Iteration 52300 | Loss: 0.0439 | Scramble: 30
+Iteration 52400 | Loss: 0.0441 | Scramble: 30
+Iteration 52500 | Loss: 0.0444 | Scramble: 30
+Iteration 52600 | Loss: 0.0440 | Scramble: 30
+Iteration 52700 | Loss: 0.0427 | Scramble: 30
+Iteration 52800 | Loss: 0.0431 | Scramble: 30
+Iteration 52900 | Loss: 0.0425 | Scramble: 30
+Iteration 53000 | Loss: 0.0435 | Scramble: 30
+Iteration 53000 | Loss: 0.0435
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 53100 | Loss: 0.0471 | Scramble: 30
+Iteration 53200 | Loss: 0.0458 | Scramble: 30
+Iteration 53300 | Loss: 0.0415 | Scramble: 30
+Iteration 53400 | Loss: 0.0413 | Scramble: 30
+Iteration 53500 | Loss: 0.0452 | Scramble: 30
+Iteration 53600 | Loss: 0.0434 | Scramble: 30
+Iteration 53700 | Loss: 0.0407 | Scramble: 30
+Iteration 53800 | Loss: 0.0458 | Scramble: 30
+Iteration 53900 | Loss: 0.0436 | Scramble: 30
+Iteration 54000 | Loss: 0.0442 | Scramble: 30
+Iteration 54000 | Loss: 0.0442
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 54100 | Loss: 0.0435 | Scramble: 30
+Iteration 54200 | Loss: 0.0454 | Scramble: 30
+Iteration 54300 | Loss: 0.0449 | Scramble: 30
+Iteration 54400 | Loss: 0.0439 | Scramble: 30
+Iteration 54500 | Loss: 0.0445 | Scramble: 30
+Iteration 54600 | Loss: 0.0438 | Scramble: 30
+Iteration 54700 | Loss: 0.0415 | Scramble: 30
+Iteration 54800 | Loss: 0.0418 | Scramble: 30
+Iteration 54900 | Loss: 0.0416 | Scramble: 30
+Iteration 55000 | Loss: 0.0400 | Scramble: 30
+Iteration 55000 | Loss: 0.0400
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 55100 | Loss: 0.0431 | Scramble: 30
+Iteration 55200 | Loss: 0.0434 | Scramble: 30
+Iteration 55300 | Loss: 0.0429 | Scramble: 30
+Iteration 55400 | Loss: 0.0422 | Scramble: 30
+Iteration 55500 | Loss: 0.0409 | Scramble: 30
+Iteration 55600 | Loss: 0.0451 | Scramble: 30
+Iteration 55700 | Loss: 0.0470 | Scramble: 30
+Iteration 55800 | Loss: 0.0418 | Scramble: 30
+Iteration 55900 | Loss: 0.0421 | Scramble: 30
+Iteration 56000 | Loss: 0.0432 | Scramble: 30
+Iteration 56000 | Loss: 0.0432
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 56100 | Loss: 0.0460 | Scramble: 30
+Iteration 56200 | Loss: 0.0452 | Scramble: 30
+Iteration 56300 | Loss: 0.0396 | Scramble: 30
+Iteration 56400 | Loss: 0.0426 | Scramble: 30
+Iteration 56500 | Loss: 0.0418 | Scramble: 30
+Iteration 56600 | Loss: 0.0425 | Scramble: 30
+Iteration 56700 | Loss: 0.0432 | Scramble: 30
+Iteration 56800 | Loss: 0.0424 | Scramble: 30
+Iteration 56900 | Loss: 0.0426 | Scramble: 30
+Iteration 57000 | Loss: 0.0403 | Scramble: 30
+Iteration 57000 | Loss: 0.0403
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 57100 | Loss: 0.0411 | Scramble: 30
+Iteration 57200 | Loss: 0.0438 | Scramble: 30
+Iteration 57300 | Loss: 0.0402 | Scramble: 30
+Iteration 57400 | Loss: 0.0402 | Scramble: 30
+Iteration 57500 | Loss: 0.0401 | Scramble: 30
+Iteration 57600 | Loss: 0.0415 | Scramble: 30
+Iteration 57700 | Loss: 0.0389 | Scramble: 30
+Iteration 57800 | Loss: 0.0407 | Scramble: 30
+Iteration 57900 | Loss: 0.0387 | Scramble: 30
+Iteration 58000 | Loss: 0.0405 | Scramble: 30
+Iteration 58000 | Loss: 0.0405
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 58100 | Loss: 0.0405 | Scramble: 30
+Iteration 58200 | Loss: 0.0417 | Scramble: 30
+Iteration 58300 | Loss: 0.0418 | Scramble: 30
+Iteration 58400 | Loss: 0.0397 | Scramble: 30
+Iteration 58500 | Loss: 0.0407 | Scramble: 30
+Iteration 58600 | Loss: 0.0378 | Scramble: 30
+Iteration 58700 | Loss: 0.0373 | Scramble: 30
+Iteration 58800 | Loss: 0.0396 | Scramble: 30
+Iteration 58900 | Loss: 0.0391 | Scramble: 30
+Iteration 59000 | Loss: 0.0358 | Scramble: 30
+Iteration 59000 | Loss: 0.0358
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 59100 | Loss: 0.0390 | Scramble: 30
+Iteration 59200 | Loss: 0.0405 | Scramble: 30
+Iteration 59300 | Loss: 0.0381 | Scramble: 30
+Iteration 59400 | Loss: 0.0387 | Scramble: 30
+Iteration 59500 | Loss: 0.0390 | Scramble: 30
+Iteration 59600 | Loss: 0.0400 | Scramble: 30
+Iteration 59700 | Loss: 0.0401 | Scramble: 30
+Iteration 59800 | Loss: 0.0412 | Scramble: 30
+Iteration 59900 | Loss: 0.0385 | Scramble: 30
+Iteration 60000 | Loss: 0.0386 | Scramble: 30
+Iteration 60000 | Loss: 0.0386
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 60100 | Loss: 0.0402 | Scramble: 30
+Iteration 60200 | Loss: 0.0374 | Scramble: 30
+Iteration 60300 | Loss: 0.0391 | Scramble: 30
+Iteration 60400 | Loss: 0.0403 | Scramble: 30
+Iteration 60500 | Loss: 0.0395 | Scramble: 30
+Iteration 60600 | Loss: 0.0371 | Scramble: 30
+Iteration 60700 | Loss: 0.0375 | Scramble: 30
+Iteration 60800 | Loss: 0.0409 | Scramble: 30
+Iteration 60900 | Loss: 0.0400 | Scramble: 30
+Iteration 61000 | Loss: 0.0375 | Scramble: 30
+Iteration 61000 | Loss: 0.0375
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 61100 | Loss: 0.0388 | Scramble: 30
+Iteration 61200 | Loss: 0.0399 | Scramble: 30
+Iteration 61300 | Loss: 0.0376 | Scramble: 30
+Iteration 61400 | Loss: 0.0398 | Scramble: 30
+Iteration 61500 | Loss: 0.0394 | Scramble: 30
+Iteration 61600 | Loss: 0.0370 | Scramble: 30
+Iteration 61700 | Loss: 0.0400 | Scramble: 30
+Iteration 61800 | Loss: 0.0364 | Scramble: 30
+Iteration 61900 | Loss: 0.0380 | Scramble: 30
+Iteration 62000 | Loss: 0.0347 | Scramble: 30
+Iteration 62000 | Loss: 0.0347
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 62100 | Loss: 0.0379 | Scramble: 30
+Iteration 62200 | Loss: 0.0378 | Scramble: 30
+Iteration 62300 | Loss: 0.0389 | Scramble: 30
+Iteration 62400 | Loss: 0.0370 | Scramble: 30
+Iteration 62500 | Loss: 0.0370 | Scramble: 30
+Iteration 62600 | Loss: 0.0369 | Scramble: 30
+Iteration 62700 | Loss: 0.0362 | Scramble: 30
+Iteration 62800 | Loss: 0.0361 | Scramble: 30
+Iteration 62900 | Loss: 0.0367 | Scramble: 30
+Iteration 63000 | Loss: 0.0350 | Scramble: 30
+Iteration 63000 | Loss: 0.0350
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 63100 | Loss: 0.0406 | Scramble: 30
+Iteration 63200 | Loss: 0.0379 | Scramble: 30
+Iteration 63300 | Loss: 0.0376 | Scramble: 30
+Iteration 63400 | Loss: 0.0384 | Scramble: 30
+Iteration 63500 | Loss: 0.0350 | Scramble: 30
+Iteration 63600 | Loss: 0.0365 | Scramble: 30
+Iteration 63700 | Loss: 0.0378 | Scramble: 30
+Iteration 63800 | Loss: 0.0362 | Scramble: 30
+Iteration 63900 | Loss: 0.0361 | Scramble: 30
+Iteration 64000 | Loss: 0.0371 | Scramble: 30
+Iteration 64000 | Loss: 0.0371
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 64100 | Loss: 0.0398 | Scramble: 30
+Iteration 64200 | Loss: 0.0377 | Scramble: 30
+Iteration 64300 | Loss: 0.0387 | Scramble: 30
+Iteration 64400 | Loss: 0.0368 | Scramble: 30
+Iteration 64500 | Loss: 0.0386 | Scramble: 30
+Iteration 64600 | Loss: 0.0384 | Scramble: 30
+Iteration 64700 | Loss: 0.0369 | Scramble: 30
+Iteration 64800 | Loss: 0.0383 | Scramble: 30
+Iteration 64900 | Loss: 0.0356 | Scramble: 30
+Iteration 65000 | Loss: 0.0359 | Scramble: 30
+Iteration 65000 | Loss: 0.0359
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 65100 | Loss: 0.0378 | Scramble: 30
+Iteration 65200 | Loss: 0.0372 | Scramble: 30
+Iteration 65300 | Loss: 0.0343 | Scramble: 30
+Iteration 65400 | Loss: 0.0375 | Scramble: 30
+Iteration 65500 | Loss: 0.0363 | Scramble: 30
+Iteration 65600 | Loss: 0.0350 | Scramble: 30
+Iteration 65700 | Loss: 0.0363 | Scramble: 30
+Iteration 65800 | Loss: 0.0357 | Scramble: 30
+Iteration 65900 | Loss: 0.0354 | Scramble: 30
+Iteration 66000 | Loss: 0.0350 | Scramble: 30
+Iteration 66000 | Loss: 0.0350
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 66100 | Loss: 0.0368 | Scramble: 30
+Iteration 66200 | Loss: 0.0340 | Scramble: 30
+Iteration 66300 | Loss: 0.0368 | Scramble: 30
+Iteration 66400 | Loss: 0.0328 | Scramble: 30
+Iteration 66500 | Loss: 0.0350 | Scramble: 30
+Iteration 66600 | Loss: 0.0340 | Scramble: 30
+Iteration 66700 | Loss: 0.0347 | Scramble: 30
+Iteration 66800 | Loss: 0.0339 | Scramble: 30
+Iteration 66900 | Loss: 0.0327 | Scramble: 30
+Iteration 67000 | Loss: 0.0345 | Scramble: 30
+Iteration 67000 | Loss: 0.0345
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 67100 | Loss: 0.0352 | Scramble: 30
+Iteration 67200 | Loss: 0.0347 | Scramble: 30
+Iteration 67300 | Loss: 0.0343 | Scramble: 30
+Iteration 67400 | Loss: 0.0331 | Scramble: 30
+Iteration 67500 | Loss: 0.0357 | Scramble: 30
+Iteration 67600 | Loss: 0.0341 | Scramble: 30
+Iteration 67700 | Loss: 0.0316 | Scramble: 30
+Iteration 67800 | Loss: 0.0356 | Scramble: 30
+Iteration 67900 | Loss: 0.0323 | Scramble: 30
+Iteration 68000 | Loss: 0.0318 | Scramble: 30
+Iteration 68000 | Loss: 0.0318
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 68100 | Loss: 0.0345 | Scramble: 30
+Iteration 68200 | Loss: 0.0341 | Scramble: 30
+Iteration 68300 | Loss: 0.0329 | Scramble: 30
+Iteration 68400 | Loss: 0.0335 | Scramble: 30
+Iteration 68500 | Loss: 0.0351 | Scramble: 30
+Iteration 68600 | Loss: 0.0350 | Scramble: 30
+Iteration 68700 | Loss: 0.0329 | Scramble: 30
+Iteration 68800 | Loss: 0.0346 | Scramble: 30
+Iteration 68900 | Loss: 0.0336 | Scramble: 30
+Iteration 69000 | Loss: 0.0330 | Scramble: 30
+Iteration 69000 | Loss: 0.0330
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 69100 | Loss: 0.0371 | Scramble: 30
+Iteration 69200 | Loss: 0.0339 | Scramble: 30
+Iteration 69300 | Loss: 0.0344 | Scramble: 30
+Iteration 69400 | Loss: 0.0341 | Scramble: 30
+Iteration 69500 | Loss: 0.0340 | Scramble: 30
+Iteration 69600 | Loss: 0.0337 | Scramble: 30
+Iteration 69700 | Loss: 0.0340 | Scramble: 30
+Iteration 69800 | Loss: 0.0348 | Scramble: 30
+Iteration 69900 | Loss: 0.0340 | Scramble: 30
+Iteration 70000 | Loss: 0.0321 | Scramble: 30
+Iteration 70000 | Loss: 0.0321
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 70100 | Loss: 0.0331 | Scramble: 30
+Iteration 70200 | Loss: 0.0340 | Scramble: 30
+Iteration 70300 | Loss: 0.0360 | Scramble: 30
+Iteration 70400 | Loss: 0.0357 | Scramble: 30
+Iteration 70500 | Loss: 0.0347 | Scramble: 30
+Iteration 70600 | Loss: 0.0321 | Scramble: 30
+Iteration 70700 | Loss: 0.0346 | Scramble: 30
+Iteration 70800 | Loss: 0.0325 | Scramble: 30
+Iteration 70900 | Loss: 0.0313 | Scramble: 30
+Iteration 71000 | Loss: 0.0328 | Scramble: 30
+Iteration 71000 | Loss: 0.0328
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 71100 | Loss: 0.0359 | Scramble: 30
+Iteration 71200 | Loss: 0.0338 | Scramble: 30
+Iteration 71300 | Loss: 0.0324 | Scramble: 30
+Iteration 71400 | Loss: 0.0361 | Scramble: 30
+Iteration 71500 | Loss: 0.0326 | Scramble: 30
+Iteration 71600 | Loss: 0.0335 | Scramble: 30
+Iteration 71700 | Loss: 0.0328 | Scramble: 30
+Iteration 71800 | Loss: 0.0332 | Scramble: 30
+Iteration 71900 | Loss: 0.0330 | Scramble: 30
+Iteration 72000 | Loss: 0.0339 | Scramble: 30
+Iteration 72000 | Loss: 0.0339
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 72100 | Loss: 0.0360 | Scramble: 30
+Iteration 72200 | Loss: 0.0333 | Scramble: 30
+Iteration 72300 | Loss: 0.0345 | Scramble: 30
+Iteration 72400 | Loss: 0.0345 | Scramble: 30
+Iteration 72500 | Loss: 0.0360 | Scramble: 30
+Iteration 72600 | Loss: 0.0354 | Scramble: 30
+Iteration 72700 | Loss: 0.0350 | Scramble: 30
+Iteration 72800 | Loss: 0.0332 | Scramble: 30
+Iteration 72900 | Loss: 0.0324 | Scramble: 30
+Iteration 73000 | Loss: 0.0325 | Scramble: 30
+Iteration 73000 | Loss: 0.0325
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 73100 | Loss: 0.0324 | Scramble: 30
+Iteration 73200 | Loss: 0.0333 | Scramble: 30
+Iteration 73300 | Loss: 0.0325 | Scramble: 30
+Iteration 73400 | Loss: 0.0338 | Scramble: 30
+Iteration 73500 | Loss: 0.0343 | Scramble: 30
+Iteration 73600 | Loss: 0.0343 | Scramble: 30
+Iteration 73700 | Loss: 0.0317 | Scramble: 30
+Iteration 73800 | Loss: 0.0319 | Scramble: 30
+Iteration 73900 | Loss: 0.0347 | Scramble: 30
+Iteration 74000 | Loss: 0.0341 | Scramble: 30
+Iteration 74000 | Loss: 0.0341
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 74100 | Loss: 0.0343 | Scramble: 30
+Iteration 74200 | Loss: 0.0354 | Scramble: 30
+Iteration 74300 | Loss: 0.0350 | Scramble: 30
+Iteration 74400 | Loss: 0.0355 | Scramble: 30
+Iteration 74500 | Loss: 0.0339 | Scramble: 30
+Iteration 74600 | Loss: 0.0346 | Scramble: 30
+Iteration 74700 | Loss: 0.0367 | Scramble: 30
+Iteration 74800 | Loss: 0.0364 | Scramble: 30
+Iteration 74900 | Loss: 0.0382 | Scramble: 30
+Iteration 75000 | Loss: 0.0300 | Scramble: 30
+Iteration 75000 | Loss: 0.0300
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 75100 | Loss: 0.0361 | Scramble: 30
+Iteration 75200 | Loss: 0.0337 | Scramble: 30
+Iteration 75300 | Loss: 0.0317 | Scramble: 30
+Iteration 75400 | Loss: 0.0347 | Scramble: 30
+Iteration 75500 | Loss: 0.0324 | Scramble: 30
+Iteration 75600 | Loss: 0.0330 | Scramble: 30
+Iteration 75700 | Loss: 0.0317 | Scramble: 30
+Iteration 75800 | Loss: 0.0346 | Scramble: 30
+Iteration 75900 | Loss: 0.0320 | Scramble: 30
+Iteration 76000 | Loss: 0.0341 | Scramble: 30
+Iteration 76000 | Loss: 0.0341
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 76100 | Loss: 0.0353 | Scramble: 30
+Iteration 76200 | Loss: 0.0346 | Scramble: 30
+Iteration 76300 | Loss: 0.0343 | Scramble: 30
+Iteration 76400 | Loss: 0.0362 | Scramble: 30
+Iteration 76500 | Loss: 0.0350 | Scramble: 30
+Iteration 76600 | Loss: 0.0325 | Scramble: 30
+Iteration 76700 | Loss: 0.0339 | Scramble: 30
+Iteration 76800 | Loss: 0.0327 | Scramble: 30
+Iteration 76900 | Loss: 0.0337 | Scramble: 30
+Iteration 77000 | Loss: 0.0325 | Scramble: 30
+Iteration 77000 | Loss: 0.0325
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 77100 | Loss: 0.0336 | Scramble: 30
+Iteration 77200 | Loss: 0.0374 | Scramble: 30
+Iteration 77300 | Loss: 0.0330 | Scramble: 30
+Iteration 77400 | Loss: 0.0340 | Scramble: 30
+Iteration 77500 | Loss: 0.0327 | Scramble: 30
+Iteration 77600 | Loss: 0.0342 | Scramble: 30
+Iteration 77700 | Loss: 0.0308 | Scramble: 30
+Iteration 77800 | Loss: 0.0336 | Scramble: 30
+Iteration 77900 | Loss: 0.0321 | Scramble: 30
+Iteration 78000 | Loss: 0.0330 | Scramble: 30
+Iteration 78000 | Loss: 0.0330
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 78100 | Loss: 0.0329 | Scramble: 30
+Iteration 78200 | Loss: 0.0352 | Scramble: 30
+Iteration 78300 | Loss: 0.0331 | Scramble: 30
+Iteration 78400 | Loss: 0.0319 | Scramble: 30
+Iteration 78500 | Loss: 0.0333 | Scramble: 30
+Iteration 78600 | Loss: 0.0325 | Scramble: 30
+Iteration 78700 | Loss: 0.0343 | Scramble: 30
+Iteration 78800 | Loss: 0.0322 | Scramble: 30
+Iteration 78900 | Loss: 0.0318 | Scramble: 30
+Iteration 79000 | Loss: 0.0316 | Scramble: 30
+Iteration 79000 | Loss: 0.0316
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 79100 | Loss: 0.0333 | Scramble: 30
+Iteration 79200 | Loss: 0.0326 | Scramble: 30
+Iteration 79300 | Loss: 0.0332 | Scramble: 30
+Iteration 79400 | Loss: 0.0312 | Scramble: 30
+Iteration 79500 | Loss: 0.0328 | Scramble: 30
+Iteration 79600 | Loss: 0.0315 | Scramble: 30
+Iteration 79700 | Loss: 0.0319 | Scramble: 30
+Iteration 79800 | Loss: 0.0319 | Scramble: 30
+Iteration 79900 | Loss: 0.0315 | Scramble: 30
+Iteration 80000 | Loss: 0.0323 | Scramble: 30
+Iteration 80000 | Loss: 0.0323
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 80100 | Loss: 0.0323 | Scramble: 30
+Iteration 80200 | Loss: 0.0302 | Scramble: 30
+Iteration 80300 | Loss: 0.0310 | Scramble: 30
+Iteration 80400 | Loss: 0.0321 | Scramble: 30
+Iteration 80500 | Loss: 0.0324 | Scramble: 30
+Iteration 80600 | Loss: 0.0311 | Scramble: 30
+Iteration 80700 | Loss: 0.0318 | Scramble: 30
+Iteration 80800 | Loss: 0.0333 | Scramble: 30
+Iteration 80900 | Loss: 0.0307 | Scramble: 30
+Iteration 81000 | Loss: 0.0298 | Scramble: 30
+Iteration 81000 | Loss: 0.0298
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 81100 | Loss: 0.0313 | Scramble: 30
+Iteration 81200 | Loss: 0.0320 | Scramble: 30
+Iteration 81300 | Loss: 0.0318 | Scramble: 30
+Iteration 81400 | Loss: 0.0329 | Scramble: 30
+Iteration 81500 | Loss: 0.0310 | Scramble: 30
+Iteration 81600 | Loss: 0.0331 | Scramble: 30
+Iteration 81700 | Loss: 0.0346 | Scramble: 30
+Iteration 81800 | Loss: 0.0299 | Scramble: 30
+Iteration 81900 | Loss: 0.0314 | Scramble: 30
+Iteration 82000 | Loss: 0.0328 | Scramble: 30
+Iteration 82000 | Loss: 0.0328
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 82100 | Loss: 0.0345 | Scramble: 30
+Iteration 82200 | Loss: 0.0341 | Scramble: 30
+Iteration 82300 | Loss: 0.0331 | Scramble: 30
+Iteration 82400 | Loss: 0.0335 | Scramble: 30
+Iteration 82500 | Loss: 0.0323 | Scramble: 30
+Iteration 82600 | Loss: 0.0325 | Scramble: 30
+Iteration 82700 | Loss: 0.0338 | Scramble: 30
+Iteration 82800 | Loss: 0.0336 | Scramble: 30
+Iteration 82900 | Loss: 0.0320 | Scramble: 30
+Iteration 83000 | Loss: 0.0306 | Scramble: 30
+Iteration 83000 | Loss: 0.0306
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 83100 | Loss: 0.0331 | Scramble: 30
+Iteration 83200 | Loss: 0.0305 | Scramble: 30
+Iteration 83300 | Loss: 0.0307 | Scramble: 30
+Iteration 83400 | Loss: 0.0323 | Scramble: 30
+Iteration 83500 | Loss: 0.0320 | Scramble: 30
+Iteration 83600 | Loss: 0.0309 | Scramble: 30
+Iteration 83700 | Loss: 0.0302 | Scramble: 30
+Iteration 83800 | Loss: 0.0331 | Scramble: 30
+Iteration 83900 | Loss: 0.0334 | Scramble: 30
+Iteration 84000 | Loss: 0.0294 | Scramble: 30
+Iteration 84000 | Loss: 0.0294
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 84100 | Loss: 0.0322 | Scramble: 30
+Iteration 84200 | Loss: 0.0318 | Scramble: 30
+Iteration 84300 | Loss: 0.0329 | Scramble: 30
+Iteration 84400 | Loss: 0.0285 | Scramble: 30
+Iteration 84500 | Loss: 0.0325 | Scramble: 30
+Iteration 84600 | Loss: 0.0309 | Scramble: 30
+Iteration 84700 | Loss: 0.0309 | Scramble: 30
+Iteration 84800 | Loss: 0.0309 | Scramble: 30
+Iteration 84900 | Loss: 0.0303 | Scramble: 30
+Iteration 85000 | Loss: 0.0317 | Scramble: 30
+Iteration 85000 | Loss: 0.0317
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 85100 | Loss: 0.0318 | Scramble: 30
+Iteration 85200 | Loss: 0.0305 | Scramble: 30
+Iteration 85300 | Loss: 0.0315 | Scramble: 30
+Iteration 85400 | Loss: 0.0303 | Scramble: 30
+Iteration 85500 | Loss: 0.0295 | Scramble: 30
+Iteration 85600 | Loss: 0.0298 | Scramble: 30
+Iteration 85700 | Loss: 0.0301 | Scramble: 30
+Iteration 85800 | Loss: 0.0302 | Scramble: 30
+Iteration 85900 | Loss: 0.0293 | Scramble: 30
+Iteration 86000 | Loss: 0.0296 | Scramble: 30
+Iteration 86000 | Loss: 0.0296
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 86100 | Loss: 0.0327 | Scramble: 30
+Iteration 86200 | Loss: 0.0305 | Scramble: 30
+Iteration 86300 | Loss: 0.0306 | Scramble: 30
+Iteration 86400 | Loss: 0.0313 | Scramble: 30
+Iteration 86500 | Loss: 0.0288 | Scramble: 30
+Iteration 86600 | Loss: 0.0299 | Scramble: 30
+Iteration 86700 | Loss: 0.0307 | Scramble: 30
+Iteration 86800 | Loss: 0.0281 | Scramble: 30
+Iteration 86900 | Loss: 0.0295 | Scramble: 30
+Iteration 87000 | Loss: 0.0299 | Scramble: 30
+Iteration 87000 | Loss: 0.0299
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 87100 | Loss: 0.0324 | Scramble: 30
+Iteration 87200 | Loss: 0.0293 | Scramble: 30
+Iteration 87300 | Loss: 0.0304 | Scramble: 30
+Iteration 87400 | Loss: 0.0320 | Scramble: 30
+Iteration 87500 | Loss: 0.0297 | Scramble: 30
+Iteration 87600 | Loss: 0.0310 | Scramble: 30
+Iteration 87700 | Loss: 0.0284 | Scramble: 30
+Iteration 87800 | Loss: 0.0298 | Scramble: 30
+Iteration 87900 | Loss: 0.0281 | Scramble: 30
+Iteration 88000 | Loss: 0.0300 | Scramble: 30
+Iteration 88000 | Loss: 0.0300
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 88100 | Loss: 0.0301 | Scramble: 30
+Iteration 88200 | Loss: 0.0290 | Scramble: 30
+Iteration 88300 | Loss: 0.0298 | Scramble: 30
+Iteration 88400 | Loss: 0.0323 | Scramble: 30
+Iteration 88500 | Loss: 0.0282 | Scramble: 30
+Iteration 88600 | Loss: 0.0319 | Scramble: 30
+Iteration 88700 | Loss: 0.0295 | Scramble: 30
+Iteration 88800 | Loss: 0.0310 | Scramble: 30
+Iteration 88900 | Loss: 0.0294 | Scramble: 30
+Iteration 89000 | Loss: 0.0312 | Scramble: 30
+Iteration 89000 | Loss: 0.0312
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 89100 | Loss: 0.0276 | Scramble: 30
+Iteration 89200 | Loss: 0.0311 | Scramble: 30
+Iteration 89300 | Loss: 0.0302 | Scramble: 30
+Iteration 89400 | Loss: 0.0301 | Scramble: 30
+Iteration 89500 | Loss: 0.0287 | Scramble: 30
+Iteration 89600 | Loss: 0.0301 | Scramble: 30
+Iteration 89700 | Loss: 0.0293 | Scramble: 30
+Iteration 89800 | Loss: 0.0289 | Scramble: 30
+Iteration 89900 | Loss: 0.0281 | Scramble: 30
+Iteration 90000 | Loss: 0.0287 | Scramble: 30
+Iteration 90000 | Loss: 0.0287
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 90100 | Loss: 0.0287 | Scramble: 30
+Iteration 90200 | Loss: 0.0293 | Scramble: 30
+Iteration 90300 | Loss: 0.0287 | Scramble: 30
+Iteration 90400 | Loss: 0.0304 | Scramble: 30
+Iteration 90500 | Loss: 0.0297 | Scramble: 30
+Iteration 90600 | Loss: 0.0294 | Scramble: 30
+Iteration 90700 | Loss: 0.0290 | Scramble: 30
+Iteration 90800 | Loss: 0.0288 | Scramble: 30
+Iteration 90900 | Loss: 0.0292 | Scramble: 30
+Iteration 91000 | Loss: 0.0304 | Scramble: 30
+Iteration 91000 | Loss: 0.0304
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 91100 | Loss: 0.0305 | Scramble: 30
+Iteration 91200 | Loss: 0.0288 | Scramble: 30
+Iteration 91300 | Loss: 0.0294 | Scramble: 30
+Iteration 91400 | Loss: 0.0294 | Scramble: 30
+Iteration 91500 | Loss: 0.0295 | Scramble: 30
+Iteration 91600 | Loss: 0.0295 | Scramble: 30
+Iteration 91700 | Loss: 0.0290 | Scramble: 30
+Iteration 91800 | Loss: 0.0292 | Scramble: 30
+Iteration 91900 | Loss: 0.0304 | Scramble: 30
+Iteration 92000 | Loss: 0.0301 | Scramble: 30
+Iteration 92000 | Loss: 0.0301
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 92100 | Loss: 0.0299 | Scramble: 30
+Iteration 92200 | Loss: 0.0304 | Scramble: 30
+Iteration 92300 | Loss: 0.0277 | Scramble: 30
+Iteration 92400 | Loss: 0.0304 | Scramble: 30
+Iteration 92500 | Loss: 0.0307 | Scramble: 30
+Iteration 92600 | Loss: 0.0301 | Scramble: 30
+Iteration 92700 | Loss: 0.0294 | Scramble: 30
+Iteration 92800 | Loss: 0.0294 | Scramble: 30
+Iteration 92900 | Loss: 0.0279 | Scramble: 30
+Iteration 93000 | Loss: 0.0279 | Scramble: 30
+Iteration 93000 | Loss: 0.0279
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 93100 | Loss: 0.0319 | Scramble: 30
+Iteration 93200 | Loss: 0.0299 | Scramble: 30
+Iteration 93300 | Loss: 0.0293 | Scramble: 30
+Iteration 93400 | Loss: 0.0291 | Scramble: 30
+Iteration 93500 | Loss: 0.0308 | Scramble: 30
+Iteration 93600 | Loss: 0.0299 | Scramble: 30
+Iteration 93700 | Loss: 0.0291 | Scramble: 30
+Iteration 93800 | Loss: 0.0307 | Scramble: 30
+Iteration 93900 | Loss: 0.0299 | Scramble: 30
+Iteration 94000 | Loss: 0.0294 | Scramble: 30
+Iteration 94000 | Loss: 0.0294
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 94100 | Loss: 0.0306 | Scramble: 30
+Iteration 94200 | Loss: 0.0320 | Scramble: 30
+Iteration 94300 | Loss: 0.0304 | Scramble: 30
+Iteration 94400 | Loss: 0.0319 | Scramble: 30
+Iteration 94500 | Loss: 0.0300 | Scramble: 30
+Iteration 94600 | Loss: 0.0312 | Scramble: 30
+Iteration 94700 | Loss: 0.0293 | Scramble: 30
+Iteration 94800 | Loss: 0.0286 | Scramble: 30
+Iteration 94900 | Loss: 0.0297 | Scramble: 30
+Iteration 95000 | Loss: 0.0298 | Scramble: 30
+Iteration 95000 | Loss: 0.0298
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 95100 | Loss: 0.0303 | Scramble: 30
+Iteration 95200 | Loss: 0.0306 | Scramble: 30
+Iteration 95300 | Loss: 0.0299 | Scramble: 30
+Iteration 95400 | Loss: 0.0289 | Scramble: 30
+Iteration 95500 | Loss: 0.0287 | Scramble: 30
+Iteration 95600 | Loss: 0.0286 | Scramble: 30
+Iteration 95700 | Loss: 0.0285 | Scramble: 30
+Iteration 95800 | Loss: 0.0289 | Scramble: 30
+Iteration 95900 | Loss: 0.0297 | Scramble: 30
+Iteration 96000 | Loss: 0.0300 | Scramble: 30
+Iteration 96000 | Loss: 0.0300
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 96100 | Loss: 0.0305 | Scramble: 30
+Iteration 96200 | Loss: 0.0293 | Scramble: 30
+Iteration 96300 | Loss: 0.0316 | Scramble: 30
+Iteration 96400 | Loss: 0.0282 | Scramble: 30
+Iteration 96500 | Loss: 0.0314 | Scramble: 30
+Iteration 96600 | Loss: 0.0288 | Scramble: 30
+Iteration 96700 | Loss: 0.0277 | Scramble: 30
+Iteration 96800 | Loss: 0.0301 | Scramble: 30
+Iteration 96900 | Loss: 0.0272 | Scramble: 30
+Iteration 97000 | Loss: 0.0288 | Scramble: 30
+Iteration 97000 | Loss: 0.0288
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 97100 | Loss: 0.0283 | Scramble: 30
+Iteration 97200 | Loss: 0.0286 | Scramble: 30
+Iteration 97300 | Loss: 0.0297 | Scramble: 30
+Iteration 97400 | Loss: 0.0303 | Scramble: 30
+Iteration 97500 | Loss: 0.0289 | Scramble: 30
+Iteration 97600 | Loss: 0.0277 | Scramble: 30
+Iteration 97700 | Loss: 0.0288 | Scramble: 30
+Iteration 97800 | Loss: 0.0282 | Scramble: 30
+Iteration 97900 | Loss: 0.0295 | Scramble: 30
+Iteration 98000 | Loss: 0.0286 | Scramble: 30
+Iteration 98000 | Loss: 0.0286
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 98100 | Loss: 0.0275 | Scramble: 30
+Iteration 98200 | Loss: 0.0266 | Scramble: 30
+Iteration 98300 | Loss: 0.0280 | Scramble: 30
+Iteration 98400 | Loss: 0.0288 | Scramble: 30
+Iteration 98500 | Loss: 0.0276 | Scramble: 30
+Iteration 98600 | Loss: 0.0307 | Scramble: 30
+Iteration 98700 | Loss: 0.0295 | Scramble: 30
+Iteration 98800 | Loss: 0.0280 | Scramble: 30
+Iteration 98900 | Loss: 0.0281 | Scramble: 30
+Iteration 99000 | Loss: 0.0265 | Scramble: 30
+Iteration 99000 | Loss: 0.0265
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 99100 | Loss: 0.0313 | Scramble: 30
+Iteration 99200 | Loss: 0.0280 | Scramble: 30
+Iteration 99300 | Loss: 0.0283 | Scramble: 30
+Iteration 99400 | Loss: 0.0294 | Scramble: 30
+Iteration 99500 | Loss: 0.0273 | Scramble: 30
+Iteration 99600 | Loss: 0.0281 | Scramble: 30
+Iteration 99700 | Loss: 0.0296 | Scramble: 30
+Iteration 99800 | Loss: 0.0288 | Scramble: 30
+Iteration 99900 | Loss: 0.0289 | Scramble: 30
+Iteration 100000 | Loss: 0.0300 | Scramble: 30
+Iteration 100000 | Loss: 0.0300
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 100100 | Loss: 0.0296 | Scramble: 30
+Iteration 100200 | Loss: 0.0285 | Scramble: 30
+Iteration 100300 | Loss: 0.0270 | Scramble: 30
+Iteration 100400 | Loss: 0.0283 | Scramble: 30
+Iteration 100500 | Loss: 0.0278 | Scramble: 30
+Iteration 100600 | Loss: 0.0288 | Scramble: 30
+Iteration 100700 | Loss: 0.0263 | Scramble: 30
+Iteration 100800 | Loss: 0.0299 | Scramble: 30
+Iteration 100900 | Loss: 0.0300 | Scramble: 30
+Iteration 101000 | Loss: 0.0289 | Scramble: 30
+Iteration 101000 | Loss: 0.0289
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 101100 | Loss: 0.0287 | Scramble: 30
+Iteration 101200 | Loss: 0.0278 | Scramble: 30
+Iteration 101300 | Loss: 0.0276 | Scramble: 30
+Iteration 101400 | Loss: 0.0283 | Scramble: 30
+Iteration 101500 | Loss: 0.0278 | Scramble: 30
+Iteration 101600 | Loss: 0.0278 | Scramble: 30
+Iteration 101700 | Loss: 0.0261 | Scramble: 30
+Iteration 101800 | Loss: 0.0269 | Scramble: 30
+Iteration 101900 | Loss: 0.0281 | Scramble: 30
+Iteration 102000 | Loss: 0.0274 | Scramble: 30
+Iteration 102000 | Loss: 0.0274
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 102100 | Loss: 0.0273 | Scramble: 30
+Iteration 102200 | Loss: 0.0307 | Scramble: 30
+Iteration 102300 | Loss: 0.0263 | Scramble: 30
+Iteration 102400 | Loss: 0.0266 | Scramble: 30
+Iteration 102500 | Loss: 0.0287 | Scramble: 30
+Iteration 102600 | Loss: 0.0270 | Scramble: 30
+Iteration 102700 | Loss: 0.0282 | Scramble: 30
+Iteration 102800 | Loss: 0.0277 | Scramble: 30
+Iteration 102900 | Loss: 0.0267 | Scramble: 30
+Iteration 103000 | Loss: 0.0280 | Scramble: 30
+Iteration 103000 | Loss: 0.0280
+Overwriting Model_Theta with current model parameters for next iteration...
+Iteration 103100 | Loss: 0.0277 | Scramble: 30
+Iteration 103200 | Loss: 0.0280 | Scramble: 30
+Iteration 103300 | Loss: 0.0278 | Scramble: 30
+Iteration 103400 | Loss: 0.0284 | Scramble: 30
+Iteration 103500 | Loss: 0.0299 | Scramble: 30
+Iteration 103600 | Loss: 0.0276 | Scramble: 30
+Iteration 103700 | Loss: 0.0304 | Scramble: 30
+Iteration 103800 | Loss: 0.0319 | Scramble: 30
+
+Training interrupted by user! Saving current model progress...

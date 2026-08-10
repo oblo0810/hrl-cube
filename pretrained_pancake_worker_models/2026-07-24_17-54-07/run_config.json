@@ -1,0 +1,13 @@
+{
+    "env_name": "PancakePuzzleBatch",
+    "batch_size": 4096,
+    "max_scramble_length": 30,
+    "training_iterations": 500000,
+    "convergence_check_interval": 1000,
+    "error_threshold": 0.06,
+    "puzzle_type": 2,
+    "curriculum": true,
+    "curriculum_start": 5,
+    "curriculum_step": 5,
+    "curriculum_max": 30
+}

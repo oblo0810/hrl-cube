@@ -33,7 +33,8 @@ class TestProperties:
         assert env.state_dim == 16
         assert env.num_classes == 16
         assert env.mask_dim == 16
-        assert env.num_actions == 16
+        # The identity move (flipping a prefix of length 1) is not an action.
+        assert env.num_actions == 15
         assert env.num_pieces == 16
         assert isinstance(env, Environment)
 
@@ -47,9 +48,10 @@ class TestProperties:
         assert torch.equal(env._solved_state, expected)
 
     def test_move_names(self, env):
-        assert len(env.move_names) == 16
-        assert env.move_names[0] == "0"
-        assert env.move_names[15] == "15"
+        """Names are the last flipped index, so they run 1..15."""
+        assert len(env.move_names) == 15
+        assert env.move_names[0] == "1"
+        assert env.move_names[14] == "15"
 
 
 # ---------------------------------------------------------------------------
@@ -83,59 +85,63 @@ class TestExpand:
     def test_expand_shape(self, env):
         env.reset()
         children = env.expand(env.state)
-        assert children.shape == (4, 16, 16)
+        assert children.shape == (4, 15, 16)
 
-    def test_action_0_is_identity(self, env):
-        """Flipping prefix of length 1 changes nothing."""
+    def test_no_action_is_the_identity(self, env):
+        """Every action must change the state -- the no-op move was removed."""
         env.reset()
+        env.scramble(max_len=5)
         children = env.expand(env.state)
-        assert torch.equal(children[:, 0, :], env.state)
+        same_as_parent = children.eq(env.state.unsqueeze(1)).all(dim=-1)
+        assert not same_as_parent.any()
 
-    def test_action_1_swaps_first_two(self, env):
-        """Flipping prefix of length 2 swaps elements 0 and 1."""
+    def test_action_0_swaps_first_two(self, env):
+        """The shortest remaining move flips a prefix of length 2."""
         env.reset()
         children = env.expand(env.state)
         for b in range(env.batch_size):
             expected = env.state[b].clone()
             expected[:2] = expected[:2].flip(0)
-            assert torch.equal(children[b, 1], expected)
+            assert torch.equal(children[b, 0], expected)
 
-    def test_action_k_reverses_prefix_of_length_k_plus_1(self, env):
-        """Action k reverses the first k+1 elements of the state."""
+    def test_action_k_reverses_prefix_of_length_k_plus_2(self, env):
+        """Action k reverses the first k+2 elements of the state."""
         env.reset()
         env.scramble(max_len=5)
         children = env.expand(env.state)
-        for k in [2, 5, 10, 15]:
+        for k in [2, 5, 10, 14]:
             for b in range(env.batch_size):
                 expected = env.state[b].clone()
-                expected[: k + 1] = expected[: k + 1].flip(0)
+                expected[: k + 2] = expected[: k + 2].flip(0)
                 assert torch.equal(children[b, k], expected), (
                     f"Action {k} failed for batch {b}: got {children[b, k]} expected {expected}"
                 )
 
-    def test_action_15_reverses_entire_sequence(self, env):
+    def test_last_action_reverses_entire_sequence(self, env):
         env.reset()
         children = env.expand(env.state)
         for b in range(env.batch_size):
             expected = env.state[b].flip(0)
-            assert torch.equal(children[b, 15], expected)
+            assert torch.equal(children[b, env.num_actions - 1], expected)
 
     def test_expand_on_scrambled_state(self, env):
         """Expand should work correctly on non-identity states."""
         env.reset()
         env.scramble(max_len=10)
         children = env.expand(env.state)
-        assert children.shape == (4, 16, 16)
-        # Action 0 is still identity
-        assert torch.equal(children[:, 0, :], env.state)
+        assert children.shape == (4, 15, 16)
+        # Every child is still a valid permutation of 0..15
+        sorted_children, _ = children.sort(dim=-1)
+        expected = torch.arange(16, device=env.device).expand_as(sorted_children)
+        assert torch.equal(sorted_children, expected)
 
     def test_flip_is_self_inverse(self, env):
         """Applying the same flip twice should return to the original state."""
         env.reset()
         env.scramble(max_len=5)
         original = env.state.clone()
-        children = env.expand(env.state)  # [B, 16, 16]
-        for k in [1, 3, 7, 15]:
+        children = env.expand(env.state)  # [B, 15, 16]
+        for k in [0, 3, 7, 14]:
             flipped_once = children[:, k, :]  # [B, 16]
             flipped_twice = env.expand(flipped_once)[:, k, :]  # [B, 16]
             assert torch.equal(flipped_twice, original), (
@@ -284,19 +290,29 @@ class TestCheckIfSolved:
     def test_3d_states_with_2d_mask(self, env):
         """check_if_solved should handle [B, num_actions, state_dim] states with [B, mask_dim] mask."""
         env.reset()
-        children = env.expand(env.state)  # [4, 16, 16]
+        children = env.expand(env.state)  # [4, 15, 16]
         mask = torch.ones(4, 16, dtype=torch.bool, device=env.device)
         result = env.check_if_solved(children, mask)
-        assert result.shape == (4, 16)
-        # Action 0 = identity on solved state -> solved
-        assert result[:, 0].all()
+        assert result.shape == (4, 15)
+        # Every move disturbs a solved state, and there is no no-op to fall back on.
+        assert not result.any()
 
     def test_3d_states_without_mask(self, env):
         env.reset()
-        children = env.expand(env.state)  # [4, 16, 16]
+        children = env.expand(env.state)  # [4, 15, 16]
         result = env.check_if_solved(children)
-        assert result.shape == (4, 16)
-        assert result[:, 0].all()  # identity action is solved
+        assert result.shape == (4, 15)
+        assert not result.any()
+
+    def test_3d_states_one_move_from_solved(self, env):
+        """The move that undoes a flip is the one child reported as solved."""
+        env.reset()
+        solved = env.state.clone()
+        for k in [0, 4, 14]:
+            env.state = env.expand(solved)[:, k, :].contiguous()
+            result = env.check_if_solved(env.expand(env.state))
+            assert result[:, k].all(), f"undoing action {k} should be solved"
+            assert result.sum(dim=-1).eq(1).all(), "only the inverse move solves it"
 
 
 # ---------------------------------------------------------------------------
@@ -345,7 +361,7 @@ class TestGetNextStates:
     def test_get_next_states_shape(self, env):
         env.reset()
         next_states = env.get_next_states()
-        assert next_states.shape == (4, 16, 16)
+        assert next_states.shape == (4, 15, 16)
 
     def test_get_next_states_matches_expand(self, env):
         env.reset()
@@ -356,8 +372,8 @@ class TestGetNextStates:
         env.reset()
         env.scramble(max_len=5, k_values=torch.tensor([4, 8, 12, 16], device=env.device))
         next_states, next_masks = env.get_next_states_and_masks()
-        assert next_states.shape == (4, 16, 16)
-        assert next_masks.shape == (4, 16, 16)
+        assert next_states.shape == (4, 15, 16)
+        assert next_masks.shape == (4, 15, 16)
 
     def test_masks_carry_over_and_resolve_correctly(self, env):
         """Masks are identity-indexed, so a flip leaves them unchanged.
@@ -439,21 +455,21 @@ class TestIntegration:
         # get_next_states_and_masks
         raw_states, raw_masks = env.get_next_states_and_masks()
         num_actions = raw_states.shape[1]
-        assert num_actions == 16
+        assert num_actions == 15
 
         flat_states = raw_states.reshape(-1, env.state_dim)
         flat_masks = raw_masks.reshape(-1, raw_masks.shape[-1])
 
         # get_masked_states
         masked_flat = env.get_masked_states(flat_states, flat_masks)
-        assert masked_flat.shape == (env.batch_size * 16, 16, 16)
+        assert masked_flat.shape == (env.batch_size * 15, 16, 16)
 
         masked_current = env.get_masked_states(env.state, env.mask)
         assert masked_current.shape == (env.batch_size, 16, 16)
 
         # check_if_solved on expanded states
         is_solved = env.check_if_solved(raw_states, raw_masks)
-        assert is_solved.shape == (env.batch_size, 16)
+        assert is_solved.shape == (env.batch_size, 15)
 
         # check_if_solved on current state
         is_current_solved = env.check_if_solved(env.state, env.mask)
@@ -465,8 +481,8 @@ class TestIntegration:
         env.scramble(max_len=5)
 
         # WorkerAgent._expand calls env.expand
-        children = env.expand(env.state)  # [B, 16, 16]
-        assert children.shape == (env.batch_size, 16, 16)
+        children = env.expand(env.state)  # [B, 15, 16]
+        assert children.shape == (env.batch_size, env.num_actions, 16)
 
         # Goal check with piece mask — WorkerAgent uses [B, mask_dim] mask
         # against 3D children [B, num_actions, state_dim]
