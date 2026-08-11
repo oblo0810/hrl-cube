@@ -119,7 +119,9 @@ def report(records: list[OrderingRecord], num_pieces: int, solved_only: bool) ->
     modal_share = (modal_count / len(solved)) * 100
 
     print(f"\nDistinct orderings among solved: {len(counts)} / {len(solved)}")
-    print(f"Most common ordering used by:    {modal_count}/{len(solved)} ({modal_share:.1f}%)")
+    print(
+        f"Most common ordering used by:    {modal_count}/{len(solved)} ({modal_share:.1f}%)"
+    )
     print(f"  {list(modal_ordering)}")
 
     if len(counts) > 1:
@@ -130,12 +132,19 @@ def report(records: list[OrderingRecord], num_pieces: int, solved_only: bool) ->
 
     # --- Spread around the modal ordering ---------------------------------
     distances = np.array(
-        [footrule_distance(r.ordering, list(modal_ordering), num_pieces) for r in solved],
+        [
+            footrule_distance(r.ordering, list(modal_ordering), num_pieces)
+            for r in solved
+        ],
         dtype=float,
     )
     print("\nDeviation from the most common ordering (Spearman footrule):")
-    print(f"  mean {distances.mean():.2f}   std {distances.std(ddof=1) if len(distances) > 1 else 0.0:.2f}")
-    print(f"  min {distances.min():.0f}   median {np.median(distances):.1f}   max {distances.max():.0f}")
+    print(
+        f"  mean {distances.mean():.2f}   std {distances.std(ddof=1) if len(distances) > 1 else 0.0:.2f}"
+    )
+    print(
+        f"  min {distances.min():.0f}   median {np.median(distances):.1f}   max {distances.max():.0f}"
+    )
 
     _report_per_step(records, num_pieces, solved_only)
 
@@ -245,7 +254,10 @@ if __name__ == "__main__":
         help="Restrict the per-step breakdown to solved puzzles (default pools partial orderings too)",
     )
     parser.add_argument(
-        "--save-json", type=str, default="", help="Write the raw per-puzzle records here"
+        "--save-json",
+        type=str,
+        default="",
+        help="Write the raw per-puzzle records here",
     )
     args = parser.parse_args()
 
