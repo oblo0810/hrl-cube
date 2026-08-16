@@ -9,6 +9,7 @@ import shutil
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from tqdm import tqdm
 
 import argparse
 from hrl_cube.models.model import ResNetModel, ModelConfig
@@ -21,8 +22,15 @@ from hrl_cube.environments import make_env
 from hrl_cube.scripts.utils import save_final_model
 
 
-def log(msg: str, log_file: str):
-    print(msg)
+def log(msg: str, log_file: str, console: bool = False):
+    """Append a line to the run log.
+
+    Progress lives on the tqdm bar, so writing to the terminal is opt-in and
+    reserved for messages that are not progress -- anything printed mid-run
+    would tear the bar apart. The log file still records every event in full.
+    """
+    if console:
+        print(msg)
     with open(log_file, "a") as f:
         f.write(msg + "\n")
 
@@ -75,6 +83,8 @@ def davi(
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     log_file = os.path.join("worker_training_logs", f"training_log_{timestamp}.txt")
 
+    # The device is on the bar's description, the curriculum bounds on its
+    # "Scramble" field, so neither needs a line of its own on the terminal.
     log(f"Training on: {device}", log_file)
 
     running_error = run_config.error_threshold
@@ -110,81 +120,115 @@ def davi(
 
     model_theta = copy.deepcopy(model)
 
+    # Counts Model_Theta overwrites. Curriculum promotions ride along with them,
+    # so watching this and "Scramble" together tells the whole convergence story
+    # that the per-event lines used to.
+    theta_updates = 0
+
     try:
-        for iteration in range(run_config.training_iterations):
-            # --- 1. Scramble Generation (mask before scramble) ---
-            k_values = torch.randint(
-                low=1,
-                high=env.mask_dim + 1,
-                size=(run_config.batch_size,),
-                device=device,
-            )
-            env.reset()
-            env.scramble(current_scramble_length, k_values=k_values)
-
-            # --- 2. Next States ---
-            raw_states, raw_masks = env.get_next_states_and_masks()
-            num_actions = raw_states.shape[1]
-            flat_states = raw_states.reshape(-1, env.state_dim)
-            flat_masks = raw_masks.reshape(-1, raw_masks.shape[-1])
-
-            # --- 3. Masking ---
-            masked_flat_batch = env.get_masked_states(flat_states, flat_masks)
-            masked_current = env.get_masked_states(env.state, env.mask)
-
-            with torch.no_grad():
-                next_state_costs = model_theta(masked_flat_batch).view(
-                    run_config.batch_size, num_actions
+        with tqdm(
+            range(run_config.training_iterations),
+            desc=f"DAVI {run_config.env_name} ({device})",
+        ) as pbar:
+            for iteration in pbar:
+                # --- 1. Scramble Generation (mask before scramble) ---
+                k_values = torch.randint(
+                    low=1,
+                    high=env.mask_dim + 1,
+                    size=(run_config.batch_size,),
+                    device=device,
                 )
-                is_solved = env.check_if_solved(raw_states, raw_masks)
-                next_state_costs = next_state_costs.masked_fill(is_solved, 0.0)
-                y, _ = torch.min(1.0 + next_state_costs, dim=1)
+                env.reset()
+                env.scramble(current_scramble_length, k_values=k_values)
 
-                # Zero out the target cost if the current state is the goal
-                is_current_solved = env.check_if_solved(env.state, env.mask)
-                y = torch.where(is_current_solved, torch.zeros_like(y), y)
+                # --- 2. Next States ---
+                raw_states, raw_masks = env.get_next_states_and_masks()
+                num_actions = raw_states.shape[1]
+                flat_states = raw_states.reshape(-1, env.state_dim)
+                flat_masks = raw_masks.reshape(-1, raw_masks.shape[-1])
 
-            loss = train(
-                model=model,
-                optimizer=optimizer,
-                loss_fn=loss_fn,
-                masked_states=masked_current,
-                y=y,
-            )
+                # --- 3. Masking ---
+                masked_flat_batch = env.get_masked_states(flat_states, flat_masks)
+                masked_current = env.get_masked_states(env.state, env.mask)
 
-            if iteration % (run_config.convergence_check_interval // 10) == 0:
-                log(
-                    f"Iteration {iteration} | Loss: {loss:.4f} | Scramble: {current_scramble_length}",
-                    log_file,
-                )
-
-            if (
-                iteration % run_config.convergence_check_interval == 0
-                and loss < running_error
-            ):
-                log(f"Iteration {iteration} | Loss: {loss:.4f}", log_file)
-                log(
-                    "Overwriting Model_Theta with current model parameters for next iteration...",
-                    log_file,
-                )
-                model_theta.load_state_dict(model.state_dict())
-
-                # Curriculum: increase scramble depth
-                if (
-                    run_config.curriculum
-                    and current_scramble_length < run_config.curriculum_max
-                ):
-                    current_scramble_length = min(
-                        current_scramble_length + run_config.curriculum_step,
-                        run_config.curriculum_max,
+                with torch.no_grad():
+                    next_state_costs = model_theta(masked_flat_batch).view(
+                        run_config.batch_size, num_actions
                     )
+                    is_solved = env.check_if_solved(raw_states, raw_masks)
+                    next_state_costs = next_state_costs.masked_fill(is_solved, 0.0)
+                    y, _ = torch.min(1.0 + next_state_costs, dim=1)
+
+                    # Zero out the target cost if the current state is the goal
+                    is_current_solved = env.check_if_solved(env.state, env.mask)
+                    y = torch.where(is_current_solved, torch.zeros_like(y), y)
+
+                loss = train(
+                    model=model,
+                    optimizer=optimizer,
+                    loss_fn=loss_fn,
+                    masked_states=masked_current,
+                    y=y,
+                )
+
+                # Refreshing the postfix every iteration would cost more in string
+                # formatting than the training step does at small batch sizes, so
+                # reuse the cadence the log lines already ran at.
+                report_step = (
+                    iteration % (run_config.convergence_check_interval // 10) == 0
+                )
+                if report_step:
                     log(
-                        f"Curriculum: increasing scramble depth to {current_scramble_length}",
+                        f"Iteration {iteration} | Loss: {loss:.4f} | Scramble: {current_scramble_length}",
                         log_file,
                     )
+
+                if (
+                    iteration % run_config.convergence_check_interval == 0
+                    and loss < running_error
+                ):
+                    log(f"Iteration {iteration} | Loss: {loss:.4f}", log_file)
+                    log(
+                        "Overwriting Model_Theta with current model parameters for next iteration...",
+                        log_file,
+                    )
+                    model_theta.load_state_dict(model.state_dict())
+                    theta_updates += 1
+
+                    # Curriculum: increase scramble depth
+                    if (
+                        run_config.curriculum
+                        and current_scramble_length < run_config.curriculum_max
+                    ):
+                        current_scramble_length = min(
+                            current_scramble_length + run_config.curriculum_step,
+                            run_config.curriculum_max,
+                        )
+                        log(
+                            f"Curriculum: increasing scramble depth to {current_scramble_length}",
+                            log_file,
+                        )
+
+                # Set after the convergence block so a promotion shows up on the
+                # same refresh that reported the loss which earned it.
+                if report_step:
+                    pbar.set_postfix(
+                        {
+                            "Loss": f"{loss:.4f}",
+                            "Scramble": (
+                                f"{current_scramble_length}/{run_config.curriculum_max}"
+                                if run_config.curriculum
+                                else f"{current_scramble_length}"
+                            ),
+                            "Theta Updates": theta_updates,
+                        }
+                    )
     except KeyboardInterrupt:
+        # The bar is already closed by the context manager, so this is safe to print.
         log(
-            "\nTraining interrupted by user! Saving current model progress...", log_file
+            "\nTraining interrupted by user! Saving current model progress...",
+            log_file,
+            console=True,
         )
 
     return model, log_file
@@ -232,6 +276,30 @@ PANCAKE_PUZZLE_MODEL_CONFIG = ModelConfig(
 )
 
 
+FIFTEEN_PUZZLE_RUN_CONFIG = RunConfig(
+    env_name="FifteenPuzzleBatch",
+    batch_size=4096,
+    max_scramble_length=80,  # 15-puzzle God's number is 80 single-tile moves
+    training_iterations=500_000,
+    convergence_check_interval=1_000,
+    error_threshold=0.05,
+    curriculum=True,
+    curriculum_start=5,
+    curriculum_step=5,
+    curriculum_max=80,
+)
+
+FIFTEEN_PUZZLE_MODEL_CONFIG = ModelConfig(
+    env_name="FifteenPuzzleBatch",
+    state_dim=16,
+    one_hot_depth=16,
+    h1_dim=2048,
+    resnet_dim=1024,
+    num_resnet_blocks=4,
+    batch_norm=True,
+)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run DAVI training")
     parser.add_argument(
@@ -242,6 +310,7 @@ if __name__ == "__main__":
     configs = {
         "Cube2x2Batch": (CUBE2_RUN_CONFIG, CUBE2_MODEL_CONFIG),
         "PancakePuzzleBatch": (PANCAKE_PUZZLE_RUN_CONFIG, PANCAKE_PUZZLE_MODEL_CONFIG),
+        "FifteenPuzzleBatch": (FIFTEEN_PUZZLE_RUN_CONFIG, FIFTEEN_PUZZLE_MODEL_CONFIG),
     }
 
     if args.env not in configs:

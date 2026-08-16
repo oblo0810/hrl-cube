@@ -393,6 +393,16 @@ class WorkerAgent:
                 len(active_indices), self.num_actions
             )
 
+            # Rule out no-op children. Environments with position-dependent move
+            # legality (the 15-puzzle, where the blank cannot leave the board) pad
+            # their expansion with children identical to the parent so the action
+            # dimension stays fixed. Since this argmin is deterministic, selecting
+            # one re-derives the same state and the same costs on the next
+            # iteration, trapping the episode for every remaining step. The cube
+            # and pancake moves all change the state, so this masks nothing there.
+            is_noop = (children == active_states.unsqueeze(1)).all(dim=-1)
+            costs = costs.masked_fill(is_noop, float("inf"))
+
             # Pick best move (lowest cost)
             _, best_actions = torch.min(costs, dim=1)
 

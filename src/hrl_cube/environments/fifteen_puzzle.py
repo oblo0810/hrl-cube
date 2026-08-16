@@ -2,38 +2,63 @@ import torch
 import torch.nn.functional as F
 from hrl_cube.environments.environment import Environment
 
+PUZZLE_SIZE = 16  # for 15 puzzle, since one piece is empty
+GRID_SIZE = 4  # states are the 4x4 board flattened row-major
+
 
 class FifteenPuzzleBatch(Environment):
     def __init__(self, batch_size: int, device: torch.device):
         """
-        Initializes the batched 15-Puzzle environment.
+        Initializes the batched 15-Puzzle Environment.
         """
-        self._solved_state = torch.arange(16, device=device)
+
+        _state = torch.arange(start=1, end=PUZZLE_SIZE + 1, device=device)
+        _state[-1] = 0  # for the empty piece
+        self._solved_state = _state
         self._move_names = ("U", "D", "L", "R")
+
+        # A move is named by the direction the blank travels, and shifts it by this
+        # much in the flattened board. Unlike the cube and the pancakes, the moves
+        # are not fixed permutations -- which cells swap depends on where the blank
+        # currently is -- so ``move_perms`` stays empty and ``expand`` builds the
+        # gather index per state instead.
+        self._move_deltas = torch.tensor([-GRID_SIZE, GRID_SIZE, -1, 1], device=device)
+
         super().__init__(
-            state_dim=16,
-            num_classes=16,
+            state_dim=PUZZLE_SIZE,
+            num_classes=PUZZLE_SIZE,
             batch_size=batch_size,
             device=device,
             _solved_state=self._solved_state,
             move_names=self._move_names,
             move_perms=[],
-            mask_dim=16,
-            num_actions=4,
-            num_pieces=16,
+            mask_dim=PUZZLE_SIZE,
+            num_actions=len(self._move_names),
+            num_pieces=PUZZLE_SIZE - 1,
         )
+
+        # The mask is identity-indexed (``mask[t]`` means "tile t belongs to the
+        # subgoal"), matching the pancake convention. Tile t is home exactly when
+        # position ``_solved_state.index(t)`` holds it, and that is a fixed
+        # bijection, so translating the mask to positions is a constant reindex
+        # rather than a data-dependent gather -- see ``check_if_solved``.
+        self._goal_not_blank = self._solved_state != 0  # drops the blank's goal
+        self._blank_class = self._solved_state.new_zeros(
+            PUZZLE_SIZE, dtype=torch.bool
+        )
+        self._blank_class[0] = True  # tile 0 stays visible whatever the mask says
 
     def reset(self) -> torch.Tensor:
         self.state = self._solved_state.repeat(self.batch_size, 1)
         self.mask = torch.ones(
-            self.batch_size, 16, dtype=torch.bool, device=self.device
+            self.batch_size, PUZZLE_SIZE, dtype=torch.bool, device=self.device
         )
         return self.state
 
     def set_mask(self, mask: torch.Tensor) -> torch.Tensor:
         mask_tensor = mask.to(self.device)
-        if mask_tensor.shape != (self.batch_size, 16):
-            raise ValueError(f"mask must have shape {(self.batch_size, 16)}")
+        if mask_tensor.shape != (self.batch_size, self.mask_dim):
+            raise ValueError(f"mask must have shape {(self.batch_size, self.mask_dim)}")
         self.mask = mask_tensor > 0.5
         return self.mask
 
@@ -44,53 +69,32 @@ class FifteenPuzzleBatch(Environment):
 
     def expand(self, states: torch.Tensor) -> torch.Tensor:
         """
-        Applies all 4 moves (U, D, L, R) to each state.
+        Apply all 4 moves (U, D, L, R) to each state.
+        Note: moves that don't change the state are also allowed -- a direction
+        that would take the blank off the board returns the state unchanged, so
+        every state has exactly 4 children regardless of where the blank sits.
         Returns: [B, 4, 16]
         """
-        B = states.shape[0]
-        zero_idx = (states == 0).nonzero()[:, 1]
+        blank = states.eq(0).to(torch.uint8).argmax(dim=1, keepdim=True)  # [B, 1]
+        row, col = blank // GRID_SIZE, blank % GRID_SIZE
 
-        exp_states = states.unsqueeze(1).repeat(1, 4, 1)
+        legal = torch.cat(
+            [row > 0, row < GRID_SIZE - 1, col > 0, col < GRID_SIZE - 1], dim=1
+        )  # [B, 4]
 
-        row = zero_idx // 4
-        col = zero_idx % 4
+        # Off-board directions target the blank itself, so the swap below collapses
+        # into the identity -- that is what makes the no-op branch-free.
+        target = torch.where(legal, blank + self._move_deltas, blank).unsqueeze(-1)
+        blank = blank.unsqueeze(-1)  # [B, 1, 1], broadcasts across the 4 moves
 
-        valid_u = row > 0
-        valid_d = row < 3
-        valid_l = col > 0
-        valid_r = col < 3
+        # Swapping two cells is just an identity gather with those two entries
+        # traded, which keeps the whole expansion to a single gather.
+        cols = torch.arange(PUZZLE_SIZE, device=states.device)
+        index = torch.where(cols == blank, target, cols)
+        index = torch.where(cols == target, blank, index)
 
-        batch_idx = torch.arange(B, device=self.device)
-
-        # U: swap with zero_idx - 4
-        u_swap = zero_idx - 4
-        exp_states[batch_idx[valid_u], 0, zero_idx[valid_u]] = states[
-            batch_idx[valid_u], u_swap[valid_u]
-        ]
-        exp_states[batch_idx[valid_u], 0, u_swap[valid_u]] = 0
-
-        # D: swap with zero_idx + 4
-        d_swap = zero_idx + 4
-        exp_states[batch_idx[valid_d], 1, zero_idx[valid_d]] = states[
-            batch_idx[valid_d], d_swap[valid_d]
-        ]
-        exp_states[batch_idx[valid_d], 1, d_swap[valid_d]] = 0
-
-        # L: swap with zero_idx - 1
-        l_swap = zero_idx - 1
-        exp_states[batch_idx[valid_l], 2, zero_idx[valid_l]] = states[
-            batch_idx[valid_l], l_swap[valid_l]
-        ]
-        exp_states[batch_idx[valid_l], 2, l_swap[valid_l]] = 0
-
-        # R: swap with zero_idx + 1
-        r_swap = zero_idx + 1
-        exp_states[batch_idx[valid_r], 3, zero_idx[valid_r]] = states[
-            batch_idx[valid_r], r_swap[valid_r]
-        ]
-        exp_states[batch_idx[valid_r], 3, r_swap[valid_r]] = 0
-
-        return exp_states
+        exp_states = states.unsqueeze(1).expand(-1, self.num_actions, -1)
+        return torch.gather(exp_states, dim=-1, index=index)
 
     def scramble(
         self,
@@ -98,49 +102,78 @@ class FifteenPuzzleBatch(Environment):
         k_values: torch.Tensor | None = None,
         return_action_ids: bool = False,
     ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
+        """
+        Scrambles the environment batches by applying random valid moves.
+
+        The walk only ever takes legal moves, so every scrambled board stays in
+        the solvable half of the state space. Action ids are recorded for every
+        step, including for entries that have already finished -- use ``lengths``
+        to truncate.
+
+        Args:
+            max_len: Maximum length of the scramble sequence.
+            k_values: Optional tensor of k values for scrambling.
+            return_action_ids: Whether to return the sequence of action IDs.
+
+        Returns:
+            Either the lengths of scrambles, or a tuple of (lengths, action_ids).
+        """
         if k_values is not None:
-            for i in range(self.batch_size):
-                k = k_values[i].item()
-                idx = torch.randperm(16, device=self.device)[: 16 - k]
-                self.mask[i, idx] = False
+            rand = torch.rand(self.batch_size, PUZZLE_SIZE, device=self.device)
+            ranks = rand.argsort(dim=1).argsort(dim=1)
+            self.mask = ranks >= (PUZZLE_SIZE - k_values.unsqueeze(1))
 
         if max_len == 0:
+            lengths = torch.zeros(
+                self.batch_size, dtype=torch.int64, device=self.device
+            )
             if return_action_ids:
-                return torch.zeros(
-                    self.batch_size, dtype=torch.int64, device=self.device
-                ), torch.empty(
+                return lengths, torch.empty(
                     0, self.batch_size, dtype=torch.int64, device=self.device
                 )
-            return torch.zeros(self.batch_size, dtype=torch.int64, device=self.device)
+            return lengths
 
         lengths = torch.randint(0, max_len + 1, (self.batch_size,), device=self.device)
 
+        cols = torch.arange(PUZZLE_SIZE, device=self.device)
+        # Locate the blank once. Each move tells us exactly where it went, so the
+        # loop below carries it forward instead of re-scanning the board.
+        blank = self.state.eq(0).to(torch.uint8).argmax(dim=1, keepdim=True)
+
         action_ids_list = []
+
         for step in range(max_len):
             active = step < lengths
             if not active.any():
                 break
 
-            zero_idx = (self.state == 0).nonzero()[:, 1]
-            row = zero_idx // 4
-            col = zero_idx % 4
-
-            valid_moves = torch.zeros(
-                self.batch_size, 4, dtype=torch.bool, device=self.device
+            row, col = blank // GRID_SIZE, blank % GRID_SIZE
+            legal = torch.cat(
+                [row > 0, row < GRID_SIZE - 1, col > 0, col < GRID_SIZE - 1], dim=1
             )
-            valid_moves[:, 0] = row > 0
-            valid_moves[:, 1] = row < 3
-            valid_moves[:, 2] = col > 0
-            valid_moves[:, 3] = col < 3
 
-            rand_vals = torch.rand(self.batch_size, 4, device=self.device)
-            rand_vals[~valid_moves] = -1.0
-            action_ids = rand_vals.argmax(dim=1)
-            action_ids_list.append(action_ids)
+            # Uniform over the legal directions only -- the blank always has at
+            # least two, so the argmax never falls back on an illegal one.
+            scores = torch.where(
+                legal,
+                torch.rand(self.batch_size, self.num_actions, device=self.device),
+                -1.0,
+            )
+            action = scores.argmax(dim=1, keepdim=True)
 
-            exp_states = self.expand(self.state)
-            new_state = exp_states[torch.arange(self.batch_size), action_ids]
-            self.state = torch.where(active.unsqueeze(1), new_state, self.state)
+            target = blank + self._move_deltas[action]
+            # Finished entries stay put: target == blank makes the swap below the
+            # identity, which is the same trick ``expand`` uses for off-board moves.
+            target = torch.where(active.unsqueeze(1), target, blank)
+
+            index = torch.where(cols == blank, target, cols)
+            index = torch.where(cols == target, blank, index)
+            self.state = self.state.gather(1, index)
+            # self.mask is identity-indexed, so sliding tiles leaves it unchanged.
+            blank = target
+
+            if return_action_ids:
+                action_ids_list.append(action.squeeze(1))
 
         if return_action_ids:
             action_ids_tensor = (
@@ -153,36 +186,80 @@ class FifteenPuzzleBatch(Environment):
             return lengths, action_ids_tensor
         return lengths
 
-    def get_next_states(self) -> torch.Tensor:
-        return self.expand(self.state)
+    def get_masked_states(
+        self, states: torch.Tensor, piece_mask: torch.Tensor
+    ) -> torch.Tensor:
+        """
+        Retrieves the one-hot encoded and masked states for neural network processing.
 
-    def get_next_states_and_masks(self) -> tuple[torch.Tensor, torch.Tensor]:
-        next_states = self.expand(self.state)
-        next_masks = self.mask.unsqueeze(1).expand(-1, 4, -1)
-        return next_states, next_masks
+        Args:
+            states (torch.Tensor): The current states.
+            piece_mask (torch.Tensor): Identity-indexed mask over tiles.
+
+        Returns:
+            torch.Tensor: The masked states ready for neural network evaluation.
+        """
+        one_hot = F.one_hot(states.long(), num_classes=self.num_classes).float()
+
+        # The one-hot class axis is indexed by tile id, so an identity-indexed
+        # mask applies by plain broadcast -- no gather is needed. A position's
+        # row survives iff the tile sitting there is in the subgoal. The blank is
+        # forced visible regardless: its position is what decides which moves are
+        # legal, so hiding it would leave the worker unable to plan.
+        visible = piece_mask.to(states.device).bool() | self._blank_class
+        if states.dim() == 3 and visible.dim() == 2:
+            visible = visible.unsqueeze(1)
+        return one_hot * visible.unsqueeze(-2).to(one_hot.dtype)
 
     def check_if_solved(
         self, states: torch.Tensor, mask: torch.Tensor | None = None
     ) -> torch.Tensor:
-        target = self._solved_state.to(states.device)
-        matches = states.eq(target)
+        """
+        Checks whether the given states are solved according to the provided mask.
+
+        Args:
+            states (torch.Tensor): The states to check.
+            mask (torch.Tensor | None): Identity-indexed mask over tiles.
+                A state counts as solved when every masked tile is home.
+
+        Returns:
+            torch.Tensor: A boolean tensor indicating which states are solved.
+        """
+        matches = states.eq(self._solved_state)
 
         if mask is None:
             return matches.all(dim=-1)
 
-        mask = mask.to(states.device)
-        if states.dim() == 3 and mask.dim() == 2:
-            mask = mask.unsqueeze(1).expand(-1, states.shape[1], -1)
+        # Identity -> position indexed. Tile ``_solved_state[j]`` is the one that
+        # belongs at position j, so ``pos_mask[j] = mask[_solved_state[j]]`` is a
+        # constant reindex, cheaper than gathering by the state itself. The blank
+        # is excluded: with the other 15 tiles home it has nowhere else to be, so
+        # requiring it adds nothing and would only make partial subgoals harder.
+        pos_mask = mask.to(states.device)[..., self._solved_state].bool()
+        pos_mask = pos_mask & self._goal_not_blank
+        if states.dim() == 3 and pos_mask.dim() == 2:
+            pos_mask = pos_mask.unsqueeze(1)
 
-        if mask.dtype != torch.bool:
-            mask = mask.bool()
+        return (matches | ~pos_mask).all(dim=-1)
 
-        return (matches | ~mask).all(dim=-1)
+    def get_next_states(self) -> torch.Tensor:
+        """
+        Retrieves all possible next states from the current state.
 
-    def get_masked_states(
-        self, states: torch.Tensor, piece_mask: torch.Tensor
-    ) -> torch.Tensor:
-        """Returns the one-hot encoded and masked states for the heuristic."""
-        one_hot = F.one_hot(states.long(), num_classes=16).float()
-        masked = one_hot * piece_mask.unsqueeze(1)
-        return masked
+        Returns:
+            torch.Tensor: Tensor of next states for the batch.
+        """
+        return self.expand(self.state)
+
+    def get_next_states_and_masks(self) -> tuple[torch.Tensor, torch.Tensor]:
+        """
+        Retrieves all possible next states and their corresponding masks.
+
+        Returns:
+            tuple[torch.Tensor, torch.Tensor]: A tuple of (next_states, next_masks).
+        """
+        next_states = self.expand(self.state)
+        # Identity-indexed, so every child carries the parent's mask unchanged.
+        next_masks = self.mask.unsqueeze(1).expand(-1, self.num_actions, -1)
+
+        return next_states, next_masks
