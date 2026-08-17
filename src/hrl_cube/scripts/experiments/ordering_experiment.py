@@ -22,7 +22,7 @@ import torch
 from tqdm import tqdm
 
 from hrl_cube.environments import make_env
-from hrl_cube.models.model import WorkerAgent
+from hrl_cube.agents import WorkerAgent
 from hrl_cube.scripts.utils import load_model
 
 

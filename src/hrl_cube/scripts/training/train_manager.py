@@ -9,7 +9,7 @@ from torch.distributions import Categorical
 from tqdm import tqdm
 
 from hrl_cube.environments import make_env
-from hrl_cube.models.model import WorkerAgent
+from hrl_cube.agents import WorkerAgent
 from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, ManagerModelConfig
 from hrl_cube.scripts.utils import load_model, save_final_model
 

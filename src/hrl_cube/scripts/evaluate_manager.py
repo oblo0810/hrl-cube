@@ -4,7 +4,7 @@ import random
 import torch
 from tqdm import tqdm
 
-from hrl_cube.models.model import WorkerAgent
+from hrl_cube.agents import WorkerAgent
 from hrl_cube.scripts.solve import Solver
 
 

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from hrl_cube.environments import make_env
-from hrl_cube.models.model import WorkerAgent
+from hrl_cube.agents import WorkerAgent
 from hrl_cube.scripts.tests import get_scramble_sequence, load_model, print_cube_state
 
 """

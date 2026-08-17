@@ -1,7 +1,7 @@
 import argparse
 import torch
 
-from hrl_cube.models.model import WorkerAgent
+from hrl_cube.agents import WorkerAgent
 from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, _mask_logits
 from hrl_cube.scripts.utils import load_manager_model, load_model, load_env_from_config
 

@@ -279,13 +279,13 @@ PANCAKE_PUZZLE_MODEL_CONFIG = ModelConfig(
 FIFTEEN_PUZZLE_RUN_CONFIG = RunConfig(
     env_name="FifteenPuzzleBatch",
     batch_size=4096,
-    max_scramble_length=80,  # 15-puzzle God's number is 80 single-tile moves
+    max_scramble_length=100,  # 15-puzzle God's number is 80 single-tile moves
     training_iterations=500_000,
     convergence_check_interval=1_000,
     error_threshold=0.05,
     curriculum=True,
     curriculum_start=5,
-    curriculum_step=5,
+    curriculum_step=10,
     curriculum_max=80,
 )
 
