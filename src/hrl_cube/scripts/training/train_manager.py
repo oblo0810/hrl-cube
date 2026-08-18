@@ -20,7 +20,9 @@ class RunConfig:
     env_name: str = "Cube2x2Batch"
     epochs: int = 1000
     batch_size: int = 256
+    min_scramble_length: int = 1
     max_scramble_length: int = 20
+    curriculum_epochs: int = 200
 
     def save(self, save_dir: str):
         config_path = os.path.join(save_dir, "run_config.json")
@@ -159,9 +161,9 @@ def train_unsupervised_hrl(
         # the episode (16 subgoals for pancakes vs 8 for the cube).
         valid_f = valid_masks.float()
         step_counts = valid_f.sum(dim=1, keepdim=True)
-        step_baseline = (returns * valid_f).sum(dim=1, keepdim=True) / step_counts.clamp(
-            min=1.0
-        )
+        step_baseline = (returns * valid_f).sum(
+            dim=1, keepdim=True
+        ) / step_counts.clamp(min=1.0)
         advantages = (returns - step_baseline) * valid_f
 
         # Steps with a single surviving episode carry no comparison, so their
@@ -199,6 +201,15 @@ def train_unsupervised_hrl(
                 "Scramble": scramble_len,
             }
         )
+
+
+FIFTEEN_PUZZLE_RUN_CONFIG = RunConfig(
+    env_name="FifteenPuzzleBatch",
+    epochs=1000,
+    batch_size=1028,
+    min_scramble_length=5,
+    max_scramble_length=100,
+)
 
 
 if __name__ == "__main__":
