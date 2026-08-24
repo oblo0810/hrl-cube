@@ -58,6 +58,12 @@ class RunConfig:
     # --- Reward shaping ---
     failure_penalty: float = -5.0
     completion_bonus: float = 20.0
+    # Scales the per-subgoal move cost. At 1.0 the moves an episode spends
+    # dominate the completion bonus, which makes an early failure genuinely
+    # cheaper than a late one and rewards front-loading the risky subgoals.
+    # Turn it down to make finishing the puzzle the thing being optimised and
+    # leave move count as a tie-breaker.
+    move_cost_coeff: float = 1.0
 
     def save(self, save_dir: str):
         config_path = os.path.join(save_dir, "run_config.json")

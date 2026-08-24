@@ -119,13 +119,12 @@ def train_heuristic_hrl_rloo(
             saved_entropies = []
             rewards = []
             valid_masks = []
-            manager_steps = torch.zeros(batch_size, device=device)
+            worker_moves = torch.zeros(batch_size, device=device)
 
             for step in range(max_steps):
                 if not active_mask.any():
                     break
 
-                manager_steps[active_mask] += 1
                 valid_masks.append(active_mask.clone())
 
                 if run_config.hybrid and step == h_steps:
@@ -171,10 +170,15 @@ def train_heuristic_hrl_rloo(
                 # 3. Calculate Reward
                 acted = active_mask
                 succeeded = acted & success
+                worker_moves += steps_taken.float() * succeeded.float()
                 failed = acted & ~success
 
                 step_reward = torch.zeros(batch_size, device=device)
-                step_reward = torch.where(succeeded, -steps_taken.float(), step_reward)
+                step_reward = torch.where(
+                    succeeded,
+                    -steps_taken.float() * run_config.move_cost_coeff,
+                    step_reward,
+                )
                 step_reward = torch.where(
                     failed, run_config.failure_penalty, step_reward
                 )
@@ -286,15 +290,15 @@ def train_heuristic_hrl_rloo(
                 )
 
             if fully_solved > 0:
-                avg_steps = manager_steps[fully_solved_mask].mean().item()
+                avg_moves = worker_moves[fully_solved_mask].mean().item()
             else:
-                avg_steps = 0.0
+                avg_moves = 0.0
 
             postfix = {
                 "Loss": f"{loss.item():.3f}",
                 "Solved": f"{fully_solved}/{batch_size}",
                 "Avg Pieces": f"{avg_pieces:.2f}",
-                "Avg Steps": f"{avg_steps:.2f}",
+                "Avg Moves": f"{avg_moves:.2f}",
                 "Scramble": scramble_len,
             }
             if group_size > 1:

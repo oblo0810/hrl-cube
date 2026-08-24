@@ -1,0 +1,134 @@
+"""Solve-rate variant of ``train_manager_heuristic_rloo``.
+
+Same RLOO training loop, run separately so the configs next door stay as they
+are. What differs is the reward balance and the scramble schedule, both from
+measurements on the 15-puzzle:
+
+* ``move_cost_coeff=0.1``. At the default 1.0 an episode's move cost (~30) dwarfs
+  the completion bonus (20), and a failed episode keeps whatever moves it had not
+  yet spent. Measured on 1024 puzzles at scramble 100, that made ascending 0..15
+  -- which solves 88.7% -- score *worse* (-17.90) than a learned ordering solving
+  only 83.7% (-13.66), because the learned one front-loaded its risky subgoals and
+  failed at step 6.7 instead of 12.8. Shrinking the move term removes the reward
+  for giving up early; what is left is "finish the puzzle", with move count as a
+  tie-breaker.
+* ``failure_penalty=-20``, matching ``completion_bonus``, so finishing and failing
+  sit either side of a single wide gap instead of being separated mostly by
+  accumulated move costs.
+* ``gamma=1.0``. Every episode is exactly ``mask_dim`` decisions long, so
+  discounting only adds a mild preference for failing *late* -- an artefact, not
+  something worth optimising.
+* No curriculum. A sweep at fixed scramble 100 reached 97.9% completion in 150
+  epochs with these hyperparameters, against 88.1% for row-major ordering, while
+  a 1000-epoch run that ramped 5 -> 100 barely moved off a uniform policy.
+
+Everything else -- lr, batch size, entropy coefficient, group size -- is what the
+sweep's best row used, which was the original configuration unchanged.
+
+Usage:
+    python -m hrl_cube.scripts.training.train_manager_solve_rate --env FifteenPuzzleBatchBlind
+"""
+
+import argparse
+
+from hrl_cube.models.model_manager import ManagerModelConfig
+from hrl_cube.scripts.utils import save_final_model
+from hrl_cube.scripts.training.train_manager_heuristic_rloo import (
+    RunConfig,
+    train_heuristic_hrl_rloo,
+)
+
+FIFTEEN_WORKER = "pretrained_models/fifteen_worker/2026-08-17_20-38-29/model_final.pt"
+
+# Shared reward/schedule settings; only the model config differs between the
+# blind and sighted entries below.
+_SOLVE_RATE = dict(
+    env_name="FifteenPuzzleBatch",
+    worker_model_path=FIFTEEN_WORKER,
+    epochs=400,
+    batch_size=8192,
+    lr=1e-4,
+    entropy_coeff=0.05,
+    group_size=8,
+    # Train at the length you care about rather than ramping up to it.
+    min_scramble_length=100,
+    max_scramble_length=100,
+    curriculum_epochs=0,
+    worker_max_steps=50,
+    # Finishing is the objective; moves only break ties between orderings that
+    # both finish. See the module docstring for the measurements behind these.
+    move_cost_coeff=0.1,
+    failure_penalty=-20.0,
+    completion_bonus=20.0,
+    gamma=1.0,
+)
+
+FIFTEEN_BLIND_RUN_CONFIG = RunConfig(**_SOLVE_RATE)
+
+FIFTEEN_BLIND_MANAGER_MODEL_CONFIG = ManagerModelConfig(
+    env_name="FifteenPuzzleBatch",
+    mask_dim=16,
+    hidden_dim=256,
+    num_resnet_blocks=2,
+    blind=True,
+)
+
+FIFTEEN_RUN_CONFIG = RunConfig(**_SOLVE_RATE)
+
+FIFTEEN_MANAGER_MODEL_CONFIG = ManagerModelConfig(
+    env_name="FifteenPuzzleBatch",
+    state_dim=16,
+    one_hot_depth=16,
+    mask_dim=16,
+    hidden_dim=1024,
+    num_resnet_blocks=3,
+)
+
+
+CONFIGS = {
+    "FifteenPuzzleBatchBlind": (
+        FIFTEEN_BLIND_RUN_CONFIG,
+        FIFTEEN_BLIND_MANAGER_MODEL_CONFIG,
+    ),
+    "FifteenPuzzleBatch": (FIFTEEN_RUN_CONFIG, FIFTEEN_MANAGER_MODEL_CONFIG),
+}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Train an HRL manager for solve rate, with an RLOO baseline"
+    )
+    parser.add_argument(
+        "--env",
+        type=str,
+        default="FifteenPuzzleBatchBlind",
+        help=f"Which config to run. Available: {list(CONFIGS)}",
+    )
+    parser.add_argument(
+        "--model",
+        type=str,
+        default=None,
+        help="Override the worker checkpoint set in the run config",
+    )
+    parser.add_argument(
+        "--blind",
+        action="store_true",
+        help="Hide the puzzle state; the manager can only learn a fixed ordering",
+    )
+    args = parser.parse_args()
+
+    if args.env not in CONFIGS:
+        raise ValueError(f"Unknown env '{args.env}'. Available: {list(CONFIGS)}")
+
+    run_config, model_config = CONFIGS[args.env]
+    if args.model is not None:
+        run_config.worker_model_path = args.model
+    # The flag can only force blindness on; a config that already asks for it
+    # must not be silently turned sighted by its absence.
+    model_config.blind = model_config.blind or args.blind
+
+    model_manager = train_heuristic_hrl_rloo(run_config, model_config)
+
+    save_dir = save_final_model(model_manager, base_dir="saved_manager_models")
+    run_config.save(save_dir)
+    model_config.save(save_dir)
