@@ -1,0 +1,23 @@
+{
+    "model_type": "ManagerModel",
+    "env_name": "FifteenPuzzleBatch",
+    "worker_model_path": "saved_models/2026-08-17_20-38-29/model_final.pt",
+    "epochs": 10000,
+    "batch_size": 8192,
+    "lr": 0.0001,
+    "entropy_coeff": 0.01,
+    "gamma": 0.99,
+    "max_grad_norm": 1.0,
+    "min_scramble_length": 5,
+    "max_scramble_length": 100,
+    "curriculum_epochs": 200,
+    "hybrid": false,
+    "hybrid_steps": null,
+    "worker_max_steps": 50,
+    "worker_batch_size": 4096,
+    "worker_max_expansions": 1,
+    "worker_weight": 1.0,
+    "failure_penalty": -5.0,
+    "completion_bonus": 20.0,
+    "group_size": 8
+}
