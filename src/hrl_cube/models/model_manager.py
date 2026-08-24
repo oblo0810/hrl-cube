@@ -17,6 +17,10 @@ class ManagerModelConfig:
     hidden_dim: int = 1024
     num_resnet_blocks: int = 3
     is_hybrid: bool = False
+    # Hide the puzzle state from the manager, leaving only the mask of solved
+    # pieces. The policy can then learn a fixed piece ordering but nothing
+    # state-dependent. Saved with the checkpoint so inference stays consistent.
+    blind: bool = False
 
     def save(self, save_dir: str):
         config_path = os.path.join(save_dir, "manager_model_config.json")
@@ -43,6 +47,11 @@ class ManagerModel(nn.Module):
 
     The caller is responsible for masking already-solved pieces to ``-inf``
     and constructing a ``Categorical`` distribution from the logits.
+
+    A ``blind`` model drops the state from its input entirely, so its logits
+    depend only on which pieces are already solved. The state weights are not
+    allocated at all, which also means a blind checkpoint cannot be loaded into
+    a sighted model or vice versa.
     """
 
     def __init__(
@@ -52,18 +61,21 @@ class ManagerModel(nn.Module):
         mask_dim: int = 8,  # output dim (one logit per piece)
         hidden_dim: int = 1024,
         num_resnet_blocks: int = 3,
+        blind: bool = False,
     ):
         super().__init__()
         self.one_hot_depth = one_hot_depth
         self.state_dim = state_dim
         self.mask_dim = mask_dim
+        self.blind = blind
 
-        in_features = (
-            self.state_dim * self.one_hot_depth
-            if self.one_hot_depth > 0
-            else self.state_dim
-        )
-        in_features += self.mask_dim  # Account for concatenating current_mask
+        in_features = self.mask_dim  # current_mask is always part of the input
+        if not blind:
+            in_features += (
+                self.state_dim * self.one_hot_depth
+                if self.one_hot_depth > 0
+                else self.state_dim
+            )
 
         self.input_layer = nn.Sequential(nn.Linear(in_features, hidden_dim), nn.ReLU())
 
@@ -74,14 +86,20 @@ class ManagerModel(nn.Module):
         self.output_layer = nn.Linear(hidden_dim, mask_dim)
 
     def forward(self, state: torch.Tensor, current_mask: torch.Tensor):
-        """Returns raw logits ``[batch, 8]`` — one score per piece."""
-        if self.one_hot_depth > 0:
+        """Returns raw logits ``[batch, 8]`` — one score per piece.
+
+        ``state`` is accepted but ignored when the model is blind, so every
+        caller works unchanged either way.
+        """
+        if self.blind:
+            x = current_mask
+        elif self.one_hot_depth > 0:
             state_processed = F.one_hot(state.long(), self.one_hot_depth).float()
             state_processed = torch.flatten(state_processed, start_dim=1)
+            x = torch.cat([state_processed, current_mask], dim=1)
         else:
-            state_processed = state.float()
+            x = torch.cat([state.float(), current_mask], dim=1)
 
-        x = torch.cat([state_processed, current_mask], dim=1)
         x = self.input_layer(x)
 
         for block in self.res_blocks:

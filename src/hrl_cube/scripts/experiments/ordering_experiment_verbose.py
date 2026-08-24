@@ -20,7 +20,7 @@ from tqdm import tqdm
 
 from hrl_cube.environments import make_env
 from hrl_cube.agents import WorkerAgent
-from hrl_cube.scripts.utils import load_model
+from hrl_cube.scripts.utils import blind_ordering, load_manager_model, load_model
 
 
 def actions_to_notation(action_ids: list[int], move_names: tuple[str, ...]) -> str:
@@ -111,6 +111,7 @@ def run_experiment(
     scramble_length: int = 8,
     max_expansions: int = 500,
     exhaustive: bool = False,
+    manager_path: str | None = None,
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}\n")
@@ -128,6 +129,18 @@ def run_experiment(
     )
 
     move_names = env.move_names
+
+    # A blind manager plays one ordering everywhere, so it can be shown move by
+    # move next to the best and worst the sample found.
+    manager_ordering: tuple[int, ...] | None = None
+    if manager_path:
+        manager = load_manager_model(manager_path, device)
+        if not manager.blind:
+            raise ValueError(
+                "only a blind manager has a single ordering to print here; a "
+                "sighted one picks per puzzle -- use hrl_cube.scripts.solve"
+            )
+        manager_ordering = tuple(blind_ordering(manager, num_pieces, device))
 
     # --- Scramble one cube and capture the exact moves ---
     env.reset()
@@ -204,6 +217,20 @@ def run_experiment(
     print_solution("SHORTEST SOLUTION", best, move_names)
     print_solution("LONGEST SOLUTION", worst, move_names)
 
+    if manager_ordering is not None:
+        mgr = evaluate_ordering_verbose(worker, scramble_state, manager_ordering)
+        if not mgr["success"]:
+            print(f"\n  Blind manager ordering {list(manager_ordering)} FAILED on this puzzle.")
+        else:
+            cheaper = sum(1 for m in moves_list if m < mgr["total_moves"])
+            tied = sum(1 for m in moves_list if m == mgr["total_moves"])
+            pct = ((cheaper + 0.5 * tied) / len(moves_list)) * 100
+            print_solution("BLIND MANAGER SOLUTION", mgr, move_names)
+            print(
+                f"  Rank against the sample: {cheaper} cheaper, {tied} tied, "
+                f"{len(moves_list) - cheaper - tied} costlier (percentile {pct:.1f})"
+            )
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
@@ -238,6 +265,12 @@ if __name__ == "__main__":
         action="store_true",
         help="Test all 40,320 orderings (slow but complete)",
     )
+    parser.add_argument(
+        "--manager-model",
+        type=str,
+        default=None,
+        help="Blind manager checkpoint; prints its ordering's solution and rank",
+    )
     args = parser.parse_args()
 
     run_experiment(
@@ -247,4 +280,5 @@ if __name__ == "__main__":
         scramble_length=args.scramble_length,
         max_expansions=args.max_expansions,
         exhaustive=args.exhaustive,
+        manager_path=args.manager_model,
     )

@@ -90,6 +90,7 @@ def build_env_and_agents(
         mask_dim=model_config.mask_dim,
         hidden_dim=model_config.hidden_dim,
         num_resnet_blocks=model_config.num_resnet_blocks,
+        blind=model_config.blind,
     ).to(device)
 
     worker_agent = WorkerAgent(
@@ -306,7 +307,7 @@ def train_heuristic_hrl(
 
 CUBE2_RUN_CONFIG = RunConfig(
     env_name="Cube2x2Batch",
-    worker_model_path="pretrained_cube2_worker_models/2026-06-19_20-16-19/model_final.pt",
+    worker_model_path="pretrained_models/cube2_worker/2026-06-19_20-16-19/model_final.pt",
     epochs=10_000,
     batch_size=2048,
     min_scramble_length=1,
@@ -326,7 +327,7 @@ CUBE2_MANAGER_MODEL_CONFIG = ManagerModelConfig(
 
 PANCAKE_PUZZLE_RUN_CONFIG = RunConfig(
     env_name="PancakePuzzleBatch",
-    worker_model_path="pretrained_pancake_worker_models/2026-07-24_17-54-07/model_final.pt",
+    worker_model_path="pretrained_models/pancake_worker/2026-07-24_17-54-07/model_final.pt",
     epochs=5_000,
     batch_size=8192,
     min_scramble_length=1,
@@ -349,7 +350,7 @@ PANCAKE_PUZZLE_MANAGER_MODEL_CONFIG = ManagerModelConfig(
 # 15-puzzle worker rollout is the most expensive of the three.
 FIFTEEN_PUZZLE_RUN_CONFIG = RunConfig(
     env_name="FifteenPuzzleBatch",
-    worker_model_path="pretrained_models/fifteen_worker_models/2026-08-17_20-38-29/model_final.pt",
+    worker_model_path="pretrained_models/fifteen_worker/2026-08-17_20-38-29/model_final.pt",
     epochs=1_000,
     batch_size=1028,
     min_scramble_length=5,

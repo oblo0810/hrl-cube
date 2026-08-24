@@ -17,6 +17,7 @@ import torch
 from tqdm import tqdm
 
 from hrl_cube.scripts.solve import Solver
+from hrl_cube.scripts.utils import blind_ordering
 
 
 @dataclass
@@ -91,7 +92,12 @@ def shannon_bits(values: list[int]) -> float:
     return float(-(probs * np.log2(probs)).sum()) + 0.0
 
 
-def report(records: list[OrderingRecord], num_pieces: int, solved_only: bool) -> None:
+def report(
+    records: list[OrderingRecord],
+    num_pieces: int,
+    solved_only: bool,
+    fixed_ordering: list[int] | None = None,
+) -> None:
     num_puzzles = len(records)
     solved = [r for r in records if r.success]
 
@@ -104,6 +110,18 @@ def report(records: list[OrderingRecord], num_pieces: int, solved_only: bool) ->
     if solved:
         avg_moves = sum(r.total_moves for r in solved) / len(solved)
         print(f"Avg moves (solved): {avg_moves:.1f}")
+
+    if fixed_ordering is not None:
+        # Everything below this point measures variation across puzzles, and a
+        # blind manager has none available to it -- it never sees the state, so
+        # one ordering is all it can express. Reporting "0 bits of entropy, 100%
+        # agreement" here would read as a collapse it chose, rather than the
+        # shape of the model. Ask ``compare_orderings`` whether the ordering is
+        # any good; that is the only open question left for a blind manager.
+        print("\nManager is BLIND -- the state never reaches it, so its ordering")
+        print("is fixed by construction and the consistency analysis is vacuous.")
+        print(f"\nFixed ordering: {fixed_ordering}")
+        return
 
     if not solved:
         print("\nNo puzzle was solved -- no complete ordering to analyse.")
@@ -207,8 +225,14 @@ def run(
     solver = Solver(worker_path, manager_path, device, env_name=env_name)
     solver.worker.max_expansions = max_expansions
 
+    fixed = (
+        blind_ordering(solver.manager_net, solver.env.mask_dim, device)
+        if solver.manager_net.blind
+        else None
+    )
+
     records = collect_orderings(solver, num_puzzles, scramble_length, seed=seed)
-    report(records, solver.env.mask_dim, solved_only)
+    report(records, solver.env.mask_dim, solved_only, fixed_ordering=fixed)
 
     if save_json:
         with open(save_json, "w") as f:

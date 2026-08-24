@@ -11,6 +11,7 @@ Usage:
     python -m hrl_cube.scripts.ordering_experiment --model path/to/model.pt
     python -m hrl_cube.scripts.ordering_experiment --model path/to/model.pt --num-cubes 50 --num-orderings 1000
     python -m hrl_cube.scripts.ordering_experiment --model path/to/model.pt --exhaustive  # all 40320 orderings
+    python -m hrl_cube.scripts.ordering_experiment --model worker.pt --manager-model blind_manager.pt  # rank a blind manager
 """
 
 import argparse
@@ -23,7 +24,7 @@ from tqdm import tqdm
 
 from hrl_cube.environments import make_env
 from hrl_cube.agents import WorkerAgent
-from hrl_cube.scripts.utils import load_model
+from hrl_cube.scripts.utils import blind_ordering, load_manager_model, load_model
 
 
 def evaluate_ordering(
@@ -76,6 +77,7 @@ def run_experiment(
     max_scramble: int = 8,
     max_expansions: int = 500,
     exhaustive: bool = False,
+    manager_path: str | None = None,
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}")
@@ -93,6 +95,22 @@ def run_experiment(
         weight=1.0,
         batch_size=100,
     )
+
+    # A blind manager commits to one ordering for every puzzle, which is exactly
+    # what this experiment samples a population of. So it can be dropped into
+    # that population and ranked -- the question "is the ordering it learned any
+    # good" becomes a percentile against orderings drawn at random.
+    manager_ordering: tuple[int, ...] | None = None
+    if manager_path:
+        manager = load_manager_model(manager_path, device)
+        if not manager.blind:
+            raise ValueError(
+                "this experiment ranks one fixed ordering against a sample, but a "
+                "sighted manager picks a different ordering per puzzle. Use "
+                "hrl_cube.scripts.compare_orderings for a sighted manager."
+            )
+        manager_ordering = tuple(blind_ordering(manager, num_pieces, device))
+        print(f"Blind manager ordering: {list(manager_ordering)}")
 
     # --- Generate scrambled cubes ---
     env.scramble(max_len=max_scramble)
@@ -156,6 +174,8 @@ def run_experiment(
     all_ranges: list[int] = []
     all_stds: list[float] = []
     all_means: list[float] = []
+    manager_percentiles: list[float] = []
+    manager_failures = 0
 
     for cube_idx, cube_results in enumerate(results_per_cube):
         successful = [r for r in cube_results if r["success"]]
@@ -193,6 +213,27 @@ def run_experiment(
             f"(per step: {worst['step_moves']})"
         )
 
+        if manager_ordering is not None:
+            ok, mgr_moves, _ = evaluate_ordering(worker, all_states[cube_idx], manager_ordering)
+            if not ok:
+                manager_failures += 1
+                print("  Manager ordering: FAILED on this puzzle")
+            else:
+                # Midrank percentile against the sampled orderings that also
+                # succeeded. Ties count half, so an ordering that matches every
+                # sample lands at 50 rather than being credited with beating
+                # them -- on a near-solved puzzle every ordering costs 0 moves,
+                # and that is a tie, not a win.
+                cheaper = sum(1 for m in moves if m < mgr_moves)
+                tied = sum(1 for m in moves if m == mgr_moves)
+                pct = ((cheaper + 0.5 * tied) / len(moves)) * 100
+                manager_percentiles.append(pct)
+                print(
+                    f"  Manager ordering: {mgr_moves} moves — {cheaper} cheaper, "
+                    f"{tied} tied, {len(moves) - cheaper - tied} costlier "
+                    f"(percentile {pct:.1f}; 50 = indistinguishable from random)"
+                )
+
     # --- Summary ---
     print("\n" + "=" * 70)
     print("  OVERALL ANALYSIS")
@@ -210,6 +251,29 @@ def run_experiment(
     print(f"  Average total moves per ordering:  {avg_mean:.1f}")
     print(f"  Average range  (max − min):        {avg_range:.1f}")
     print(f"  Average std of total moves:        {avg_std:.1f}")
+
+    if manager_ordering is not None:
+        print(f"\n  Blind manager ordering:            {list(manager_ordering)}")
+        if manager_percentiles:
+            mean_pct = statistics.mean(manager_percentiles)
+            print(f"  Its mean percentile (0 = best):    {mean_pct:.1f}")
+            print(
+                f"  Puzzles it failed outright:        {manager_failures}/"
+                f"{len(manager_percentiles) + manager_failures}"
+            )
+            verdict = (
+                "better than a random ordering" if mean_pct < 40
+                else "no better than picking at random" if mean_pct < 60
+                else "WORSE than a random ordering"
+            )
+            print(f"  -> on the puzzles it solved, the learned ordering is {verdict}.")
+            if manager_failures:
+                print(
+                    "     Read that alongside the failures above: an ordering that "
+                    "gives up\n     on hard puzzles is only being scored on the easy ones."
+                )
+        else:
+            print("  It failed on every puzzle -- no percentile to report.")
 
     print("\n  " + "-" * 50)
 
@@ -278,6 +342,12 @@ if __name__ == "__main__":
         action="store_true",
         help="Test all 40,320 orderings per cube (slow but complete)",
     )
+    parser.add_argument(
+        "--manager-model",
+        type=str,
+        default=None,
+        help="Blind manager checkpoint; ranks its fixed ordering against the sample",
+    )
     args = parser.parse_args()
 
     run_experiment(
@@ -288,4 +358,5 @@ if __name__ == "__main__":
         max_scramble=args.max_scramble,
         max_expansions=args.max_expansions,
         exhaustive=args.exhaustive,
+        manager_path=args.manager_model,
     )

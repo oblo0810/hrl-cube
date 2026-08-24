@@ -6,6 +6,7 @@ from tqdm import tqdm
 
 from hrl_cube.agents import WorkerAgent
 from hrl_cube.scripts.solve import Solver
+from hrl_cube.scripts.utils import blind_ordering
 
 
 def evaluate_ordering(
@@ -63,6 +64,13 @@ def run_evaluation(
     worker = solver.worker
     worker.max_expansions = 10_000
     env = solver.env
+
+    # Without this line a blind manager's results read exactly like a sighted
+    # one's, and the [MANAGER] row below would look state-conditional when it
+    # is really a single fixed schedule replayed on every puzzle.
+    if solver.manager_net.blind:
+        print("Manager is BLIND -- one fixed ordering on every puzzle:")
+        print(f"  {blind_ordering(solver.manager_net, env.mask_dim, device)}\n")
 
     # Metrics
     stats = {

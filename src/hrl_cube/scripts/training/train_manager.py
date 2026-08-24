@@ -257,6 +257,7 @@ if __name__ == "__main__":
         mask_dim=manager_config.mask_dim,
         hidden_dim=manager_config.hidden_dim,
         num_resnet_blocks=manager_config.num_resnet_blocks,
+        blind=manager_config.blind,
     ).to(device)
     agent_manager = ManagerAgent(model=model_manager)
 

@@ -19,6 +19,7 @@ from tqdm import tqdm
 
 from hrl_cube.scripts.evaluate_manager import evaluate_ordering
 from hrl_cube.scripts.solve import Solver
+from hrl_cube.scripts.utils import blind_ordering
 
 
 def parse_ordering(spec: str, num_pieces: int) -> tuple[str, list[int]]:
@@ -151,7 +152,15 @@ def run(
 
     # --- Collapse check ----------------------------------------------------
     if collapse_check and manager_orderings:
-        _collapse_check(solver, states, moves["manager"], manager_orderings, num_puzzles)
+        if solver.manager_net.blind:
+            # Replaying the modal ordering would re-solve every puzzle to prove
+            # something the architecture already guarantees, so skip the work.
+            print("\nCollapse check skipped -- a blind manager has no state to vary on.")
+            print(f"  fixed ordering: {blind_ordering(solver.manager_net, num_pieces, device)}")
+        else:
+            _collapse_check(
+                solver, states, moves["manager"], manager_orderings, num_puzzles
+            )
 
 
 def _collapse_check(

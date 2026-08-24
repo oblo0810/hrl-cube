@@ -5,7 +5,7 @@ from hrl_cube.models.model import ResNetModel
 from datetime import datetime
 import json
 from hrl_cube.models.model import ModelConfig
-from hrl_cube.models.model_manager import ManagerModel, ManagerModelConfig
+from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, ManagerModelConfig
 from hrl_cube.environments import Environment, make_env
 
 
@@ -68,10 +68,41 @@ def load_manager_model(model_path: str, device: torch.device) -> ManagerModel:
         mask_dim=config.mask_dim,
         hidden_dim=config.hidden_dim,
         num_resnet_blocks=config.num_resnet_blocks,
+        blind=config.blind,
     ).to(device)
     model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True))
     model.eval()
     return model
+
+
+def blind_ordering(
+    model: ManagerModel, mask_dim: int, device: torch.device
+) -> list[int]:
+    """The one piece ordering a blind manager follows on every puzzle.
+
+    A blind manager ignores the state, so its greedy choice depends only on the
+    mask of pieces already placed. The whole schedule can therefore be read off
+    up front, without scrambling anything or running a single worker search.
+
+    It walks through ``ManagerAgent.select_subgoal``, the same call ``Solver``
+    makes, so the returned ordering is what the solver will actually do.
+    """
+    if not model.blind:
+        raise ValueError(
+            "a sighted manager's ordering depends on the puzzle it is looking at; "
+            "roll it out with Solver.solve instead of reading it off here"
+        )
+
+    agent = ManagerAgent(model=model)
+    mask = torch.zeros(1, mask_dim, device=device)
+    state = torch.zeros(1, model.state_dim, device=device)
+
+    ordering = []
+    for _ in range(mask_dim):
+        next_mask = agent.select_subgoal(state, mask)
+        ordering.append(int((next_mask - mask).argmax()))
+        mask = next_mask
+    return ordering
 
 
 def load_env_from_config(model_path: str, batch_size: int, device: torch.device) -> Environment:

@@ -13,6 +13,14 @@ cancels in the subtraction, leaving only what the ordering contributed.
 
 The trade is coverage: an epoch sees ``batch_size / group_size`` distinct puzzles
 instead of ``batch_size``, for the same compute.
+
+Pass ``--blind`` to hide the puzzle state from the manager (see
+``ManagerModelConfig.blind``). It then has nothing to condition on but the mask of
+already-solved pieces, so the best it can do is a single fixed ordering -- which
+makes it the natural baseline for asking whether state-dependent ordering helps at
+all. RLOO matters more in that setting, not less: groupmates share a scramble and
+differ only by sampling noise, which is exactly the comparison the leave-one-out
+baseline is built on.
 """
 
 import argparse
@@ -81,9 +89,10 @@ def train_heuristic_hrl_rloo(
     max_steps = (h_steps + 1) if run_config.hybrid else env.mask_dim
 
     try:
+        variant = "Heuristic RLOO, blind" if model_config.blind else "Heuristic RLOO"
         pbar = tqdm(
             range(run_config.epochs),
-            desc=f"Training HRL Manager (Heuristic RLOO, {run_config.env_name}, {device})",
+            desc=f"Training HRL Manager ({variant}, {run_config.env_name}, {device})",
         )
         for epoch in pbar:
             if epoch < run_config.curriculum_epochs:
@@ -301,7 +310,7 @@ def train_heuristic_hrl_rloo(
 
 CUBE2_RUN_CONFIG = RunConfig(
     env_name="Cube2x2Batch",
-    worker_model_path="pretrained_cube2_worker_models/2026-06-19_20-16-19/model_final.pt",
+    worker_model_path="pretrained_models/cube2_worker/2026-06-19_20-16-19/model_final.pt",
     epochs=10_000,
     batch_size=2048,
     min_scramble_length=1,
@@ -322,7 +331,7 @@ CUBE2_MANAGER_MODEL_CONFIG = ManagerModelConfig(
 
 PANCAKE_PUZZLE_RUN_CONFIG = RunConfig(
     env_name="PancakePuzzleBatch",
-    worker_model_path="pretrained_pancake_worker_models/2026-07-24_17-54-07/model_final.pt",
+    worker_model_path="pretrained_models/pancake_worker/2026-07-24_17-54-07/model_final.pt",
     epochs=5_000,
     batch_size=8192,
     min_scramble_length=1,
@@ -347,7 +356,7 @@ PANCAKE_PUZZLE_MANAGER_MODEL_CONFIG = ManagerModelConfig(
 # so that group_size divides it.
 FIFTEEN_PUZZLE_RUN_CONFIG = RunConfig(
     env_name="FifteenPuzzleBatch",
-    worker_model_path="pretrained_models/fifteen_worker_models/2026-08-17_20-38-29/model_final.pt",
+    worker_model_path="pretrained_models/fifteen_worker/2026-08-17_20-38-29/model_final.pt",
     epochs=10_000,
     batch_size=8192,
     min_scramble_length=5,
@@ -367,6 +376,32 @@ FIFTEEN_PUZZLE_MANAGER_MODEL_CONFIG = ManagerModelConfig(
 )
 
 
+# Blind counterpart to the pair above: no state input, so a much smaller net is
+# enough to map "which pieces are solved" to a piece choice, and the entropy
+# bonus is raised because sampling noise is the only thing keeping RLOO's
+# groupmates from agreeing. See ``ManagerModelConfig.blind``.
+FIFTEEN_PUZZLE_BLIND_RUN_CONFIG = RunConfig(
+    env_name="FifteenPuzzleBatch",
+    worker_model_path="pretrained_models/fifteen_worker/2026-08-17_20-38-29/model_final.pt",
+    epochs=1_000,
+    batch_size=8192,
+    min_scramble_length=5,
+    max_scramble_length=100,
+    curriculum_epochs=200,
+    worker_max_steps=50,
+    group_size=8,
+    entropy_coeff=0.05,
+)
+
+FIFTEEN_PUZZLE_BLIND_MANAGER_MODEL_CONFIG = ManagerModelConfig(
+    env_name="FifteenPuzzleBatch",
+    mask_dim=16,
+    hidden_dim=256,
+    num_resnet_blocks=2,
+    blind=True,
+)
+
+
 CONFIGS = {
     "Cube2x2Batch": (CUBE2_RUN_CONFIG, CUBE2_MANAGER_MODEL_CONFIG),
     "PancakePuzzleBatch": (
@@ -376,6 +411,10 @@ CONFIGS = {
     "FifteenPuzzleBatch": (
         FIFTEEN_PUZZLE_RUN_CONFIG,
         FIFTEEN_PUZZLE_MANAGER_MODEL_CONFIG,
+    ),
+    "FifteenPuzzleBatchBlind": (
+        FIFTEEN_PUZZLE_BLIND_RUN_CONFIG,
+        FIFTEEN_PUZZLE_BLIND_MANAGER_MODEL_CONFIG,
     ),
 }
 
@@ -396,6 +435,11 @@ if __name__ == "__main__":
         default=None,
         help="Override the worker checkpoint set in the run config",
     )
+    parser.add_argument(
+        "--blind",
+        action="store_true",
+        help="Hide the puzzle state; the manager can only learn a fixed ordering",
+    )
     args = parser.parse_args()
 
     if args.env not in CONFIGS:
@@ -404,6 +448,9 @@ if __name__ == "__main__":
     run_config, model_config = CONFIGS[args.env]
     if args.model is not None:
         run_config.worker_model_path = args.model
+    # The flag can only force blindness on; a config that already asks for it
+    # (FifteenPuzzleBatchBlind) must not be silently turned sighted by its absence.
+    model_config.blind = model_config.blind or args.blind
 
     model_manager = train_heuristic_hrl_rloo(run_config, model_config)
 
