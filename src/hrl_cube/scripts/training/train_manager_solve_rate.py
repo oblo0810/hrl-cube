@@ -25,8 +25,14 @@ measurements on the 15-puzzle:
 Everything else -- lr, batch size, entropy coefficient, group size -- is what the
 sweep's best row used, which was the original configuration unchanged.
 
+The cube2 entry reuses that reward balance rather than re-deriving it: the
+argument for it is about the shape of the objective, not about the 15-puzzle.
+The one thing it does inherit untested is dropping the curriculum, since no
+equivalent sweep has been run on the cube.
+
 Usage:
     python -m hrl_cube.scripts.training.train_manager_solve_rate --env FifteenPuzzleBatchBlind
+    python -m hrl_cube.scripts.training.train_manager_solve_rate --env Cube2x2BatchBlind
 """
 
 import argparse
@@ -39,31 +45,50 @@ from hrl_cube.scripts.training.train_manager_heuristic_rloo import (
 )
 
 FIFTEEN_WORKER = "pretrained_models/fifteen_worker/2026-08-17_20-38-29/model_final.pt"
+CUBE2_WORKER = "pretrained_models/cube2_worker/2026-06-19_20-16-19/model_final.pt"
 
-# Shared reward/schedule settings; only the model config differs between the
-# blind and sighted entries below.
+# The parts of the objective that are not about a particular puzzle: finishing is
+# what is being optimised and moves only break ties between orderings that both
+# finish. See the module docstring for the measurements behind these.
 _SOLVE_RATE = dict(
-    env_name="FifteenPuzzleBatch",
-    worker_model_path=FIFTEEN_WORKER,
-    epochs=400,
+    epochs=10_000,
     batch_size=8192,
     lr=1e-4,
     entropy_coeff=0.05,
     group_size=8,
     # Train at the length you care about rather than ramping up to it.
-    min_scramble_length=100,
-    max_scramble_length=100,
     curriculum_epochs=0,
-    worker_max_steps=50,
-    # Finishing is the objective; moves only break ties between orderings that
-    # both finish. See the module docstring for the measurements behind these.
     move_cost_coeff=0.1,
     failure_penalty=-20.0,
     completion_bonus=20.0,
     gamma=1.0,
 )
 
-FIFTEEN_BLIND_RUN_CONFIG = RunConfig(**_SOLVE_RATE)
+# Per-puzzle: which worker to hand subgoals to, how hard the puzzles are and how
+# long a single subgoal is allowed to take.
+_FIFTEEN = dict(
+    **_SOLVE_RATE,
+    env_name="FifteenPuzzleBatch",
+    worker_model_path=FIFTEEN_WORKER,
+    min_scramble_length=100,
+    max_scramble_length=100,
+    worker_max_steps=50,
+)
+
+# 20 random quarter turns is past the 2x2's diameter, so the states are uniform
+# and there is nothing further to ramp to; it is also what the existing cube2
+# runs use, which keeps the numbers comparable. A whole solution fits in ~14
+# moves, so 20 per subgoal is already slack.
+_CUBE2 = dict(
+    **_SOLVE_RATE,
+    env_name="Cube2x2Batch",
+    worker_model_path=CUBE2_WORKER,
+    min_scramble_length=20,
+    max_scramble_length=20,
+    worker_max_steps=20,
+)
+
+FIFTEEN_BLIND_RUN_CONFIG = RunConfig(**_FIFTEEN)
 
 FIFTEEN_BLIND_MANAGER_MODEL_CONFIG = ManagerModelConfig(
     env_name="FifteenPuzzleBatch",
@@ -73,7 +98,7 @@ FIFTEEN_BLIND_MANAGER_MODEL_CONFIG = ManagerModelConfig(
     blind=True,
 )
 
-FIFTEEN_RUN_CONFIG = RunConfig(**_SOLVE_RATE)
+FIFTEEN_RUN_CONFIG = RunConfig(**_FIFTEEN)
 
 FIFTEEN_MANAGER_MODEL_CONFIG = ManagerModelConfig(
     env_name="FifteenPuzzleBatch",
@@ -84,6 +109,20 @@ FIFTEEN_MANAGER_MODEL_CONFIG = ManagerModelConfig(
     num_resnet_blocks=3,
 )
 
+CUBE2_BLIND_RUN_CONFIG = RunConfig(**_CUBE2)
+
+# Half the pieces of the 15-puzzle and a far smaller space of orderings: 8! is
+# 40320 against 16!, and blindness leaves only the 8-bit mask as input. 1024x3
+# would be spending most of its capacity on a mapping that a fraction of it
+# represents exactly.
+CUBE2_BLIND_MANAGER_MODEL_CONFIG = ManagerModelConfig(
+    env_name="Cube2x2Batch",
+    mask_dim=8,
+    hidden_dim=128,
+    num_resnet_blocks=1,
+    blind=True,
+)
+
 
 CONFIGS = {
     "FifteenPuzzleBatchBlind": (
@@ -91,6 +130,10 @@ CONFIGS = {
         FIFTEEN_BLIND_MANAGER_MODEL_CONFIG,
     ),
     "FifteenPuzzleBatch": (FIFTEEN_RUN_CONFIG, FIFTEEN_MANAGER_MODEL_CONFIG),
+    "Cube2x2BatchBlind": (
+        CUBE2_BLIND_RUN_CONFIG,
+        CUBE2_BLIND_MANAGER_MODEL_CONFIG,
+    ),
 }
 
 
