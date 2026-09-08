@@ -6,6 +6,9 @@ Every agent subclasses ``SearchAgent`` and returns a ``SearchResult`` from
 modules free of circular imports; external code can use this package directly::
 
     from hrl_cube.agents import SearchResult, WorkerAgent
+
+Guidance is supplied separately, as a ``MaskedHeuristic`` from
+``hrl_cube.heuristics``, so search strategy and heuristic vary independently.
 """
 
 from .base import SearchAgent, SearchResult

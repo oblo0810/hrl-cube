@@ -1,26 +1,27 @@
-"""WorkerAgent -- Batch Weighted A* Search (BWAS) from DeepCubeA."""
+"""WorkerAgent -- BWAS guided by a learned value network."""
 
 from __future__ import annotations
 
-import heapq
-import itertools
-
-import torch
-
-from hrl_cube.agents.base import SearchAgent, SearchResult
+from hrl_cube.agents.base import SearchAgent
 from hrl_cube.environments.environment import Environment
+from hrl_cube.heuristics.base import MaskedHeuristic
+from hrl_cube.heuristics.learned import LearnedHeuristic
 from hrl_cube.models.model import ResNetModel
 
 
 class WorkerAgent(SearchAgent):
-    """Performs Batch Weighted A* Search (BWAS) towards a piece-mask subgoal.
+    """Batch Weighted A* Search (BWAS) guided by the trained worker network.
 
-    Uses a trained value network as the heuristic and delegates all cube
-    mechanics (move expansion, goal checking) to a ``Cube2x2Batch`` instance.
+    The search itself lives in ``SearchAgent``; this class only says which
+    heuristic to search with. Passing ``heuristic_model`` wraps it in a
+    ``LearnedHeuristic``, which is the historical behaviour; passing
+    ``heuristic`` instead lets any other ``MaskedHeuristic`` -- a pattern
+    database, a composite -- drive the same search.
 
     Args:
         heuristic_model: Trained value network (``ResNetModel``).
-        env: ``Cube2x2Batch`` used for move permutations and goal checking.
+        env: Environment used for move permutations and goal checking.
+        heuristic: Alternative to ``heuristic_model``; exactly one is required.
         max_expansions: Budget per search before declaring failure.
         weight: Heuristic weight (``w >= 1``). ``w = 1`` is standard A*.
         batch_size: Number of open-list nodes to expand per iteration of BWAS.
@@ -28,229 +29,32 @@ class WorkerAgent(SearchAgent):
 
     def __init__(
         self,
-        heuristic_model: ResNetModel,
-        env: Environment,
+        heuristic_model: ResNetModel | None = None,
+        env: Environment | None = None,
         *,
+        heuristic: MaskedHeuristic | None = None,
         max_expansions: int = 1_000,
         weight: float = 1.0,
         batch_size: int = 100,
     ) -> None:
-        super().__init__(env, max_expansions=max_expansions, batch_size=batch_size)
-        self.model = heuristic_model
-        self.weight = weight
-
-    # -- public API ---------------------------------------------------------
-
-    def search(
-        self,
-        state: torch.Tensor,
-        piece_mask: torch.Tensor,
-        *,
-        track_path: bool = False,
-    ) -> SearchResult:
-        """Run BWAS for a single state towards a piece-mask subgoal.
-
-        Args:
-            state: ``[24]`` integer tensor – the scrambled cube state.
-            piece_mask: ``[8]`` bool/int tensor – which pieces must be solved.
-            track_path: If ``True``, reconstruct and return the move sequence.
-
-        Returns:
-            A ``SearchResult`` with solved flag, move count, expansions,
-            and optionally the solved state and move path.
-        """
-        state = state.to(self.device)
-        piece_mask = piece_mask.to(self.device)
-
-        # Check if already solved
-        if self.env.check_if_solved(state.unsqueeze(0), piece_mask).item():
-            return SearchResult(
-                solved=True,
-                num_moves=0,
-                num_expansions=0,
-                solved_state=state.clone(),
-                move_path=[],
+        if env is None:
+            raise ValueError("WorkerAgent requires an env")
+        if (heuristic_model is None) == (heuristic is None):
+            raise ValueError(
+                "pass exactly one of heuristic_model or heuristic to WorkerAgent"
             )
+        if heuristic is None:
+            heuristic = LearnedHeuristic(heuristic_model, env)
 
-        # Open list: (f, tiebreaker, g, state_tuple, state_tensor)
-        counter = itertools.count()
-        open_list: list[tuple[float, int, int, tuple[int, ...], torch.Tensor]] = []
-        closed: set[tuple[int, ...]] = set()
-
-        h0 = self._heuristic(state.unsqueeze(0), piece_mask).item()
-        state_key = tuple(state.tolist())
-        heapq.heappush(
-            open_list, (h0 * self.weight, next(counter), 0, state_key, state)
+        super().__init__(
+            env,
+            heuristic=heuristic,
+            max_expansions=max_expansions,
+            weight=weight,
+            batch_size=batch_size,
         )
 
-        expansions = 0
-
-        # Parent pointers for path reconstruction: child_key -> (parent_key, action_id)
-        came_from: dict[tuple[int, ...], tuple[tuple[int, ...], int]] | None = (
-            {} if track_path else None
-        )
-
-        while open_list and expansions < self.max_expansions:
-            # --- Pop a batch of nodes from the open list ---
-            batch_nodes: list[
-                tuple[float, int, int, tuple[int, ...], torch.Tensor]
-            ] = []
-            while open_list and len(batch_nodes) < self.batch_size:
-                node = heapq.heappop(open_list)
-                if node[3] in closed:
-                    continue
-                batch_nodes.append(node)
-
-            if not batch_nodes:
-                break
-
-            # Mark as closed
-            for node in batch_nodes:
-                closed.add(node[3])
-            expansions += len(batch_nodes)
-
-            # --- Expand all nodes in parallel ---
-            parent_states = torch.stack([n[4] for n in batch_nodes])  # [B, 24]
-            parent_gs = [n[2] for n in batch_nodes]
-            children = self._expand(parent_states)  # [B, 12, 24]
-
-            # --- Goal check (batched) ---
-            flat_children = children.reshape(-1, self.env.state_dim)  # [B*num_actions, state_dim]
-            solved_flat = self.env.check_if_solved(flat_children, piece_mask)
-            solved_matrix = solved_flat.view(len(batch_nodes), self.num_actions)
-
-            for i, node in enumerate(batch_nodes):
-                if solved_matrix[i].any().item():
-                    solved_action = solved_matrix[i].nonzero(as_tuple=True)[0][0].item()
-                    goal_state = children[i, solved_action]
-                    path = (
-                        self._reconstruct_path(
-                            came_from, batch_nodes[i][3], solved_action
-                        )
-                        if track_path
-                        else None
-                    )
-                    return SearchResult(
-                        solved=True,
-                        num_moves=parent_gs[i] + 1,
-                        num_expansions=expansions,
-                        solved_state=goal_state,
-                        move_path=path,
-                    )
-
-            # --- Filter unseen children and compute heuristics ---
-            new_children: list[torch.Tensor] = []
-            new_meta: list[tuple[int, tuple[int, ...]]] = []  # (parent_g, key)
-
-            for i in range(len(batch_nodes)):
-                g = parent_gs[i] + 1
-                for a in range(self.num_actions):
-                    child = children[i, a]
-                    key = tuple(child.tolist())
-                    if key not in closed:
-                        new_children.append(child)
-                        new_meta.append((g, key))
-                        if came_from is not None and key not in came_from:
-                            came_from[key] = (batch_nodes[i][3], a)
-
-            if not new_children:
-                continue
-
-            child_states = torch.stack(new_children)  # [N, 24]
-            h_values = self._heuristic(child_states, piece_mask)  # [N]
-
-            for idx, (g, key) in enumerate(new_meta):
-                f = g + self.weight * h_values[idx].item()
-                heapq.heappush(
-                    open_list,
-                    (f, next(counter), g, key, new_children[idx]),
-                )
-
-        return SearchResult(solved=False, num_moves=-1, num_expansions=expansions)
-
-    @torch.no_grad()
-    def greedy_solve_batch(
-        self,
-        states: torch.Tensor,
-        piece_masks: torch.Tensor,
-        max_steps: int = 15,
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        """Runs a fully vectorized, purely greedy search on the GPU.
-
-        This entirely bypasses A* search and the Python GIL. It evaluates all 12 moves
-        for all B cubes in parallel, picks the best one according to the heuristic,
-        and updates the state.
-        """
-        b = states.shape[0]
-        current_states = states.clone()
-        move_counts = torch.zeros(b, dtype=torch.long, device=self.device)
-
-        # Initial check
-        solved_flags = self.env.check_if_solved(current_states, piece_masks)
-
-        active_mask = ~solved_flags
-
-        for step in range(max_steps):
-            if not active_mask.any():
-                break
-
-            active_indices = active_mask.nonzero(as_tuple=True)[0]
-            active_states = current_states[active_indices]
-            active_piece_masks = piece_masks[active_indices]
-
-            # Expand all actions for active states -> [active_B, num_actions, state_dim]
-            children = self._expand(active_states)
-            flat_children = children.reshape(-1, self.env.state_dim)
-
-            # Evaluate heuristic for all children
-            expanded_masks = (
-                active_piece_masks.unsqueeze(1).expand(-1, self.num_actions, -1).reshape(-1, self.env.mask_dim)
-            )
-            costs = self._heuristic(flat_children, expanded_masks).view(
-                len(active_indices), self.num_actions
-            )
-
-            # Rule out no-op children. Environments with position-dependent move
-            # legality (the 15-puzzle, where the blank cannot leave the board) pad
-            # their expansion with children identical to the parent so the action
-            # dimension stays fixed. Since this argmin is deterministic, selecting
-            # one re-derives the same state and the same costs on the next
-            # iteration, trapping the episode for every remaining step. The cube
-            # and pancake moves all change the state, so this masks nothing there.
-            is_noop = (children == active_states.unsqueeze(1)).all(dim=-1)
-            costs = costs.masked_fill(is_noop, float("inf"))
-
-            # Pick best move (lowest cost)
-            _, best_actions = torch.min(costs, dim=1)
-
-            # Transition to best state
-            next_states = children[torch.arange(len(active_indices)), best_actions]
-
-            current_states[active_indices] = next_states
-            move_counts[active_indices] += 1
-
-            # Check if solved
-            newly_solved = self.env.check_if_solved(next_states, active_piece_masks)
-
-            # Update tracking tensors
-            solved_flags[active_indices[newly_solved]] = True
-            active_mask[active_indices[newly_solved]] = False
-
-        # Mark failures
-        move_counts[active_mask] = -1
-
-        # Return states (it will return the partially solved states for failed ones too, which is fine)
-        return move_counts, solved_flags, current_states
-
-    # -- internals ----------------------------------------------------------
-
-    @torch.no_grad()
-    def _heuristic(
-        self,
-        states: torch.Tensor,
-        piece_mask: torch.Tensor,
-    ) -> torch.Tensor:
-        """Evaluate the value network on masked states. Returns ``[N]``."""
-        masked = self.env.get_masked_states(states, piece_mask)
-        self.model.eval()
-        return self.model(masked).squeeze(-1)
+    @property
+    def model(self) -> ResNetModel | None:
+        """The wrapped value network, or ``None`` for a non-learned heuristic."""
+        return getattr(self.heuristic, "model", None)
