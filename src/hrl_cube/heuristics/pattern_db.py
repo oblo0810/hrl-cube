@@ -32,8 +32,7 @@ from hrl_cube.environments.cube2 import Cube2x2Batch, get_sticker_mask_from_piec
 # On the 2x2 that ambiguity happens to be unreachable -- each slot owns a
 # disjoint triple of sticker positions and no corner carries three white
 # stickers, so simply zeroing hidden stickers is already injective there. It is
-# not on the other environments, where piece id 0 is an ordinary maskable value,
-# so the sentinel is what lets this key function move to them unchanged.
+# not on the other environments, where piece id 0 is an ordinary maskable value, so the sentinel is what lets this key function move to them unchanged.
 HIDDEN = 99
 
 
@@ -81,9 +80,39 @@ def abstract_keys(states: torch.Tensor, piece_masks: torch.Tensor) -> list[bytes
     return [row.tobytes() for row in packed]
 
 
+class PDB:
+    def __init__(self) -> None:
+        self.database = {}
+
+    def add(
+        self,
+        states: torch.Tensor,
+        piece_masks: torch.Tensor,
+        values: torch.Tensor,
+    ):
+        values_list = values.tolist()
+        keys = abstract_keys(states=states, piece_masks=piece_masks)
+        for i, key in enumerate(keys):
+            self.database[key] = values_list[i]
+
+    def get(
+        self,
+        states: torch.Tensor,
+        piece_masks: torch.Tensor,
+    ) -> torch.Tensor:
+        output = torch.Tensor(states.shape[0])
+        keys = abstract_keys(states=states, piece_masks=piece_masks)
+        for i, key in enumerate(keys):
+            output[i] = self.database[key]
+        return output
+
+
 if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    e = Cube2x2Batch(1, device=device)
-    mask = torch.tensor([[1, 0, 0, 0, 0, 0, 0, 0]])
+    e = Cube2x2Batch(2, device=device)
+    pdb = PDB()
+    mask = torch.tensor([[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0]])
     print(masked_state(e.state, mask))
     print(abstract_keys(e.state, mask))
+    pdb.add(states=e.state, piece_masks=mask, values=torch.ones(e.state.shape[0]))
+    print(pdb.database)
