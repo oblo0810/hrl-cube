@@ -23,6 +23,7 @@ from __future__ import annotations
 from collections import defaultdict
 
 import torch
+from tqdm import tqdm
 
 from hrl_cube.environments import make_env
 from hrl_cube.environments.cube2 import Cube2x2Batch, get_sticker_mask_from_piece_mask
@@ -191,19 +192,19 @@ class PDB:
         # which dominates everything else this method does.
         keys = abstract_keys(states, piece_masks)
         indices = get_index_from_mask(piece_masks).tolist()
-        new = torch.ones(states.shape[0], dtype=torch.bool, device=states.device)
 
-        i = 0
-
+        # Accumulate in a plain list and build the tensor once at the end.
+        # Assigning ``new[i]`` per row syncs with the device on every duplicate,
+        # which costs seconds per BFS level instead of milliseconds.
+        new: list[bool] = []
         for key, index, value in zip(keys, indices, values.tolist()):
-            if key not in self.databases[index]:
-                self.databases[index][key] = value
-            else:
-                new[i] = False
+            table = self.databases[index]
+            is_new = key not in table
+            if is_new:
+                table[key] = value
+            new.append(is_new)
 
-            i += 1
-
-        return new
+        return torch.tensor(new, dtype=torch.bool, device=states.device)
 
     def get(
         self,
@@ -252,15 +253,31 @@ class BFS:
         self.device = device
 
     def search(self, max_depth: int = 4):
-        frontier_states = self.env.state
+        solved = self.env.reset()
 
-        for mask_idx in range(2**self.mask_dim):
+        for mask_idx in tqdm(range(2**self.mask_dim)):
             mask = get_mask_from_index(
                 torch.tensor([mask_idx], device=self.device),
                 mask_dim=self.mask_dim,
             ).flatten()
-            print(frontier_states.shape)
-            print(mask.shape)
+
+            # Every subgoal is its own search. Without this reset the next one
+            # starts from wherever the previous frontier stopped, which still
+            # enumerates the whole abstract space -- so the entry count looks
+            # right -- while measuring every distance from the wrong origin.
+            frontier_states = solved
+
+            # Seed the goal itself at depth 0. Moves that touch no subgoal piece
+            # regenerate this key at depth 1, so without the seed it is stored as
+            # 1 and ``h == 0`` stops meaning "solved".
+            self.pdb.add(
+                frontier_states,
+                mask,
+                torch.zeros(frontier_states.shape[0], device=self.device),
+            )
+
+            # print(frontier_states.shape)
+            # print(mask.shape)
             self.env.get_masked_states(frontier_states, mask)
 
             for depth in range(1, max_depth + 1):
@@ -293,4 +310,4 @@ if __name__ == "__main__":
     # print(pdb.get(states=e.state, piece_masks=mask))
 
     bfs = BFS("Cube2x2Batch", device=device)
-    bfs.search(max_depth=1)
+    bfs.search(max_depth=6)
