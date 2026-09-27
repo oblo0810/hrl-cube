@@ -22,7 +22,6 @@ standard library debugger.
 from __future__ import annotations
 from collections import defaultdict
 
-from numpy import dtype
 import torch
 
 from hrl_cube.environments import make_env
@@ -172,7 +171,7 @@ class PDB:
         states: torch.Tensor,
         piece_masks: torch.Tensor,
         values: torch.Tensor,
-    ) -> None:
+    ) -> torch.Tensor:
         """Record ``values`` as the distances for ``states`` under ``piece_masks``.
 
         Args:
@@ -181,6 +180,9 @@ class PDB:
                 different subgoals, in which case they are routed to different
                 tables.
             values: ``[N]`` distances to store.
+
+        Returns:
+            new: ``[N]`` bool tensor of which states where not yet in the pdb.
         """
         piece_masks = _as_batched_masks(piece_masks, states.shape[0])
 
@@ -189,10 +191,19 @@ class PDB:
         # which dominates everything else this method does.
         keys = abstract_keys(states, piece_masks)
         indices = get_index_from_mask(piece_masks).tolist()
+        new = torch.ones(states.shape[0], dtype=torch.bool, device=states.device)
+
+        i = 0
 
         for key, index, value in zip(keys, indices, values.tolist()):
             if key not in self.databases[index]:
                 self.databases[index][key] = value
+            else:
+                new[i] = False
+
+            i += 1
+
+        return new
 
     def get(
         self,
@@ -232,33 +243,40 @@ class BFS:
     def __init__(self, env_name: str, device: torch.device):
         self.pdb = PDB()
         self.env_name = env_name
-
-    def search(self, max_depth: int = 4):
-        frontier = make_env(
+        self.env = make_env(
             env_name=self.env_name,
             batch_size=1,
             device=device,
         )
-        mask_dim = frontier.mask_dim
-        for mask_idx in range(frontier.mask_dim**2):
-            frontier = make_env(
-                env_name=self.env_name,
-                batch_size=1,
-                device=device,
-            )
-            mask = get_mask_from_index(torch.tensor([mask_idx]), mask_dim=mask_dim)
-            frontier.apply_piece_mask(mask)
-            for depth in range(max_depth):
-                print(frontier.state.shape)
-                expanded_frontier = frontier.expand(frontier.state)
-                print(expanded_frontier.shape)
+        self.mask_dim = self.env.mask_dim
+        self.device = device
+
+    def search(self, max_depth: int = 4):
+        frontier_states = self.env.state
+
+        for mask_idx in range(2**self.mask_dim):
+            mask = get_mask_from_index(
+                torch.tensor([mask_idx], device=self.device),
+                mask_dim=self.mask_dim,
+            ).flatten()
+            print(frontier_states.shape)
+            print(mask.shape)
+            self.env.get_masked_states(frontier_states, mask)
+
+            for depth in range(1, max_depth + 1):
+                expanded_frontier = self.env.expand(frontier_states)
                 flattened = expanded_frontier.flatten(0, 1)
-                print(flattened.shape)
-                self.pdb.add(
+
+                new = self.pdb.add(
                     flattened,
-                    mask.repeat_interleave(flattened.shape[0]),
-                    torch.ones(flattened.shape[0]) * depth,
+                    mask.flatten(),
+                    torch.ones(flattened.shape[0], device=self.device) * depth,
                 )
+
+                if torch.all(new == False):
+                    break
+
+                frontier_states = flattened[new]
 
 
 if __name__ == "__main__":
