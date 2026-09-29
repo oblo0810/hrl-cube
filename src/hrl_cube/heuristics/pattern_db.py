@@ -11,9 +11,9 @@ means distance-to-subgoal is a well-defined function of the key alone, so a
 table indexed by the key is not merely an admissible bound -- it is the exact
 number of moves to the nearest state in which every piece of S is home.
 
-This module currently holds the key function, which is the only thing a table
-needs in order to exist. The BFS builder and the ``MaskedHeuristic`` wrapper go
-here too as they land.
+The module holds the abstract key function, ``PDB`` -- the tables plus the
+breadth-first search that fills them -- and ``PdbHeuristic``, which hands the
+result to any agent in ``hrl_cube.agents``.
 
 Named ``pattern_db`` rather than ``pdb`` so it cannot be confused with the
 standard library debugger.
@@ -25,8 +25,9 @@ from collections import defaultdict
 import torch
 from tqdm import tqdm
 
-from hrl_cube.environments import make_env
 from hrl_cube.environments.cube2 import Cube2x2Batch, get_sticker_mask_from_piece_mask
+from hrl_cube.environments.environment import Environment
+from hrl_cube.heuristics.base import MaskedHeuristic
 
 # Stand-in colour for a sticker outside the subgoal. Any value outside the
 # environment's own range works; it must not be 0, because 0 is a real colour
@@ -166,6 +167,7 @@ class PDB:
         # Only a handful of the 2**mask_dim subgoals are usually touched, so
         # tables are created on first write rather than all allocated up front.
         self.databases: defaultdict[int, PdbDict] = defaultdict(PdbDict)
+        self.searched_mask_size = 0
 
     def add(
         self,
@@ -228,8 +230,6 @@ class PDB:
 
         values = []
         for key, index in zip(keys, indices):
-            # ``.get`` rather than ``[]`` so that a read never has the
-            # defaultdict quietly insert an empty table for a missing subgoal.
             table = self.databases.get(index)
             if table is None:
                 raise KeyError(f"no table built for subgoal index {index}")
@@ -239,75 +239,115 @@ class PDB:
 
         return torch.tensor(values, dtype=torch.float32, device=states.device)
 
+    def change_status(
+        self,
+        mask_idx: int,
+        status: int = UNBUILT,
+    ):
+        self.databases[mask_idx].status = status
 
-class BFS:
-    def __init__(self, env_name: str, device: torch.device):
-        self.pdb = PDB()
-        self.env_name = env_name
-        self.env = make_env(
-            env_name=self.env_name,
-            batch_size=1,
-            device=device,
-        )
-        self.mask_dim = self.env.mask_dim
-        self.device = device
+    def search(
+        self,
+        env: Environment,
+        max_mask_size: int = 4,
+        max_depth: int = 14,
+    ) -> None:
+        """Fill the tables by breadth-first search outward from the solved state.
 
-    def search(self, max_depth: int = 4):
-        solved = self.env.reset()
+        Every move has its inverse in the move set, so a search that starts *at*
+        the goal yields distances *to* the goal -- no goal set has to be
+        enumerated. The frontier carries concrete states while the bookkeeping
+        happens on abstract keys: the abstraction is homomorphic, so whichever
+        state happens to carry a key produces the right successor keys, and the
+        table doubles as the visited set.
 
-        for mask_idx in tqdm(range(2**self.mask_dim)):
+        Args:
+            env: Supplies the solved state and ``expand``; its ``mask_dim``
+                decides how many subgoals there are.
+            max_mask_size: Build only subgoals selecting at most this many
+                pieces. 4 is roughly 1.2 GB of RAM and about a minute; 5 and
+                above grow steeply (91M entries and up).
+            max_depth: Safety limit only. The search stops on its own once a
+                level produces nothing new, which happens well before this.
+        """
+        solved = env.reset()
+
+        for mask_idx in tqdm(range(2**env.mask_dim)):
             mask = get_mask_from_index(
-                torch.tensor([mask_idx], device=self.device),
-                mask_dim=self.mask_dim,
+                torch.tensor([mask_idx], device=env.device),
+                mask_dim=env.mask_dim,
             ).flatten()
 
-            # Every subgoal is its own search. Without this reset the next one
-            # starts from wherever the previous frontier stopped, which still
-            # enumerates the whole abstract space -- so the entry count looks
-            # right -- while measuring every distance from the wrong origin.
+            if mask.count_nonzero() > max_mask_size:
+                continue
+
+            self.change_status(mask_idx, BUILDING)
+
+            # Every subgoal is its own search, so the frontier restarts from the
+            # solved state. Carrying it over still enumerates the whole abstract
+            # space -- the entry count looks right -- while measuring every
+            # distance from the wrong origin.
             frontier_states = solved
 
             # Seed the goal itself at depth 0. Moves that touch no subgoal piece
             # regenerate this key at depth 1, so without the seed it is stored as
             # 1 and ``h == 0`` stops meaning "solved".
-            self.pdb.add(
+            self.add(
                 frontier_states,
                 mask,
-                torch.zeros(frontier_states.shape[0], device=self.device),
+                torch.zeros(frontier_states.shape[0], device=env.device),
             )
 
-            # print(frontier_states.shape)
-            # print(mask.shape)
-            self.env.get_masked_states(frontier_states, mask)
-
             for depth in range(1, max_depth + 1):
-                expanded_frontier = self.env.expand(frontier_states)
-                flattened = expanded_frontier.flatten(0, 1)
+                flattened = env.expand(frontier_states).flatten(0, 1)
 
-                new = self.pdb.add(
+                new = self.add(
                     flattened,
-                    mask.flatten(),
-                    torch.ones(flattened.shape[0], device=self.device) * depth,
+                    mask,
+                    torch.ones(flattened.shape[0], device=env.device) * depth,
                 )
 
-                if torch.all(new == False):
+                # Only first-seen keys continue. Without this filter the frontier
+                # grows as 12**depth and a key ends up holding whichever depth
+                # touched it last rather than the shortest one.
+                if not new.any():
                     break
 
                 frontier_states = flattened[new]
 
+            self.change_status(mask_idx, COMPLETE)
+
+        self.searched_mask_size = max(self.searched_mask_size, max_mask_size)
+
+
+class PdbHeuristic(MaskedHeuristic):
+    # heuristic is not exact, as it does not build a full pdb
+    is_admissible = True
+
+    def __init__(
+        self,
+        env: Environment,
+        pdb: PDB | None = None,
+        max_mask_size: int = 4,
+        max_depth: int = 14,
+    ) -> None:
+        self.env = env
+        if pdb is None:
+            pdb = PDB()
+            pdb.search(env, max_mask_size=max_mask_size, max_depth=max_depth)
+        self.pdb = pdb
+
+    def __call__(self, states: torch.Tensor, piece_masks: torch.Tensor) -> torch.Tensor:
+        values = self.pdb.get(states=states, piece_masks=piece_masks)
+        return values
+
 
 if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    e = Cube2x2Batch(2, device=device)
-    pdb = PDB()
-    mask = torch.tensor(
-        [[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0]], device=device
-    )
-    # print(masked_state(e.state, mask))
-    # print(abstract_keys(e.state, mask))
-    # print(PDB.get_index_from_mask(piece_masks=mask))
-    # pdb.add(states=e.state, piece_masks=mask, values=torch.tensor([3.0, 4.0]))
-    # print(pdb.get(states=e.state, piece_masks=mask))
+    env = Cube2x2Batch(1, device=device)
 
-    bfs = BFS("Cube2x2Batch", device=device)
-    bfs.search(max_depth=6)
+    pdb = PDB()
+    pdb.search(env, max_mask_size=4)
+
+    built = [t for t in pdb.databases.values() if len(t)]
+    print(f"{len(built)} tables, {sum(len(t) for t in built):,} entries")

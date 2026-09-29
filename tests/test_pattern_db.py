@@ -5,6 +5,7 @@ overestimates, and if it keeps too much the table stops being a function of the
 subgoal. The load-bearing test is ``test_key_is_a_homomorphism``.
 """
 
+from collections import namedtuple
 from math import factorial
 
 import pytest
@@ -12,7 +13,13 @@ import torch
 
 from hrl_cube.environments import make_env
 from hrl_cube.environments.cube2 import get_sticker_mask_from_piece_mask
-from hrl_cube.heuristics.pattern_db import HIDDEN, abstract_keys, masked_state
+from hrl_cube.heuristics.pattern_db import (
+    HIDDEN,
+    PDB,
+    abstract_keys,
+    get_mask_from_index,
+    masked_state,
+)
 
 
 @pytest.fixture
@@ -170,3 +177,111 @@ def test_key_equals_solved_key_exactly_when_subgoal_is_solved(device):
 
     assert torch.equal(at_goal, env.check_if_solved(states, mask))
     assert at_goal.any() and not at_goal.all()
+
+
+# -- the pattern database itself ----------------------------------------------
+
+
+Built = namedtuple("Built", "env pdb")
+
+
+@pytest.fixture(scope="session")
+def built():
+    """One real ``PDB.search``, capped at two-piece subgoals so it stays fast.
+
+    Those tables run to exhaustion well inside the ``max_depth`` safety limit
+    (a 2-piece subgoal is at most 5 moves deep), so they are *complete* -- which
+    is what makes the exact entry counts below meaningful. CPU rather than the
+    ``device`` fixture: this is session-scoped, and the device-specific paths
+    are already covered by the key tests above.
+    """
+    env = make_env("Cube2x2Batch", batch_size=1, device=torch.device("cpu"))
+    pdb = PDB()
+    pdb.search(env, max_mask_size=2)
+    return Built(env, pdb)
+
+
+def subgoal_indices(mask_dim, k):
+    """Every table index whose mask selects exactly ``k`` pieces."""
+    return [i for i in range(2**mask_dim) if bin(i).count("1") == k]
+
+
+def mask_for(env, index):
+    return get_mask_from_index(
+        torch.tensor([index], device=env.device), mask_dim=env.mask_dim
+    ).flatten()
+
+
+def brute_force_distance(env, state, mask, limit=8):
+    """Plain BFS from ``state`` until the subgoal is satisfied.
+
+    Deliberately independent of the pattern database: no keys, no abstraction,
+    just states and ``check_if_solved``.
+    """
+    if env.check_if_solved(state.unsqueeze(0), mask).item():
+        return 0
+
+    frontier, seen = state.unsqueeze(0), {tuple(state.tolist())}
+    for depth in range(1, limit + 1):
+        children = env.expand(frontier).flatten(0, 1)
+        if env.check_if_solved(children, mask).any().item():
+            return depth
+        fresh = []
+        for i, row in enumerate(children.tolist()):
+            key = tuple(row)
+            if key not in seen:
+                seen.add(key)
+                fresh.append(i)
+        frontier = children[fresh]
+
+    raise AssertionError(f"no solution within {limit} moves")
+
+
+@pytest.mark.parametrize("k", [0, 1, 2])
+def test_tables_hold_the_whole_abstract_space(built, k):
+    """``P(8,k)*3**k`` entries exactly -- the check that catches key and dedupe bugs.
+
+    Short means children are being dropped; over means the key is leaking
+    information about pieces outside the subgoal.
+    """
+    expected = abstract_size(k)
+    for index in subgoal_indices(built.env.mask_dim, k):
+        assert len(built.pdb.databases[index]) == expected, f"subgoal index {index}"
+
+
+def test_solved_state_sits_at_depth_zero(built):
+    """``h == 0`` must mean "solved", or greedy descent can never terminate.
+
+    Moves that touch no subgoal piece regenerate the goal key at depth 1, so
+    without an explicit seed it lands in the table as 1.
+    """
+    solved = built.env.reset()
+
+    for k in (0, 1, 2):
+        for index in subgoal_indices(built.env.mask_dim, k):
+            mask = mask_for(built.env, index)
+            assert built.pdb.get(solved, mask).item() == 0.0
+            assert min(built.pdb.databases[index].database.values()) == 0.0
+
+
+@pytest.mark.parametrize("index", [129, 36])  # pieces {0,7} and {2,5}
+def test_lookups_match_brute_force_bfs(built, index):
+    """Stored distances equal true distances -- these are exact values, not bounds.
+
+    This is the only check that catches a table built from the wrong origin: if
+    the frontier is not reset per subgoal, every table still fills to the right
+    size while measuring distance to the wrong target.
+    """
+    mask = mask_for(built.env, index)
+
+    probe = make_env("Cube2x2Batch", batch_size=6, device=built.env.device)
+    torch.manual_seed(index)
+    probe.scramble(8)
+
+    looked_up = built.pdb.get(probe.state, mask)
+    truth = torch.tensor(
+        [float(brute_force_distance(built.env, s, mask)) for s in probe.state]
+    )
+
+    assert torch.equal(looked_up, truth), f"{looked_up.tolist()} != {truth.tolist()}"
+    assert truth.max() > 0, "scramble produced only already-solved states"
