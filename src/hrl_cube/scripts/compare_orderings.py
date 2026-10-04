@@ -17,7 +17,7 @@ import statistics as st
 import torch
 from tqdm import tqdm
 
-from hrl_cube.scripts.evaluate_manager import evaluate_ordering
+from hrl_cube.scripts.evaluation.evaluate import evaluate_ordering
 from hrl_cube.scripts.solve import Solver
 from hrl_cube.scripts.utils import blind_ordering
 
