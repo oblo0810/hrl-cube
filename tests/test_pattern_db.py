@@ -6,7 +6,7 @@ subgoal. The load-bearing test is ``test_key_is_a_homomorphism``.
 """
 
 from collections import namedtuple
-from math import factorial
+from math import comb, factorial
 
 import pytest
 import torch
@@ -16,6 +16,8 @@ from hrl_cube.environments.cube2 import get_sticker_mask_from_piece_mask
 from hrl_cube.heuristics.pattern_db import (
     HIDDEN,
     PDB,
+    COMPLETE,
+    PdbHeuristic,
     abstract_keys,
     get_mask_from_index,
     masked_state,
@@ -285,3 +287,232 @@ def test_lookups_match_brute_force_bfs(built, index):
 
     assert torch.equal(looked_up, truth), f"{looked_up.tolist()} != {truth.tolist()}"
     assert truth.max() > 0, "scramble produced only already-solved states"
+
+
+# -- the sub-subgoal fallback table -------------------------------------------
+
+
+def index_of(mask_bits):
+    """Mask vector -> table index, with piece 0 in the most significant bit.
+
+    Reimplemented from the convention rather than calling ``get_index_from_mask``
+    so these tests do not check that function against itself.
+    """
+    width = len(mask_bits)
+    return sum(int(bit) << (width - 1 - i) for i, bit in enumerate(mask_bits))
+
+
+@pytest.fixture(scope="session")
+def heuristic(built):
+    """Reuses the already-built cap-2 tables; the precompute does no searching."""
+    return PdbHeuristic(built.env, pdb=built.pdb)
+
+
+def test_precompute_covers_exactly_the_subgoals_without_a_table(built, heuristic):
+    """Subgoals at or below the cap have real tables and need no fallback."""
+    cap = built.pdb.searched_mask_size
+    needs_fallback = {
+        i for i in range(2**built.env.mask_dim) if bin(i).count("1") > cap
+    }
+
+    assert set(heuristic.submask_indeces) == needs_fallback
+
+
+def test_precomputed_submasks_are_the_cap_sized_subsets(built, heuristic):
+    """``{T : T subset S, |T| == cap}`` for every uncovered subgoal S.
+
+    Cap-sized exactly: a smaller subset is dominated by any cap-sized one that
+    contains it, so including it could only cost lookups, never tighten the max.
+    """
+    cap = built.pdb.searched_mask_size
+    candidates = [
+        t for t in range(2**built.env.mask_dim) if bin(t).count("1") == cap
+    ]
+
+    for subgoal, submasks in heuristic.submask_indeces.items():
+        expected = sorted(t for t in candidates if t & subgoal == t)
+        assert sorted(index_of(m) for m in submasks) == expected, f"subgoal {subgoal}"
+        assert len(submasks) == comb(bin(subgoal).count("1"), cap)
+
+
+def test_every_submask_is_a_genuine_subset(built, heuristic):
+    """The property the admissibility argument rests on.
+
+    ``h_S = max over T of PDB_T`` is a lower bound only because every S-solved
+    state is also T-solved, which requires T to be a subset of S.
+    """
+    cap = built.pdb.searched_mask_size
+
+    for subgoal, submasks in heuristic.submask_indeces.items():
+        for bits in submasks:
+            t = index_of(bits)
+            assert t & subgoal == t, f"{t} is not a subset of {subgoal}"
+            assert bin(t).count("1") == cap
+            assert built.pdb.databases[t].status == COMPLETE
+
+
+@pytest.mark.parametrize("env_name", ["FifteenPuzzleBatch", "PancakePuzzleBatch"])
+def test_precompute_scales_with_mask_dim(env_name):
+    """A 16-piece puzzle has 65,536 subgoals, not 256."""
+    env = make_env(env_name, batch_size=1, device=torch.device("cpu"))
+
+    # Set the cap directly rather than searching: building even the small
+    # tables for a 16-piece puzzle is far too slow for a unit test, and the
+    # precompute only reads ``searched_mask_size``.
+    pdb = PDB()
+    pdb.searched_mask_size = 2
+
+    expected = sum(1 for i in range(2**env.mask_dim) if bin(i).count("1") > 2)
+    assert len(PdbHeuristic(env, pdb=pdb).submask_indeces) == expected
+
+
+# -- PdbHeuristic.__call__ ----------------------------------------------------
+
+
+def test_call_is_exact_for_subgoals_that_have_a_table(built, heuristic):
+    """Below the cap the fallback must not get in the way."""
+    probe = make_env("Cube2x2Batch", batch_size=128, device=built.env.device)
+    torch.manual_seed(0)
+    probe.scramble(12)
+    mask = pmask(built.env, [0, 3], n=128)
+
+    assert torch.equal(heuristic(probe.state, mask), built.pdb.get(probe.state, mask))
+
+
+def test_call_is_the_max_over_the_sub_subgoals(built, heuristic):
+    """Above the cap, the value is exactly ``max over T of PDB_T``."""
+    probe = make_env("Cube2x2Batch", batch_size=128, device=built.env.device)
+    torch.manual_seed(1)
+    probe.scramble(12)
+
+    pieces = [0, 2, 4, 6, 7]
+    mask = pmask(built.env, pieces, n=128)
+    submasks = heuristic.submask_indeces[index_of(mask[0].tolist())]
+
+    by_hand = torch.stack(
+        [built.pdb.get(probe.state, t) for t in submasks]
+    ).amax(dim=0)
+
+    assert torch.equal(heuristic(probe.state, mask), by_hand)
+
+
+def test_call_treats_rows_independently(built, heuristic):
+    """A mixed batch must give every row what it would get on its own.
+
+    The batch is regrouped by subgoal and flattened into one lookup, so a row
+    landing in the wrong output slot is the failure mode worth pinning down.
+    """
+    probe = make_env("Cube2x2Batch", batch_size=60, device=built.env.device)
+    torch.manual_seed(2)
+    probe.scramble(12)
+
+    subgoals = [(0, 3), (0, 2, 4, 6, 7), (1,), tuple(range(8)), ()]
+    masks = torch.stack(
+        [pmask(built.env, p, n=1)[0] for p in subgoals]
+    ).repeat(12, 1)
+
+    together = heuristic(probe.state, masks)
+    alone = torch.cat(
+        [heuristic(probe.state[i : i + 1], masks[i : i + 1]) for i in range(60)]
+    )
+
+    assert torch.equal(together, alone)
+
+
+def test_call_accepts_a_shared_mask(built, heuristic):
+    probe = make_env("Cube2x2Batch", batch_size=32, device=built.env.device)
+    torch.manual_seed(3)
+    probe.scramble(12)
+    shared = pmask(built.env, [0, 2, 4, 6, 7], n=1)[0]
+
+    assert torch.equal(
+        heuristic(probe.state, shared), heuristic(probe.state, shared.expand(32, -1))
+    )
+
+
+def test_call_never_overestimates(built, heuristic):
+    """Admissibility is the property the whole fallback rests on.
+
+    Overestimating would cost A* its optimality guarantee, so this is checked
+    against true distances rather than against the database.
+    """
+    probe = make_env("Cube2x2Batch", batch_size=8, device=built.env.device)
+    torch.manual_seed(4)
+    probe.scramble(4)
+    full = torch.ones(built.env.mask_dim, device=built.env.device)
+
+    bound = heuristic(probe.state, full)
+    truth = torch.tensor(
+        [float(brute_force_distance(built.env, s, full)) for s in probe.state]
+    )
+
+    assert (bound <= truth).all(), f"{bound.tolist()} exceeds {truth.tolist()}"
+    assert truth.max() > 0, "scramble produced only solved states"
+
+
+# -- persistence --------------------------------------------------------------
+
+
+def built_tables(pdb):
+    return {i: t for i, t in pdb.databases.items() if len(t)}
+
+
+def test_save_load_round_trip(built, tmp_path):
+    """Loaded tables hold the same keys and depths as the ones that were built."""
+    path = tmp_path / "pdb.pt"
+    built.pdb.save(path)
+    back = PDB.load(path, env=built.env)
+
+    original, restored = built_tables(built.pdb), built_tables(back)
+    assert set(restored) == set(original)
+    for index, table in original.items():
+        # Compare the dicts themselves: PdbDict has no __eq__, so comparing the
+        # wrappers would only compare identity.
+        assert restored[index].database == table.database
+        assert restored[index].status == table.status
+
+    assert back.searched_mask_size == built.pdb.searched_mask_size
+    assert back.built_for == built.pdb.built_for
+
+
+def test_loaded_tables_answer_identically(built, tmp_path):
+    """The point of persistence: a reload is interchangeable with a build."""
+    path = tmp_path / "pdb.pt"
+    built.pdb.save(path)
+    back = PDB.load(path, env=built.env)
+
+    probe = make_env("Cube2x2Batch", batch_size=128, device=built.env.device)
+    torch.manual_seed(0)
+    probe.scramble(12)
+
+    covered = pmask(built.env, [0, 3], n=128)
+    assert torch.equal(built.pdb.get(probe.state, covered), back.get(probe.state, covered))
+
+    # And through the heuristic, so the fallback path is exercised too.
+    full = torch.ones(128, built.env.mask_dim, device=built.env.device)
+    from_build = PdbHeuristic(built.env, pdb=built.pdb)(probe.state, full)
+    from_disk = PdbHeuristic(built.env, pdb=back)(probe.state, full)
+    assert torch.equal(from_build, from_disk)
+
+
+def test_load_refuses_a_mismatched_environment(built, tmp_path):
+    """Cube tables read by a 15-puzzle would be silently meaningless."""
+    path = tmp_path / "pdb.pt"
+    built.pdb.save(path)
+    other = make_env("FifteenPuzzleBatch", batch_size=1, device=built.env.device)
+
+    with pytest.raises(ValueError):
+        PDB.load(path, env=other)
+
+
+def test_load_refuses_a_stale_format(built, tmp_path):
+    """A layout change must fail loudly rather than be misread."""
+    path = tmp_path / "pdb.pt"
+    built.pdb.save(path)
+
+    payload = torch.load(path, weights_only=False)
+    payload["format"] = 0
+    torch.save(payload, path)
+
+    with pytest.raises(ValueError):
+        PDB.load(path)

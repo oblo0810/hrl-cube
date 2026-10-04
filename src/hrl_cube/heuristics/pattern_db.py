@@ -21,7 +21,9 @@ standard library debugger.
 
 from __future__ import annotations
 from collections import defaultdict
+from pathlib import Path
 
+import numpy as np
 import torch
 from tqdm import tqdm
 
@@ -38,6 +40,10 @@ from hrl_cube.heuristics.base import MaskedHeuristic
 # stickers, so simply zeroing hidden stickers is already injective there. It is
 # not on the other environments, where piece id 0 is an ordinary maskable value, so the sentinel is what lets this key function move to them unchanged.
 HIDDEN = 99
+
+# Bumped whenever the saved layout or the key encoding changes, so an old file
+# is refused rather than silently misread.
+PDB_FORMAT_VERSION = 1
 
 
 def masked_state(states: torch.Tensor, piece_masks: torch.Tensor) -> torch.Tensor:
@@ -98,6 +104,21 @@ def _as_batched_masks(piece_masks: torch.Tensor, batch: int) -> torch.Tensor:
     if piece_masks.dim() == 1:
         return piece_masks.expand(batch, -1)
     return piece_masks
+
+
+def _env_fingerprint(env: Environment) -> dict:
+    """Identity a saved table has to match to be safe to reuse.
+
+    ``move_names`` is in here because a table is distances *in a metric*: the
+    same puzzle with half-turns added would make every stored value wrong while
+    every shape still lined up.
+    """
+    return {
+        "env": type(env).__name__,
+        "state_dim": env.state_dim,
+        "mask_dim": env.mask_dim,
+        "moves": list(env.move_names),
+    }
 
 
 class PdbDict:
@@ -168,6 +189,9 @@ class PDB:
         # tables are created on first write rather than all allocated up front.
         self.databases: defaultdict[int, PdbDict] = defaultdict(PdbDict)
         self.searched_mask_size = 0
+        # Set by ``search``; saved alongside the tables so a reload can refuse
+        # to hand cube tables to a puzzle that would read them as nonsense.
+        self.built_for: dict | None = None
 
     def add(
         self,
@@ -246,6 +270,108 @@ class PDB:
     ):
         self.databases[mask_idx].status = status
 
+    def save(self, path: str | Path) -> None:
+        """Write every built table to ``path``.
+
+        The tables live in memory as ``dict[bytes, float]`` at roughly 124 bytes
+        an entry; on disk an entry is just its ``state_dim``-byte key plus a
+        one-byte depth, so a cap-4 build is about 250 MB rather than 1.2 GB.
+        Tables are concatenated into two flat tensors with per-table offsets
+        rather than saved one tensor each, so the file is a handful of objects
+        however many subgoals it holds.
+        """
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+
+        indices, sizes, statuses = [], [], []
+        key_blocks, depth_blocks = [], []
+
+        for index in sorted(self.databases):
+            table = self.databases[index]
+            if not len(table):
+                continue
+
+            # One join and one reshape rather than a tensor per key.
+            packed = np.frombuffer(b"".join(table.database), dtype=np.uint8)
+            key_blocks.append(torch.from_numpy(packed.reshape(len(table), -1).copy()))
+            depth_blocks.append(
+                torch.tensor(list(table.database.values()), dtype=torch.uint8)
+            )
+            indices.append(index)
+            sizes.append(len(table))
+            statuses.append(table.status)
+
+        torch.save(
+            {
+                "format": PDB_FORMAT_VERSION,
+                "hidden": HIDDEN,
+                "built_for": self.built_for,
+                "searched_mask_size": self.searched_mask_size,
+                "indices": indices,
+                "sizes": sizes,
+                "statuses": statuses,
+                "keys": torch.cat(key_blocks)
+                if key_blocks
+                else torch.empty(0, 0, dtype=torch.uint8),
+                "depths": torch.cat(depth_blocks)
+                if depth_blocks
+                else torch.empty(0, dtype=torch.uint8),
+            },
+            path,
+        )
+
+    @classmethod
+    def load(cls, path: str | Path, env: Environment | None = None) -> "PDB":
+        """Rebuild a ``PDB`` written by ``save``.
+
+        Args:
+            path: File written by ``save``.
+            env: If given, the environment the tables are about to be used with.
+                A mismatch against what they were built for raises rather than
+                producing a heuristic that is quietly wrong.
+
+        Raises:
+            ValueError: on a format, sentinel, or environment mismatch.
+        """
+        payload = torch.load(path, weights_only=False)
+
+        if payload.get("format") != PDB_FORMAT_VERSION:
+            raise ValueError(
+                f"{path} is format {payload.get('format')}, expected {PDB_FORMAT_VERSION}"
+            )
+        if payload.get("hidden") != HIDDEN:
+            raise ValueError(
+                f"{path} was keyed with HIDDEN={payload.get('hidden')}, this build uses {HIDDEN}"
+            )
+        if env is not None and payload["built_for"] != _env_fingerprint(env):
+            raise ValueError(
+                f"{path} holds tables for {payload['built_for']}, "
+                f"not {_env_fingerprint(env)}"
+            )
+
+        pdb = cls()
+        pdb.searched_mask_size = payload["searched_mask_size"]
+        pdb.built_for = payload["built_for"]
+
+        keys = payload["keys"].numpy()
+        depths = payload["depths"].tolist()
+
+        at = 0
+        for index, size, status in zip(
+            payload["indices"], payload["sizes"], payload["statuses"]
+        ):
+            table = pdb.databases[index]
+            # Depths come back as ints rather than the floats ``search`` stored.
+            # Equal under ``==``, and CPython shares small ints, so the dict is
+            # a few hundred MB lighter at cap 4.
+            table.database = {
+                row.tobytes(): depth
+                for row, depth in zip(keys[at : at + size], depths[at : at + size])
+            }
+            table.status = status
+            at += size
+
+        return pdb
+
     def search(
         self,
         env: Environment,
@@ -318,6 +444,7 @@ class PDB:
             self.change_status(mask_idx, COMPLETE)
 
         self.searched_mask_size = max(self.searched_mask_size, max_mask_size)
+        self.built_for = _env_fingerprint(env)
 
 
 class PdbHeuristic(MaskedHeuristic):
@@ -332,22 +459,114 @@ class PdbHeuristic(MaskedHeuristic):
         max_depth: int = 14,
     ) -> None:
         self.env = env
+        self.device = env.device
         if pdb is None:
             pdb = PDB()
             pdb.search(env, max_mask_size=max_mask_size, max_depth=max_depth)
         self.pdb = pdb
+        self.max_mask_size = self.pdb.searched_mask_size
+        self.submask_indeces = self.precompute_submask_indeces()
+
+    def precompute_submask_indeces(self):
+        all_mask_indeces = torch.arange(
+            2**self.env.mask_dim - 1, -1, -1, device=self.device
+        )
+        all_masks = get_mask_from_index(all_mask_indeces, self.env.mask_dim)
+        all_mask_sizes = torch.count_nonzero(all_masks, dim=-1)
+        max_pdb_masks = all_masks[all_mask_sizes == self.max_mask_size]  # [S, 8]
+        not_in_pdb = all_mask_sizes > self.max_mask_size
+
+        masks_not_in_pdb = all_masks[not_in_pdb]  # [R, 8]
+        masks_not_in_pdb_indeces = get_index_from_mask(masks_not_in_pdb)  # [R]
+
+        submasks_in_pdb_indeces = (
+            masks_not_in_pdb.unsqueeze(1) & max_pdb_masks.unsqueeze(0)
+            == max_pdb_masks.unsqueeze(0)
+        ).all(-1)  # [R, S]
+
+        submask_indeces = {}
+        for i, mask_idx in enumerate(masks_not_in_pdb_indeces.tolist()):
+            submask_indeces[mask_idx] = max_pdb_masks[submasks_in_pdb_indeces[i]]
+
+        return submask_indeces
 
     def __call__(self, states: torch.Tensor, piece_masks: torch.Tensor) -> torch.Tensor:
-        values = self.pdb.get(states=states, piece_masks=piece_masks)
-        return values
+        """Exact distance where a table exists, an admissible bound where it does not.
+
+        A subgoal larger than the built cap has no table, so it falls back to
+        ``max over T subset S, |T| == cap`` of ``PDB_T``. Every S-solved state is
+        also T-solved, hence each sub-table is a lower bound on the distance to
+        S and the largest of them is the tightest one available.
+
+        Both kinds of row go through a *single* ``PDB.get``, so one batch of
+        keys is built and one device synchronisation is paid no matter how many
+        sub-subgoals are involved. The alternative -- one call per sub-subgoal --
+        would sync up to ``C(8, 4) = 70`` times per evaluation.
+
+        Args:
+            states: ``[N, state_dim]`` integer tensor of states.
+            piece_masks: ``[mask_dim]`` or ``[N, mask_dim]``; rows may name
+                different subgoals, including a mix of covered and uncovered.
+
+        Returns:
+            ``[N]`` float tensor on ``states.device``.
+        """
+        if states.shape[0] == 0:
+            return torch.empty(0, dtype=torch.float32, device=states.device)
+
+        # One dtype throughout: the two branches below are concatenated, and a
+        # float caller mask next to the integer precomputed submasks would not
+        # concatenate at all.
+        piece_masks = _as_batched_masks(piece_masks, states.shape[0]).long()
+        indices = get_index_from_mask(piece_masks).tolist()
+
+        rows_by_subgoal: defaultdict[int, list[int]] = defaultdict(list)
+        for row, index in enumerate(indices):
+            rows_by_subgoal[index].append(row)
+
+        # A flat work list of (row, mask) pairs. A row whose subgoal has a table
+        # appears once; an uncovered one appears once per sub-subgoal and the
+        # duplicates are reduced away by the max below.
+        lookup_rows: list[torch.Tensor] = []
+        lookup_masks: list[torch.Tensor] = []
+
+        for index, rows in rows_by_subgoal.items():
+            row_index = torch.tensor(rows, device=states.device)
+            submasks = self.submask_indeces.get(index)
+
+            if submasks is None:
+                # At or below the cap, so the table is exact. A subgoal above the
+                # cap always has a precomputed entry, so reaching ``PDB.get``
+                # with no table raises there rather than being papered over.
+                lookup_rows.append(row_index)
+                lookup_masks.append(piece_masks[row_index])
+            else:
+                # Tiled so that entry ``i`` is submask ``i // len(rows)`` applied
+                # to row ``i % len(rows)``.
+                lookup_rows.append(row_index.repeat(submasks.shape[0]))
+                lookup_masks.append(submasks.repeat_interleave(len(rows), dim=0))
+
+        flat_rows = torch.cat(lookup_rows)
+        values = self.pdb.get(states[flat_rows], torch.cat(lookup_masks))
+
+        out = torch.zeros(states.shape[0], dtype=values.dtype, device=values.device)
+        return out.scatter_reduce_(
+            0, flat_rows, values, reduce="amax", include_self=False
+        )
 
 
 if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     env = Cube2x2Batch(1, device=device)
+    # saved_models/ is gitignored; a cap-4 file is ~250 MB.
+    path = "saved_models/cube2_pdb.pt"
 
-    pdb = PDB()
-    pdb.search(env, max_mask_size=4)
+    if Path(path).exists():
+        pdb = PDB.load(path, env=env)
+    else:
+        pdb = PDB()
+        pdb.search(env, max_mask_size=4)
+        pdb.save(path)
 
     built = [t for t in pdb.databases.values() if len(t)]
     print(f"{len(built)} tables, {sum(len(t) for t in built):,} entries")
