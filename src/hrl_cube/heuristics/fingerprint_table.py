@@ -347,9 +347,7 @@ class FingerprintTable:
             del level_keys, merged_states, witness
 
             bar.update(frontier.shape[0])
-            bar.set_postfix(
-                depth=depth, total=f"{sum(b.numel() for b in blocks):,}"
-            )
+            bar.set_postfix(depth=depth, total=f"{sum(b.numel() for b in blocks):,}")
         else:
             raise RuntimeError(
                 f"search did not terminate within max_depth={max_depth}; "
@@ -388,7 +386,9 @@ class FingerprintTable:
                 "fingerprints": self.fingerprints.cpu(),
                 "depths": self.depths.cpu(),
                 "multiplier": self.multiplier.cpu(),
-                "piece_mask": None if self.piece_mask is None else self.piece_mask.cpu(),
+                "piece_mask": None
+                if self.piece_mask is None
+                else self.piece_mask.cpu(),
                 "built_for": self.built_for,
                 "status": self.status,
                 "entries": len(self),
