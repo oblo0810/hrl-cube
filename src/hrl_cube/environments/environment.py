@@ -158,6 +158,29 @@ class Environment(ABC):
         pass
 
     @abstractmethod
+    def visible_elements(
+        self, states: torch.Tensor, piece_masks: torch.Tensor
+    ) -> torch.Tensor:
+        """Which entries of the state belong to the subgoal.
+
+        Position-indexed and *state-dependent*: an entry is visible when the
+        piece currently occupying it is named by ``piece_masks``, so the subgoal
+        follows its pieces as they move. That is what makes the result closed
+        under moves, which is what both a masked network input and a pattern
+        database key require -- a mask pinned to fixed positions would lose
+        track of a piece the moment a move carried it elsewhere.
+
+        Args:
+            states (torch.Tensor): ``[..., state_dim]`` integer states.
+            piece_masks (torch.Tensor): Identity-indexed mask over pieces,
+                shaped ``[mask_dim]`` or broadcastable to ``states``.
+
+        Returns:
+            torch.Tensor: A boolean tensor shaped like ``states``.
+        """
+        pass
+
+    @abstractmethod
     def get_masked_states(
         self, states: torch.Tensor, piece_mask: torch.Tensor
     ) -> torch.Tensor:

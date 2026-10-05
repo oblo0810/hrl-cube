@@ -186,6 +186,32 @@ class FifteenPuzzleBatch(Environment):
             return lengths, action_ids_tensor
         return lengths
 
+    def visible_elements(
+        self, states: torch.Tensor, piece_masks: torch.Tensor
+    ) -> torch.Tensor:
+        """Positions holding a masked tile, wherever that tile has moved to.
+
+        Note this is *not* the mask ``check_if_solved`` builds. That one is
+        indexed by a tile's home position and is state-independent; the two
+        agree on whether the subgoal is met, but only this one is closed under
+        moves. A key built from the other would observe a fixed window of the
+        board and lose track of any tile a move carried into it.
+
+        The blank is always visible: its position is what decides which moves
+        are legal, so an abstraction without it would not be closed either.
+        """
+        visible = piece_masks.to(states.device).bool() | self._blank_class
+
+        # ``visible`` is indexed by tile id; line it up with ``states`` so the
+        # gather below can translate it into board positions.
+        if visible.dim() == 1:
+            visible = visible.reshape((1,) * (states.dim() - 1) + (-1,))
+        elif visible.dim() < states.dim():
+            visible = visible.unsqueeze(1)
+        visible = visible.expand(*states.shape[:-1], -1)
+
+        return visible.gather(-1, states.long())
+
     def get_masked_states(
         self, states: torch.Tensor, piece_mask: torch.Tensor
     ) -> torch.Tensor:
@@ -201,15 +227,11 @@ class FifteenPuzzleBatch(Environment):
         """
         one_hot = F.one_hot(states.long(), num_classes=self.num_classes).float()
 
-        # The one-hot class axis is indexed by tile id, so an identity-indexed
-        # mask applies by plain broadcast -- no gather is needed. A position's
-        # row survives iff the tile sitting there is in the subgoal. The blank is
-        # forced visible regardless: its position is what decides which moves are
-        # legal, so hiding it would leave the worker unable to plan.
-        visible = piece_mask.to(states.device).bool() | self._blank_class
-        if states.dim() == 3 and visible.dim() == 2:
-            visible = visible.unsqueeze(1)
-        return one_hot * visible.unsqueeze(-2).to(one_hot.dtype)
+        # One nonzero per position row, so zeroing the row whose tile is hidden
+        # is the same thing the old class-axis broadcast did -- but stated in the
+        # position-indexed terms the rest of the codebase uses.
+        pos_mask = self.visible_elements(states, piece_mask)
+        return one_hot * pos_mask.unsqueeze(-1).to(one_hot.dtype)
 
     def check_if_solved(
         self, states: torch.Tensor, mask: torch.Tensor | None = None

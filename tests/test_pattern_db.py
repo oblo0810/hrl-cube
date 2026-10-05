@@ -13,14 +13,12 @@ import torch
 
 from hrl_cube.environments import make_env
 from hrl_cube.environments.cube2 import get_sticker_mask_from_piece_mask
+from hrl_cube.heuristics.keys import HIDDEN, abstract_keys, masked_state
 from hrl_cube.heuristics.pattern_db import (
-    HIDDEN,
     PDB,
     COMPLETE,
     PdbHeuristic,
-    abstract_keys,
     get_mask_from_index,
-    masked_state,
 )
 
 
@@ -62,7 +60,7 @@ def test_masked_state_matches_env_visibility(device):
     env, states = sample(device, n=64)
     mask = pmask(env, [1, 4, 6])
 
-    out = masked_state(states, mask)
+    out = masked_state(env, states, mask)
     visible = get_sticker_mask_from_piece_mask(states, mask.expand(64, -1)).bool()
 
     assert out.shape == states.shape
@@ -74,7 +72,7 @@ def test_masked_state_matches_env_visibility(device):
 
 def test_keys_are_bytes_of_state_width(device):
     env, states = sample(device, n=64)
-    keys = abstract_keys(states, pmask(env, [0, 3]))
+    keys = abstract_keys(env, states, pmask(env, [0, 3]))
 
     assert len(keys) == 64
     assert all(isinstance(k, bytes) and len(k) == env.state_dim for k in keys)
@@ -83,8 +81,8 @@ def test_keys_are_bytes_of_state_width(device):
 def test_batched_and_shared_masks_agree(device):
     env, states = sample(device, n=256)
 
-    shared = abstract_keys(states, pmask(env, [2, 5]))
-    per_state = abstract_keys(states, pmask(env, [2, 5], n=256))
+    shared = abstract_keys(env, states, pmask(env, [2, 5]))
+    per_state = abstract_keys(env, states, pmask(env, [2, 5], n=256))
 
     assert shared == per_state
 
@@ -93,7 +91,7 @@ def test_rejects_unbatched_states(device):
     env, states = sample(device, n=4)
 
     with pytest.raises(ValueError):
-        masked_state(states[0], pmask(env, [0]))
+        masked_state(env, states[0], pmask(env, [0]))
 
 
 # -- the abstraction properties -----------------------------------------------
@@ -102,7 +100,7 @@ def test_rejects_unbatched_states(device):
 def test_key_ignores_pieces_outside_the_subgoal(device):
     """States sharing a key must genuinely differ off the subgoal."""
     env, states = sample(device)
-    groups = group_by_key(abstract_keys(states, pmask(env, [0])))
+    groups = group_by_key(abstract_keys(env, states, pmask(env, [0])))
 
     # scramble() draws random lengths, so a group can hold repeats of one state.
     # What matters is that some group holds two genuinely different cubes.
@@ -119,12 +117,12 @@ def test_key_separates_different_placements(device):
     """Moving a subgoal piece must change the key."""
     env, states = sample(device, n=256)
     mask = pmask(env, [0, 3])
-    before = abstract_keys(states, mask)
+    before = abstract_keys(env, states, mask)
 
     changed = 0
     for action in range(env.num_actions):
         after_states = states[:, env.move_perm[action]]
-        after = abstract_keys(after_states, mask)
+        after = abstract_keys(env, after_states, mask)
         assert not torch.equal(states, after_states)
         changed += sum(x != y for x, y in zip(before, after))
     assert changed > 0
@@ -140,13 +138,13 @@ def test_key_is_a_homomorphism(device):
 
     for pieces in ([0], [0, 3], [1, 4, 6]):
         mask = pmask(env, pieces)
-        groups = group_by_key(abstract_keys(states, mask))
+        groups = group_by_key(abstract_keys(env, states, mask))
         representatives = [g for g in groups.values() if len(g) > 1]
         assert representatives, f"no key collisions to check for {pieces}"
 
         for action in range(env.num_actions):
             successors = states[:, env.move_perm[action]]
-            succ_keys = abstract_keys(successors, mask)
+            succ_keys = abstract_keys(env, successors, mask)
             for members in representatives:
                 first = succ_keys[members[0]]
                 assert all(succ_keys[i] == first for i in members[1:]), (
@@ -158,7 +156,7 @@ def test_key_is_a_homomorphism(device):
 def test_key_resolution_matches_abstract_state_count(device, pieces):
     """The key must be exactly as fine as (slot, orientation) per subgoal piece."""
     env, states = sample(device)
-    distinct = len(set(abstract_keys(states, pmask(env, pieces))))
+    distinct = len(set(abstract_keys(env, states, pmask(env, pieces))))
     limit = abstract_size(len(pieces))
 
     assert distinct <= limit, "key is finer than the abstraction -- table would blow up"
@@ -172,9 +170,9 @@ def test_key_equals_solved_key_exactly_when_subgoal_is_solved(device):
     env, states = sample(device)
     mask = pmask(env, [2, 5])
 
-    solved_key = abstract_keys(env._solved_state.unsqueeze(0), mask)[0]
+    solved_key = abstract_keys(env, env._solved_state.unsqueeze(0), mask)[0]
     at_goal = torch.tensor(
-        [k == solved_key for k in abstract_keys(states, mask)], device=device
+        [k == solved_key for k in abstract_keys(env, states, mask)], device=device
     )
 
     assert torch.equal(at_goal, env.check_if_solved(states, mask))
@@ -198,8 +196,8 @@ def built():
     are already covered by the key tests above.
     """
     env = make_env("Cube2x2Batch", batch_size=1, device=torch.device("cpu"))
-    pdb = PDB()
-    pdb.search(env, max_mask_size=2)
+    pdb = PDB(env)
+    pdb.search(max_mask_size=2)
     return Built(env, pdb)
 
 
@@ -359,7 +357,7 @@ def test_precompute_scales_with_mask_dim(env_name):
     # Set the cap directly rather than searching: building even the small
     # tables for a 16-piece puzzle is far too slow for a unit test, and the
     # precompute only reads ``searched_mask_size``.
-    pdb = PDB()
+    pdb = PDB(env)
     pdb.searched_mask_size = 2
 
     expected = sum(1 for i in range(2**env.mask_dim) if bin(i).count("1") > 2)
@@ -515,4 +513,4 @@ def test_load_refuses_a_stale_format(built, tmp_path):
     torch.save(payload, path)
 
     with pytest.raises(ValueError):
-        PDB.load(path)
+        PDB.load(path, built.env)

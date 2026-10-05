@@ -342,11 +342,17 @@ class Cube2x2Batch(Environment):
         states_exp = states.unsqueeze(1).expand(-1, self.num_actions, -1)
         return torch.gather(states_exp, 2, perm)
 
+    def visible_elements(
+        self, states: torch.Tensor, piece_masks: torch.Tensor
+    ) -> torch.Tensor:
+        """Stickers belonging to the masked corners, wherever those corners are."""
+        return get_sticker_mask_from_piece_mask(states, piece_masks).bool()
+
     def get_masked_states(
         self, states: torch.Tensor, piece_mask: torch.Tensor
     ) -> torch.Tensor:
         """Returns one-hot encoded and masked states for neural network processing -> [batch, 24, 6]."""
-        sticker_mask = get_sticker_mask_from_piece_mask(states, piece_mask)
+        sticker_mask = self.visible_elements(states, piece_mask)
         one_hot = torch.nn.functional.one_hot(
             states.long(), num_classes=self.num_classes
         ).float()

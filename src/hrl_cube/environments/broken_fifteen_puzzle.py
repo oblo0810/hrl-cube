@@ -179,6 +179,24 @@ class FifteenPuzzleBatch(Environment):
 
         return (matches | ~mask).all(dim=-1)
 
+    def visible_elements(
+        self, states: torch.Tensor, piece_masks: torch.Tensor
+    ) -> torch.Tensor:
+        """Positions holding a masked tile -- matching this variant's own masking.
+
+        Deliberately not the same convention as ``FifteenPuzzleBatch``: this
+        class omits the blank, and its ``check_if_solved`` reads the mask as
+        position-indexed rather than tile-indexed. That inconsistency is what
+        the module name refers to; it is kept for comparison, not for use.
+        """
+        visible = piece_masks.to(states.device).bool()
+        if visible.dim() == 1:
+            visible = visible.reshape((1,) * (states.dim() - 1) + (-1,))
+        elif visible.dim() < states.dim():
+            visible = visible.unsqueeze(1)
+        visible = visible.expand(*states.shape[:-1], -1)
+        return visible.gather(-1, states.long())
+
     def get_masked_states(
         self, states: torch.Tensor, piece_mask: torch.Tensor
     ) -> torch.Tensor:

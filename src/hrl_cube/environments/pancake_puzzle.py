@@ -160,6 +160,12 @@ class PancakePuzzleBatch(Environment):
             return lengths, action_ids_tensor
         return lengths
 
+    def visible_elements(
+        self, states: torch.Tensor, piece_masks: torch.Tensor
+    ) -> torch.Tensor:
+        """Positions holding a masked pancake, wherever that pancake has moved to."""
+        return resolve_piece_mask(states, piece_masks).bool()
+
     def get_masked_states(
         self, states: torch.Tensor, piece_mask: torch.Tensor
     ) -> torch.Tensor:
@@ -174,7 +180,7 @@ class PancakePuzzleBatch(Environment):
             torch.Tensor: The masked states ready for neural network evaluation.
         """
         one_hot = F.one_hot(states.long(), num_classes=self.num_classes).float()
-        pos_mask = resolve_piece_mask(states, piece_mask)
+        pos_mask = self.visible_elements(states, piece_mask)
         return one_hot * pos_mask.unsqueeze(-1).to(one_hot.dtype)
 
     def check_if_solved(

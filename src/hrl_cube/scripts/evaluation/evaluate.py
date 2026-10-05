@@ -75,8 +75,8 @@ def load_or_build_pdb(env: Environment, path: str | None, max_mask_size: int) ->
         print(f"Loaded pattern database from {path}")
         return pdb
 
-    pdb = PDB()
-    pdb.search(env, max_mask_size=max_mask_size)
+    pdb = PDB(env)
+    pdb.search(max_mask_size=max_mask_size)
     if path:
         pdb.save(path)
         print(f"Built pattern database and saved it to {path}")

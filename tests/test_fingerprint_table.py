@@ -1,0 +1,272 @@
+"""Tests for the sorted-fingerprint storage backend.
+
+The backend trades an exact ``bytes`` key for an int64 hash, so the tests that
+matter are the ones that pin down what makes that trade safe: a compacted table
+must answer exactly what the dict it came from answered, a collision must be
+refused rather than tolerated, and a miss must be reported rather than silently
+returning the neighbour ``searchsorted`` lands on.
+"""
+
+import pytest
+import torch
+
+from hrl_cube.environments import make_env
+from hrl_cube.heuristics.fingerprint_table import (
+    FINGERPRINT_FORMAT_VERSION,
+    FingerprintTable,
+)
+from hrl_cube.heuristics.keys import fingerprints, make_multiplier
+from hrl_cube.heuristics.pattern_db import PDB
+
+ENV_NAMES = ["Cube2x2Batch", "FifteenPuzzleBatch", "PancakePuzzleBatch"]
+SEED = 4242
+
+
+@pytest.fixture
+def device():
+    return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
+def small_pdb(env_name, device, max_mask_size=1):
+    """A database small enough to build per test, on every environment.
+
+    The default depth budget is generous because the real depths are not
+    comparable across puzzles: a 2-piece cube subgoal finishes at 5, the same
+    subgoal on the 15-puzzle needs 33.
+    """
+    env = make_env(env_name, batch_size=1, device=device)
+    pdb = PDB(env)
+    pdb.search(max_mask_size=max_mask_size)
+    return env, pdb
+
+
+def probe_states(env_name, device, n=256, seed=0):
+    env = make_env(env_name, batch_size=n, device=device)
+    torch.manual_seed(seed)
+    env.scramble(12)
+    return env.state.clone()
+
+
+# -- the conversion is faithful ----------------------------------------------
+
+
+@pytest.mark.parametrize("env_name", ENV_NAMES)
+def test_compacting_preserves_every_answer(env_name, device):
+    """A compacted database must be indistinguishable from the dict one."""
+    env, pdb = small_pdb(env_name, device)
+    states = probe_states(env_name, device)
+    mask = torch.zeros(env.mask_dim, device=device)
+    mask[1] = 1.0
+
+    before = pdb.get(states, mask)
+    pdb.compact()
+    assert pdb.fingerprint_tables, "nothing was compacted"
+    assert torch.equal(pdb.get(states, mask), before)
+
+
+@pytest.mark.parametrize("env_name", ENV_NAMES)
+def test_keys_recomputed_from_bytes_match_keys_from_states(env_name, device):
+    """The conversion reads the stored key bytes rather than re-deriving them.
+
+    That is only valid because a dict key *is* the masked state, cast to uint8.
+    If the two ever drifted, every compacted lookup would miss.
+    """
+    env, pdb = small_pdb(env_name, device)
+    states = probe_states(env_name, device)
+    mask = torch.zeros(env.mask_dim, device=device)
+    mask[1] = 1.0
+
+    index = int((mask.long() * 2 ** torch.arange(env.mask_dim - 1, -1, -1, device=device)).sum())
+    pdb.compact([index])
+    table = pdb.fingerprint_tables[index]
+
+    from_states = fingerprints(env, states, mask, table.multiplier)
+    _, found = table.lookup(env, states, mask)
+
+    assert found.all()
+    assert torch.isin(from_states, table.fingerprints).all()
+
+
+# -- the guarantees ----------------------------------------------------------
+
+
+def test_duplicate_fingerprints_are_refused():
+    """A collision must stop the build, not be averaged over."""
+    multiplier = make_multiplier(4, SEED)
+    with pytest.raises(ValueError, match="duplicate"):
+        FingerprintTable(
+            torch.tensor([7, 3, 7], dtype=torch.int64),
+            torch.tensor([1, 2, 3], dtype=torch.uint8),
+            multiplier,
+        )
+
+
+def test_unsorted_input_is_sorted_and_stays_paired(device):
+    """Depths must follow their fingerprints through the sort."""
+    multiplier = make_multiplier(4, SEED, device)
+    table = FingerprintTable(
+        torch.tensor([30, 10, 20], dtype=torch.int64, device=device),
+        torch.tensor([3, 1, 2], dtype=torch.uint8, device=device),
+        multiplier,
+    )
+
+    assert table.fingerprints.tolist() == [10, 20, 30]
+    assert table.depths.tolist() == [1, 2, 3]
+
+
+@pytest.mark.parametrize("env_name", ENV_NAMES)
+def test_a_missing_key_is_reported_not_guessed(env_name, device):
+    """``searchsorted`` returns an insertion point; a miss must not read as a hit."""
+    env, pdb = small_pdb(env_name, device)
+    mask = torch.zeros(env.mask_dim, device=device)
+    mask[1] = 1.0
+    index = int((mask.long() * 2 ** torch.arange(env.mask_dim - 1, -1, -1, device=device)).sum())
+    pdb.compact([index])
+    table = pdb.fingerprint_tables[index]
+
+    # Drop the first half of the table, then query keys that were in it.
+    states = probe_states(env_name, device)
+    kept = len(table) // 2
+    pruned = FingerprintTable(
+        table.fingerprints[kept:], table.depths[kept:], table.multiplier, presorted=True
+    )
+
+    _, found = pruned.lookup(env, states, mask)
+    assert not found.all(), "pruning the table should have produced misses"
+
+    # Whatever is still present must answer identically to the full table.
+    full_values, _ = table.lookup(env, states, mask)
+    pruned_values, found = pruned.lookup(env, states, mask)
+    assert torch.equal(pruned_values[found], full_values[found])
+
+
+def test_lookup_refuses_a_device_mismatch(device):
+    if device.type != "cuda":
+        pytest.skip("needs two devices")
+    env, pdb = small_pdb("Cube2x2Batch", torch.device("cpu"))
+    pdb.compact()
+    index, table = next(iter(pdb.fingerprint_tables.items()))
+    states = probe_states("Cube2x2Batch", device, n=8)
+
+    with pytest.raises(ValueError, match="device"):
+        table.lookup(env, states, torch.ones(env.mask_dim, device=device))
+
+
+# -- persistence -------------------------------------------------------------
+
+
+@pytest.mark.parametrize("env_name", ENV_NAMES)
+def test_save_load_round_trip(env_name, device, tmp_path):
+    env, pdb = small_pdb(env_name, device)
+    pdb.compact()
+    index, table = next(iter(pdb.fingerprint_tables.items()))
+
+    path = tmp_path / "table.pt"
+    table.save(path)
+    back = FingerprintTable.load(path, device=device)
+
+    assert torch.equal(back.fingerprints, table.fingerprints)
+    assert torch.equal(back.depths, table.depths)
+    assert torch.equal(back.multiplier, table.multiplier)
+    assert back.built_for == table.built_for
+    assert back.status == table.status
+
+    states = probe_states(env_name, device)
+    mask = table.piece_mask
+    assert torch.equal(back.lookup(env, states, mask)[0], table.lookup(env, states, mask)[0])
+
+
+def test_load_refuses_a_stale_format(device, tmp_path):
+    env, pdb = small_pdb("Cube2x2Batch", device)
+    pdb.compact()
+    path = tmp_path / "table.pt"
+    next(iter(pdb.fingerprint_tables.values())).save(path)
+
+    payload = torch.load(path, weights_only=False)
+    payload["format"] = FINGERPRINT_FORMAT_VERSION + 1
+    torch.save(payload, path)
+
+    with pytest.raises(ValueError, match="format"):
+        FingerprintTable.load(path)
+
+
+def test_pdb_save_refuses_to_drop_compacted_tables(device, tmp_path):
+    """Saving silently without them would lose the data."""
+    env, pdb = small_pdb("Cube2x2Batch", device)
+    pdb.compact()
+
+    with pytest.raises(ValueError, match="compacted"):
+        pdb.save(tmp_path / "pdb.pt")
+
+
+# -- the tensor-space builder -------------------------------------------------
+
+
+@pytest.mark.parametrize("env_name", ENV_NAMES)
+def test_build_reproduces_the_dict_builder(env_name, device):
+    """The tensor BFS and the dict BFS must agree entry for entry.
+
+    Stage one of trusting it at 88M: a disagreement here is far cheaper to find
+    than one in a table too large to cross-check against anything.
+    """
+    env, pdb = small_pdb(env_name, device, max_mask_size=2)
+    multiplier = make_multiplier(env.state_dim, SEED, device)
+
+    mask = torch.zeros(env.mask_dim, device=device)
+    mask[[0, 1]] = 1.0
+    index = int((mask.long() * 2 ** torch.arange(env.mask_dim - 1, -1, -1, device=device)).sum())
+
+    from_dict = FingerprintTable.from_dict_table(pdb.databases[index], multiplier)
+    from_bfs = FingerprintTable.build(env, mask, multiplier, progress=False)
+
+    assert torch.equal(from_bfs.fingerprints, from_dict.fingerprints)
+    assert torch.equal(from_bfs.depths, from_dict.depths)
+
+
+def test_build_is_independent_of_chunk_size(device):
+    """Chunking must not change the result.
+
+    A chunk is filtered against the depths already finished *and* against the
+    sub-blocks earlier chunks of the same level produced. Without that second
+    check the same new key returns from every chunk that can reach it: the
+    answer stays correct but the level accumulator grows to a multiple of the
+    level it holds, which is what exhausts memory at scale.
+    """
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    multiplier = make_multiplier(env.state_dim, SEED, device)
+    mask = torch.zeros(env.mask_dim, device=device)
+    mask[[0, 1, 2]] = 1.0
+
+    one_chunk = FingerprintTable.build(env, mask, multiplier, progress=False)
+    many_chunks = FingerprintTable.build(
+        env, mask, multiplier, chunk_size=64, progress=False
+    )
+
+    assert len(one_chunk) == 9072  # P(8,3) * 3**3
+    assert torch.equal(many_chunks.fingerprints, one_chunk.fingerprints)
+    assert torch.equal(many_chunks.depths, one_chunk.depths)
+
+
+def test_build_refuses_to_stop_early(device):
+    """A table truncated by the safety limit would be silently incomplete."""
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    multiplier = make_multiplier(env.state_dim, SEED, device)
+    mask = torch.zeros(env.mask_dim, device=device)
+    mask[[0, 1]] = 1.0  # needs depth 5
+
+    with pytest.raises(RuntimeError, match="max_depth"):
+        FingerprintTable.build(env, mask, multiplier, max_depth=3, progress=False)
+
+
+def test_build_records_what_it_was_built_for(device):
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    multiplier = make_multiplier(env.state_dim, SEED, device)
+    mask = torch.zeros(env.mask_dim, device=device)
+    mask[0] = 1.0
+
+    table = FingerprintTable.build(env, mask, multiplier, progress=False)
+
+    assert table.built_for["env"] == "Cube2x2Batch"
+    assert table.built_for["moves"] == list(env.move_names)
+    assert torch.equal(table.piece_mask, mask)
+    assert int(table.depths.min()) == 0, "the solved state must sit at depth 0"

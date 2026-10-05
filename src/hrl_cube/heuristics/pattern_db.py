@@ -21,73 +21,32 @@ standard library debugger.
 
 from __future__ import annotations
 from collections import defaultdict
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
 import torch
 from tqdm import tqdm
 
-from hrl_cube.environments.cube2 import Cube2x2Batch, get_sticker_mask_from_piece_mask
+from hrl_cube.environments.cube2 import Cube2x2Batch
 from hrl_cube.environments.environment import Environment
 from hrl_cube.heuristics.base import MaskedHeuristic
-
-# Stand-in colour for a sticker outside the subgoal. Any value outside the
-# environment's own range works; it must not be 0, because 0 is a real colour
-# and reusing it would make "hidden" indistinguishable from "white" in the key.
-#
-# On the 2x2 that ambiguity happens to be unreachable -- each slot owns a
-# disjoint triple of sticker positions and no corner carries three white
-# stickers, so simply zeroing hidden stickers is already injective there. It is
-# not on the other environments, where piece id 0 is an ordinary maskable value, so the sentinel is what lets this key function move to them unchanged.
-HIDDEN = 99
+from hrl_cube.heuristics.fingerprint_table import FingerprintTable
+from hrl_cube.heuristics.keys import (
+    HIDDEN,
+    abstract_keys,
+    env_fingerprint,
+    make_multiplier,
+)
 
 # Bumped whenever the saved layout or the key encoding changes, so an old file
 # is refused rather than silently misread.
 PDB_FORMAT_VERSION = 1
 
-
-def masked_state(states: torch.Tensor, piece_masks: torch.Tensor) -> torch.Tensor:
-    """Blank out every sticker that does not belong to the subgoal.
-
-    Args:
-        states: ``[N, state_dim]`` integer tensor of states.
-        piece_masks: ``[mask_dim]`` (one subgoal for the whole batch) or
-            ``[N, mask_dim]`` bool/int tensor selecting the subgoal pieces.
-
-    Returns:
-        ``[N, state_dim]`` integer tensor: the state's own colours where the
-        sticker belongs to a selected piece, ``HIDDEN`` everywhere else.
-    """
-    if states.dim() != 2:
-        raise ValueError(f"states must be [N, state_dim], got {tuple(states.shape)}")
-
-    # The visibility mask is recomputed from the state, so it tracks the pieces
-    # as they move rather than staying pinned to their home slots. That is what
-    # makes the result depend only on where the subgoal pieces are.
-    visible = get_sticker_mask_from_piece_mask(states, piece_masks).bool()
-    return torch.where(visible, states, HIDDEN)
-
-
-def abstract_keys(states: torch.Tensor, piece_masks: torch.Tensor) -> list[bytes]:
-    """Hashable abstract keys for a batch of states -- the pattern database index.
-
-    One ``bytes`` of length ``state_dim`` per state. ``bytes`` rather than a
-    tuple of ints because a table holds millions of these and a 24-int tuple
-    costs roughly four times as much memory as the equivalent byte string.
-
-    Reading keys forces a host synchronisation, so build tables and evaluate
-    lookups in large batches rather than per state.
-
-    Args:
-        states: ``[N, state_dim]`` integer tensor of states.
-        piece_masks: ``[mask_dim]`` or ``[N, mask_dim]``, as for ``masked_state``.
-
-    Returns:
-        A list of ``N`` keys. Two states share a key exactly when their subgoal
-        pieces sit in the same slots with the same orientation.
-    """
-    packed = masked_state(states, piece_masks).to(torch.uint8).cpu().numpy()
-    return [row.tobytes() for row in packed]
+# Default seed for the fingerprint multiplier. Fixed so two databases built from
+# the same tables compact identically; override per database if a collision check
+# ever fails.
+PDB_FINGERPRINT_SEED = 0x5CA1AB1E
 
 
 UNBUILT = 0
@@ -106,19 +65,16 @@ def _as_batched_masks(piece_masks: torch.Tensor, batch: int) -> torch.Tensor:
     return piece_masks
 
 
-def _env_fingerprint(env: Environment) -> dict:
-    """Identity a saved table has to match to be safe to reuse.
+def _subgoal_indices(mask_dim: int, max_mask_size: int) -> list[int]:
+    """Table indices for every subgoal naming at most ``max_mask_size`` pieces.
 
-    ``move_names`` is in here because a table is distances *in a metric*: the
-    same puzzle with half-turns added would make every stored value wrong while
-    every shape still lined up.
+    Piece 0 is the most significant bit, matching ``get_index_from_mask``.
     """
-    return {
-        "env": type(env).__name__,
-        "state_dim": env.state_dim,
-        "mask_dim": env.mask_dim,
-        "moves": list(env.move_names),
-    }
+    indices = []
+    for size in range(min(max_mask_size, mask_dim) + 1):
+        for pieces in combinations(range(mask_dim), size):
+            indices.append(sum(1 << (mask_dim - 1 - piece) for piece in pieces))
+    return sorted(indices)
 
 
 class PdbDict:
@@ -184,14 +140,25 @@ def get_mask_from_index(
 class PDB:
     """Pattern databases for every subgoal, indexed by the piece mask's bits."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self, env: Environment, fingerprint_seed: int = PDB_FINGERPRINT_SEED
+    ) -> None:
+        # Computing a key needs the environment (``visible_elements`` is the one
+        # part of it that varies), so a database is tied to one from the start
+        # rather than borrowing it per call.
+        self.env = env
         # Only a handful of the 2**mask_dim subgoals are usually touched, so
         # tables are created on first write rather than all allocated up front.
         self.databases: defaultdict[int, PdbDict] = defaultdict(PdbDict)
         self.searched_mask_size = 0
-        # Set by ``search``; saved alongside the tables so a reload can refuse
-        # to hand cube tables to a puzzle that would read them as nonsense.
-        self.built_for: dict | None = None
+        # Saved alongside the tables so a reload can refuse to hand cube tables
+        # to a puzzle that would read them as nonsense.
+        self.built_for = env_fingerprint(env)
+        # Tables compacted by ``compact``; consulted ahead of ``databases`` in
+        # ``get``, where they answer a whole subgoal in one vectorized lookup.
+        self.fingerprint_tables: dict[int, FingerprintTable] = {}
+        self.fingerprint_seed = fingerprint_seed
+        self.multiplier = make_multiplier(env.state_dim, fingerprint_seed, env.device)
 
     def add(
         self,
@@ -216,7 +183,7 @@ class PDB:
         # One device-to-host transfer per tensor rather than one per row. A
         # per-row ``int(...)`` on a CUDA tensor costs a full sync each time,
         # which dominates everything else this method does.
-        keys = abstract_keys(states, piece_masks)
+        keys = abstract_keys(self.env, states, piece_masks)
         indices = get_index_from_mask(piece_masks).tolist()
 
         # Accumulate in a plain list and build the tensor once at the end.
@@ -239,6 +206,11 @@ class PDB:
     ) -> torch.Tensor:
         """Look up the stored distance for each state under its subgoal.
 
+        Rows are grouped by subgoal first, so a subgoal backed by a
+        ``FingerprintTable`` is answered with one vectorized lookup instead of a
+        python iteration -- which is the whole point of compacting it. Rows on
+        dict-backed subgoals take the ``bytes`` path as before.
+
         Raises:
             KeyError: if a state's key is absent. A complete table holds every
                 reachable state, so a miss means the table is unbuilt or the key
@@ -249,9 +221,54 @@ class PDB:
             ``[N]`` float tensor on ``states.device``.
         """
         piece_masks = _as_batched_masks(piece_masks, states.shape[0])
-        keys = abstract_keys(states, piece_masks)
         indices = get_index_from_mask(piece_masks).tolist()
 
+        # Nothing compacted is the common case, and it needs no partitioning:
+        # one key computation for the whole batch, as before.
+        if not self.fingerprint_tables:
+            keys = abstract_keys(self.env, states, piece_masks)
+            return self._resolve_dict_rows(keys, indices, states.device)
+
+        # Otherwise split the batch once. Grouping *every* subgoal instead would
+        # mean one ``abstract_keys`` call -- and one device sync -- per group,
+        # which costs far more than it saves across many dict-backed subgoals.
+        compacted_rows: defaultdict[int, list[int]] = defaultdict(list)
+        dict_rows: list[int] = []
+        for row, index in enumerate(indices):
+            if index in self.fingerprint_tables:
+                compacted_rows[index].append(row)
+            else:
+                dict_rows.append(row)
+
+        values = torch.empty(
+            states.shape[0], dtype=torch.float32, device=states.device
+        )
+
+        for index, rows in compacted_rows.items():
+            row_index = torch.tensor(rows, device=states.device)
+            found_values, found = self.fingerprint_tables[index].lookup(
+                self.env, states[row_index], piece_masks[row_index]
+            )
+            if not bool(found.all()):
+                raise KeyError(
+                    f"{int((~found).sum())} keys missing from subgoal "
+                    f"{index}'s fingerprint table"
+                )
+            values[row_index] = found_values
+
+        if dict_rows:
+            row_index = torch.tensor(dict_rows, device=states.device)
+            keys = abstract_keys(self.env, states[row_index], piece_masks[row_index])
+            values[row_index] = self._resolve_dict_rows(
+                keys, [indices[row] for row in dict_rows], states.device
+            )
+
+        return values
+
+    def _resolve_dict_rows(
+        self, keys: list[bytes], indices: list[int], device: torch.device
+    ) -> torch.Tensor:
+        """Look ``keys`` up in their dict tables, one tensor write at the end."""
         values = []
         for key, index in zip(keys, indices):
             table = self.databases.get(index)
@@ -261,7 +278,35 @@ class PDB:
                 raise KeyError(f"key missing from subgoal {index}'s table")
             values.append(table[key])
 
-        return torch.tensor(values, dtype=torch.float32, device=states.device)
+        return torch.tensor(values, dtype=torch.float32, device=device)
+
+    def compact(self, indices: list[int] | None = None) -> None:
+        """Replace dict tables with fingerprint tables, in place.
+
+        Roughly fourteen times smaller and looked up without leaving the device.
+        The dict form is kept for building -- it is what a BFS needs for O(1)
+        membership -- so this is the step that turns a finished database into one
+        you would ship.
+
+        Args:
+            indices: Subgoals to compact. Defaults to every non-empty one.
+        """
+        if indices is None:
+            indices = [i for i, t in self.databases.items() if len(t)]
+
+        for index in indices:
+            table = self.databases[index]
+            self.fingerprint_tables[index] = FingerprintTable.from_dict_table(
+                table,
+                self.multiplier,
+                piece_mask=get_mask_from_index(
+                    torch.tensor([index], device=self.env.device),
+                    mask_dim=self.env.mask_dim,
+                ).flatten(),
+                built_for=self.built_for,
+                device=self.env.device,
+            )
+            del self.databases[index]
 
     def change_status(
         self,
@@ -280,6 +325,13 @@ class PDB:
         rather than saved one tensor each, so the file is a handful of objects
         however many subgoals it holds.
         """
+        if self.fingerprint_tables:
+            raise ValueError(
+                f"{len(self.fingerprint_tables)} subgoals are compacted and this "
+                "format only stores dict tables; save them with "
+                "FingerprintTable.save, or compact after saving"
+            )
+
         Path(path).parent.mkdir(parents=True, exist_ok=True)
 
         indices, sizes, statuses = [], [], []
@@ -320,14 +372,14 @@ class PDB:
         )
 
     @classmethod
-    def load(cls, path: str | Path, env: Environment | None = None) -> "PDB":
+    def load(cls, path: str | Path, env: Environment) -> "PDB":
         """Rebuild a ``PDB`` written by ``save``.
 
         Args:
             path: File written by ``save``.
-            env: If given, the environment the tables are about to be used with.
-                A mismatch against what they were built for raises rather than
-                producing a heuristic that is quietly wrong.
+            env: The environment the tables will be queried with. Required
+                because keys cannot be computed without it, and checked against
+                what the tables were built for rather than assumed to match.
 
         Raises:
             ValueError: on a format, sentinel, or environment mismatch.
@@ -342,13 +394,13 @@ class PDB:
             raise ValueError(
                 f"{path} was keyed with HIDDEN={payload.get('hidden')}, this build uses {HIDDEN}"
             )
-        if env is not None and payload["built_for"] != _env_fingerprint(env):
+        if payload["built_for"] != env_fingerprint(env):
             raise ValueError(
                 f"{path} holds tables for {payload['built_for']}, "
-                f"not {_env_fingerprint(env)}"
+                f"not {env_fingerprint(env)}"
             )
 
-        pdb = cls()
+        pdb = cls(env)
         pdb.searched_mask_size = payload["searched_mask_size"]
         pdb.built_for = payload["built_for"]
 
@@ -374,9 +426,8 @@ class PDB:
 
     def search(
         self,
-        env: Environment,
         max_mask_size: int = 4,
-        max_depth: int = 14,
+        max_depth: int = 64,
     ) -> None:
         """Fill the tables by breadth-first search outward from the solved state.
 
@@ -388,24 +439,28 @@ class PDB:
         table doubles as the visited set.
 
         Args:
-            env: Supplies the solved state and ``expand``; its ``mask_dim``
-                decides how many subgoals there are.
             max_mask_size: Build only subgoals selecting at most this many
                 pieces. 4 is roughly 1.2 GB of RAM and about a minute; 5 and
                 above grow steeply (91M entries and up).
-            max_depth: Safety limit only. The search stops on its own once a
-                level produces nothing new, which happens well before this.
+            max_depth: Safety limit. The search stops on its own once a level
+                produces nothing new; reaching this instead means the table
+                would be incomplete, so it raises rather than returning one.
+                Note how far from puzzle-specific the real depths are: a 2-piece
+                cube subgoal needs 5, the same on the 15-puzzle needs 33.
+
+        Raises:
+            RuntimeError: if a subgoal does not finish within ``max_depth``.
         """
-        solved = env.reset()
+        solved = self.env.reset()
 
-        for mask_idx in tqdm(range(2**env.mask_dim)):
+        # Enumerate the subgoals that will actually be built rather than walking
+        # all 2**mask_dim and discarding most: at mask_dim=16 that is 65,536
+        # iterations to produce 17 tables, and it only gets worse for the 3x3.
+        for mask_idx in tqdm(_subgoal_indices(self.env.mask_dim, max_mask_size)):
             mask = get_mask_from_index(
-                torch.tensor([mask_idx], device=env.device),
-                mask_dim=env.mask_dim,
+                torch.tensor([mask_idx], device=self.env.device),
+                mask_dim=self.env.mask_dim,
             ).flatten()
-
-            if mask.count_nonzero() > max_mask_size:
-                continue
 
             self.change_status(mask_idx, BUILDING)
 
@@ -421,16 +476,16 @@ class PDB:
             self.add(
                 frontier_states,
                 mask,
-                torch.zeros(frontier_states.shape[0], device=env.device),
+                torch.zeros(frontier_states.shape[0], device=self.env.device),
             )
 
             for depth in range(1, max_depth + 1):
-                flattened = env.expand(frontier_states).flatten(0, 1)
+                flattened = self.env.expand(frontier_states).flatten(0, 1)
 
                 new = self.add(
                     flattened,
                     mask,
-                    torch.ones(flattened.shape[0], device=env.device) * depth,
+                    torch.ones(flattened.shape[0], device=self.env.device) * depth,
                 )
 
                 # Only first-seen keys continue. Without this filter the frontier
@@ -440,11 +495,18 @@ class PDB:
                     break
 
                 frontier_states = flattened[new]
+            else:
+                # Falling out of the loop means the frontier never emptied, so
+                # the table is missing everything deeper. Silently returning it
+                # produced tables 13% complete on the 15-puzzle.
+                raise RuntimeError(
+                    f"subgoal {mask_idx} did not finish within max_depth="
+                    f"{max_depth}; {len(self.databases[mask_idx]):,} entries so far"
+                )
 
             self.change_status(mask_idx, COMPLETE)
 
         self.searched_mask_size = max(self.searched_mask_size, max_mask_size)
-        self.built_for = _env_fingerprint(env)
 
 
 class PdbHeuristic(MaskedHeuristic):
@@ -456,13 +518,13 @@ class PdbHeuristic(MaskedHeuristic):
         env: Environment,
         pdb: PDB | None = None,
         max_mask_size: int = 4,
-        max_depth: int = 14,
+        max_depth: int = 64,
     ) -> None:
         self.env = env
         self.device = env.device
         if pdb is None:
-            pdb = PDB()
-            pdb.search(env, max_mask_size=max_mask_size, max_depth=max_depth)
+            pdb = PDB(env)
+            pdb.search(max_mask_size=max_mask_size, max_depth=max_depth)
         self.pdb = pdb
         self.max_mask_size = self.pdb.searched_mask_size
         self.submask_indeces = self.precompute_submask_indeces()
@@ -564,8 +626,8 @@ if __name__ == "__main__":
     if Path(path).exists():
         pdb = PDB.load(path, env=env)
     else:
-        pdb = PDB()
-        pdb.search(env, max_mask_size=4)
+        pdb = PDB(env)
+        pdb.search(max_mask_size=4)
         pdb.save(path)
 
     built = [t for t in pdb.databases.values() if len(t)]
