@@ -145,11 +145,11 @@ def run_experiment(
     # --- Scramble one cube and capture the exact moves ---
     env.reset()
     k_values = torch.tensor([num_pieces], device=device)  # all pieces visible
-    
+
     lengths, action_ids = env.scramble(
         scramble_length, k_values=k_values, return_action_ids=True
     )
-    
+
     actual_length = lengths[0].item()
     action_ids_applied = action_ids[:actual_length, 0]
 
@@ -165,9 +165,12 @@ def run_experiment(
     # --- Select orderings to test ---
     if exhaustive:
         import math
+
         total_perms = math.factorial(num_pieces)
         if total_perms > 100_000:
-            print(f"\n  Warning: Exhaustive mode will evaluate {total_perms:,} orderings! This will take a long time.")
+            print(
+                f"\n  Warning: Exhaustive mode will evaluate {total_perms:,} orderings! This will take a long time."
+            )
         orderings = list(itertools.permutations(range(num_pieces)))
         print(f"\n  Testing ALL {total_perms:,} orderings...")
     else:
@@ -220,7 +223,9 @@ def run_experiment(
     if manager_ordering is not None:
         mgr = evaluate_ordering_verbose(worker, scramble_state, manager_ordering)
         if not mgr["success"]:
-            print(f"\n  Blind manager ordering {list(manager_ordering)} FAILED on this puzzle.")
+            print(
+                f"\n  Blind manager ordering {list(manager_ordering)} FAILED on this puzzle."
+            )
         else:
             cheaper = sum(1 for m in moves_list if m < mgr["total_moves"])
             tied = sum(1 for m in moves_list if m == mgr["total_moves"])
@@ -240,7 +245,10 @@ if __name__ == "__main__":
         "--model", type=str, required=True, help="Path to trained worker checkpoint"
     )
     parser.add_argument(
-        "--env", type=str, default="Cube2x2Batch", help="Environment name (default: Cube2x2Batch)"
+        "--env",
+        type=str,
+        default="Cube2x2Batch",
+        help="Environment name (default: Cube2x2Batch)",
     )
     parser.add_argument(
         "--num-orderings",

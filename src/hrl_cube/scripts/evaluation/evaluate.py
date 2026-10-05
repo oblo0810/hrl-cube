@@ -86,11 +86,14 @@ def load_or_build_pdb(env: Environment, path: str | None, max_mask_size: int) ->
 def build_worker(
     kind: str,
     solver: Solver,
-    pdb_path: str | None,
-    pdb_max_mask_size: int,
+    pdb: PDB | None,
     max_expansions: int,
 ) -> WorkerAgent:
-    """Assemble the agent that performs every subgoal solve in this run."""
+    """Assemble the agent that performs every subgoal solve in a run.
+
+    Takes an already-loaded ``pdb`` so that a multi-worker run shares one set of
+    tables rather than rebuilding them per worker.
+    """
     if kind not in WORKER_KINDS:
         raise ValueError(f"worker must be one of {WORKER_KINDS}, got {kind!r}")
 
@@ -98,34 +101,37 @@ def build_worker(
 
     if kind == "net":
         heuristic: MaskedHeuristic = LearnedHeuristic(solver.worker_net, env)
-        print("Worker: learned network")
+        description = "learned network"
     else:
-        pdb = load_or_build_pdb(env, pdb_path, pdb_max_mask_size)
+        if pdb is None:
+            raise ValueError(f"worker {kind!r} needs a pattern database")
         pdb_heuristic = PdbHeuristic(env, pdb=pdb)
         covered = pdb_heuristic.max_mask_size
 
         if kind == "pdb":
             heuristic = pdb_heuristic
-            print(
-                f"Worker: pattern database only -- exact for |S| <= {covered}, "
+            description = (
+                f"pattern database only -- exact for |S| <= {covered}, "
                 f"max-over-sub-subsets above that"
             )
         else:
             heuristic = SplitHeuristic(
                 pdb_heuristic, LearnedHeuristic(solver.worker_net, env)
             )
-            print(
-                f"Worker: pattern database for |S| <= {covered}, "
+            description = (
+                f"pattern database for |S| <= {covered}, "
                 f"learned network for |S| > {covered}"
             )
 
-    return WorkerAgent(
+    agent = WorkerAgent(
         env=env,
         heuristic=heuristic,
         max_expansions=max_expansions,
         weight=1.0,
         batch_size=100,
     )
+    agent.description = description
+    return agent
 
 
 def evaluate_ordering(
@@ -169,134 +175,115 @@ def evaluate_ordering(
     }
 
 
-def run_evaluation(
-    manager_path: str,
-    worker_path: str,
-    num_cubes: int = 100,
-    scramble_length: int = 14,
-    backtrack: bool = False,
-    hybrid: bool = False,
-    static: bool = False,
-    env_name: str | None = None,
-    worker_kind: str = "net",
-    pdb_path: str | None = None,
-    pdb_max_mask_size: int = 4,
-    max_expansions: int = 10_000,
-):
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Device: {device}\n")
+def generate_test_cases(
+    env: Environment,
+    num_cubes: int,
+    scramble_length: int,
+    seed: int | None,
+) -> list[tuple[torch.Tensor, list[int]]]:
+    """Scrambled states paired with the random ordering each is scored against.
 
-    solver = Solver(worker_path, manager_path, device, env_name=env_name)
-    env = solver.env
+    Both are drawn once and replayed for every worker. Without that, a run of
+    ``--all`` would compare workers on different puzzles *and* different random
+    orderings, and none of the differences between them would mean anything.
+    """
+    if seed is not None:
+        torch.manual_seed(seed)
+        random.seed(seed)
 
-    # Every solve in this run -- the manager's, the baselines', and the direct
-    # one -- goes through this single agent, so the comparison between them is
-    # not confounded by which worker each happened to use.
-    solver.worker = build_worker(
-        worker_kind, solver, pdb_path, pdb_max_mask_size, max_expansions
-    )
+    cases = []
+    for _ in range(num_cubes):
+        env.reset()
+        env.scramble(max_len=scramble_length)
+        ordering = list(range(env.mask_dim))
+        random.shuffle(ordering)
+        cases.append((env.state[0].clone(), ordering))
+    return cases
+
+
+def evaluate_worker(
+    solver: Solver,
+    cases: list[tuple[torch.Tensor, list[int]]],
+    backtrack: bool,
+    hybrid: bool,
+    static: bool,
+    label: str,
+) -> dict:
+    """Run every selected evaluation for whichever worker ``solver`` is holding."""
     worker = solver.worker
-    print()
+    env = solver.env
+    device = solver.device
 
-    # Without this line a blind manager's results read exactly like a sighted
-    # one's, and the [MANAGER] row below would look state-conditional when it
-    # is really a single fixed schedule replayed on every puzzle.
-    if solver.manager_net.blind:
-        print("Manager is BLIND -- one fixed ordering on every puzzle:")
-        print(f"  {blind_ordering(solver.manager_net, env.mask_dim, device)}\n")
-
-    # Metrics
     stats = {
         "manager": {"successes": 0, "moves": [], "expansions": []},
         "random": {"successes": 0, "moves": [], "expansions": []},
-        "no_hrl": {
-            "successes": 0,
-            "moves": [],
-            "expansions": [],
-        },  # Try to solve all 8 at once
+        "no_hrl": {"successes": 0, "moves": [], "expansions": []},
     }
     if backtrack:
         stats["manager_backtrack"] = {
-            "successes": 0,
-            "moves": [],
-            "expansions": [],
-            "tries": [],
+            "successes": 0, "moves": [], "expansions": [], "tries": []
         }
     if hybrid:
         stats["manager_hybrid"] = {"successes": 0, "moves": [], "expansions": []}
     if static:
         stats["static_hybrid"] = {"successes": 0, "moves": [], "expansions": []}
 
-    test_states = []
-    for _ in range(num_cubes):
-        env.reset()
-        env.scramble(max_len=scramble_length)
-        test_states.append(env.state[0].clone())
+    def record(bucket, moves, expansions, tries=None):
+        stats[bucket]["successes"] += 1
+        stats[bucket]["moves"].append(moves)
+        stats[bucket]["expansions"].append(expansions)
+        if tries is not None:
+            stats[bucket]["tries"].append(tries)
 
-    for i in tqdm(range(num_cubes), desc="Evaluating Baselines"):
-        state = test_states[i]
+    for state, rand_ordering in tqdm(cases, desc=f"Evaluating [{label}]"):
+        # 1. Manager
+        res = solver.solve(state)
+        if res.get("success"):
+            record("manager", res["total_moves"], res.get("total_expansions", 0))
 
-        # 1. Manager Performance
-        mgr_res = solver.solve(state)
-        if mgr_res.get("success"):
-            stats["manager"]["successes"] += 1
-            stats["manager"]["moves"].append(mgr_res["total_moves"])
-            stats["manager"]["expansions"].append(mgr_res.get("total_expansions", 0))
-
-        # 1b. Manager Backtrack Performance
+        # 1b. Manager with backtracking
         if backtrack:
-            mgr_bt_res = solver.solve_backtracking(state, max_tries=100)
-            if mgr_bt_res.get("success"):
-                stats["manager_backtrack"]["successes"] += 1
-                stats["manager_backtrack"]["moves"].append(mgr_bt_res["total_moves"])
-                stats["manager_backtrack"]["expansions"].append(
-                    mgr_bt_res.get("total_expansions", 0)
+            res = solver.solve_backtracking(state, max_tries=100)
+            if res.get("success"):
+                record(
+                    "manager_backtrack",
+                    res["total_moves"],
+                    res.get("total_expansions", 0),
+                    res.get("tries", 0),
                 )
-                stats["manager_backtrack"]["tries"].append(mgr_bt_res.get("tries", 0))
 
-        # 1c. Manager Hybrid Performance
+        # 1c. Manager, then one full shot for whatever is left
         if hybrid:
-            mgr_hyb_res = solver.solve_hybrid(state, hrl_steps=env.mask_dim // 2)
-            if mgr_hyb_res.get("success"):
-                stats["manager_hybrid"]["successes"] += 1
-                stats["manager_hybrid"]["moves"].append(mgr_hyb_res["total_moves"])
-                stats["manager_hybrid"]["expansions"].append(
-                    mgr_hyb_res.get("total_expansions", 0)
-                )
+            res = solver.solve_hybrid(state, hrl_steps=env.mask_dim // 2)
+            if res.get("success"):
+                record("manager_hybrid", res["total_moves"], res.get("total_expansions", 0))
 
-        # 1d. Static Hybrid Performance
+        # 1d. The same shape of schedule, but fixed rather than chosen
         if static:
-            half_mask = env.mask_dim // 2
-            static_res = evaluate_ordering(
-                worker, state, list(range(half_mask)), one_shot_rest=True
+            res = evaluate_ordering(
+                worker, state, list(range(env.mask_dim // 2)), one_shot_rest=True
             )
-            if static_res.get("success"):
-                stats["static_hybrid"]["successes"] += 1
-                stats["static_hybrid"]["moves"].append(static_res["total_moves"])
-                stats["static_hybrid"]["expansions"].append(
-                    static_res.get("total_expansions", 0)
-                )
+            if res.get("success"):
+                record("static_hybrid", res["total_moves"], res.get("total_expansions", 0))
 
-        # 2. Random Ordering Performance
-        rand_ordering = list(range(env.mask_dim))
-        random.shuffle(rand_ordering)
-        rand_res = evaluate_ordering(worker, state, rand_ordering)
-        if rand_res["success"]:
-            stats["random"]["successes"] += 1
-            stats["random"]["moves"].append(rand_res["total_moves"])
-            stats["random"]["expansions"].append(rand_res["total_expansions"])
+        # 2. A random ordering -- the same one for every worker
+        res = evaluate_ordering(worker, state, rand_ordering)
+        if res["success"]:
+            record("random", res["total_moves"], res["total_expansions"])
 
-        # 3. No HRL Performance (Direct solve)
+        # 3. No HRL at all
         full_mask = torch.ones(env.mask_dim, device=device)
-        direct_res = worker.search(state, full_mask)
-        if direct_res.solved:
-            stats["no_hrl"]["successes"] += 1
-            stats["no_hrl"]["moves"].append(direct_res.num_moves)
-            stats["no_hrl"]["expansions"].append(direct_res.num_expansions)
+        res = worker.search(state, full_mask)
+        if res.solved:
+            record("no_hrl", res.num_moves, res.num_expansions)
 
+    return stats
+
+
+def print_results(stats: dict, num_cubes: int, header: str) -> None:
     print("\n" + "=" * 60)
     print("  EVALUATION RESULTS")
-    print(f"  worker={worker_kind}  cubes={num_cubes}  scramble={scramble_length}")
+    print(f"  {header}")
     print("=" * 60)
 
     for name, data in stats.items():
@@ -311,8 +298,96 @@ def run_evaluation(
             print(f"  Avg Moves: {avg_moves:.1f}")
             print(f"  Avg A* Expansions: {avg_expansions:.1f}")
             if "tries" in data:
-                avg_tries = sum(data["tries"]) / succ
-                print(f"  Avg Backtrack Tries: {avg_tries:.1f}")
+                print(f"  Avg Backtrack Tries: {sum(data['tries']) / succ:.1f}")
+
+
+def print_comparison(by_worker: dict[str, dict], num_cubes: int, header: str) -> None:
+    """Side-by-side solve rate and move count, one column per worker."""
+    print("\n" + "=" * 60)
+    print("  WORKER COMPARISON   (solve rate / avg moves)")
+    print(f"  {header}")
+    print("=" * 60)
+
+    workers = list(by_worker)
+    rows = list(by_worker[workers[0]])
+
+    print(f"\n  {'':<18}" + "".join(f"{w:>18}" for w in workers))
+    for row in rows:
+        cells = []
+        for worker in workers:
+            data = by_worker[worker][row]
+            succ = data["successes"]
+            moves = sum(data["moves"]) / succ if succ else 0
+            cells.append(f"{succ / num_cubes * 100:5.1f}% / {moves:5.1f}")
+        print(f"  {row.upper():<18}" + "".join(f"{c:>18}" for c in cells))
+    print()
+
+
+def run_evaluation(
+    manager_path: str,
+    worker_path: str,
+    num_cubes: int = 100,
+    scramble_length: int = 14,
+    backtrack: bool = False,
+    hybrid: bool = False,
+    static: bool = False,
+    env_name: str | None = None,
+    worker_kind: str = "net",
+    pdb_path: str | None = None,
+    pdb_max_mask_size: int = 4,
+    max_expansions: int = 10_000,
+    seed: int | None = None,
+    run_all: bool = False,
+):
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Device: {device}\n")
+
+    if run_all:
+        # Everything this harness can measure, on one set of puzzles.
+        worker_kinds = list(WORKER_KINDS)
+        backtrack = hybrid = static = True
+    else:
+        worker_kinds = [worker_kind]
+
+    solver = Solver(worker_path, manager_path, device, env_name=env_name)
+    env = solver.env
+
+    # Without this line a blind manager's results read exactly like a sighted
+    # one's, and the [MANAGER] row below would look state-conditional when it
+    # is really a single fixed schedule replayed on every puzzle.
+    if solver.manager_net.blind:
+        print("Manager is BLIND -- one fixed ordering on every puzzle:")
+        print(f"  {blind_ordering(solver.manager_net, env.mask_dim, device)}\n")
+
+    # Loaded once and shared: building tables per worker would cost a minute
+    # each and, worse, is unnecessary -- they are the same tables.
+    pdb = None
+    if any(kind != "net" for kind in worker_kinds):
+        pdb = load_or_build_pdb(env, pdb_path, pdb_max_mask_size)
+
+    cases = generate_test_cases(env, num_cubes, scramble_length, seed)
+    header = (
+        f"env={type(env).__name__}  cubes={num_cubes}  "
+        f"scramble={scramble_length}  seed={seed}"
+    )
+
+    by_worker = {}
+    for kind in worker_kinds:
+        # Every solve in a run -- the manager's, the baselines', and the direct
+        # one -- goes through this single agent, so the comparison between rows
+        # is not confounded by which worker each happened to use.
+        solver.worker = build_worker(kind, solver, pdb, max_expansions)
+        print(f"\nWorker [{kind}]: {solver.worker.description}")
+
+        by_worker[kind] = evaluate_worker(
+            solver, cases, backtrack, hybrid, static, kind
+        )
+        print_results(by_worker[kind], num_cubes, f"worker={kind}  {header}")
+
+    if len(by_worker) > 1:
+        print_comparison(by_worker, num_cubes, header)
+
+    return by_worker
 
 
 if __name__ == "__main__":
@@ -335,6 +410,13 @@ if __name__ == "__main__":
         help="Environment name (e.g. PancakePuzzleBatch). If not provided, inferred from model configs.",
     )
     parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Run every evaluation this harness offers for the environment: all "
+        "three workers against the same puzzles, with backtracking, hybrid and "
+        "static schedules enabled. Overrides --worker and the three flags below.",
+    )
+    parser.add_argument(
         "--backtrack",
         action="store_true",
         help="Evaluate the backtracking version of the manager alongside the baseline.",
@@ -342,12 +424,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--hybrid",
         action="store_true",
-        help="Evaluate the hybrid manager (4 HRL steps + 1 full shot).",
+        help="Evaluate the hybrid manager (half the pieces in order, then one full shot).",
     )
     parser.add_argument(
         "--static",
         action="store_true",
-        help="Evaluate a static hybrid ordering (pieces 0, 1, 2, 3 then full shot).",
+        help="Evaluate a static hybrid ordering (the first half of the pieces, then a full shot).",
     )
     parser.add_argument(
         "--worker",
@@ -362,7 +444,7 @@ if __name__ == "__main__":
         type=str,
         default=None,
         help="Pattern database file. Loaded if it exists, otherwise built and "
-        "saved there. Ignored for --worker net.",
+        "saved there. Ignored when no selected worker needs one.",
     )
     parser.add_argument(
         "--pdb-max-mask-size",
@@ -376,6 +458,13 @@ if __name__ == "__main__":
         type=int,
         default=10_000,
         help="Search budget per subgoal before a solve counts as failed.",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Seed for the scrambles and the random-ordering baseline, so a run "
+        "is reproducible and two runs are comparable.",
     )
     args = parser.parse_args()
 
@@ -392,4 +481,6 @@ if __name__ == "__main__":
         pdb_path=args.pdb,
         pdb_max_mask_size=args.pdb_max_mask_size,
         max_expansions=args.max_expansions,
+        seed=args.seed,
+        run_all=args.all,
     )
