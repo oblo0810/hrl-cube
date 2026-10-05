@@ -354,14 +354,32 @@ def test_precompute_scales_with_mask_dim(env_name):
     """A 16-piece puzzle has 65,536 subgoals, not 256."""
     env = make_env(env_name, batch_size=1, device=torch.device("cpu"))
 
-    # Set the cap directly rather than searching: building even the small
-    # tables for a 16-piece puzzle is far too slow for a unit test, and the
-    # precompute only reads ``searched_mask_size``.
+    # Cap 1 so the build stays trivial: 17 single-piece tables, every one of
+    # which is a handful of entries. Enough to make the fallback well defined
+    # for all the rest.
     pdb = PDB(env)
-    pdb.searched_mask_size = 2
+    pdb.search(max_mask_size=1)
+    heuristic = PdbHeuristic(env, pdb=pdb)
 
-    expected = sum(1 for i in range(2**env.mask_dim) if bin(i).count("1") > 2)
-    assert len(PdbHeuristic(env, pdb=pdb).submask_indeces) == expected
+    covered = pdb.covered_indices()
+    assert len(covered) == 1 + env.mask_dim
+    assert set(heuristic.submask_indeces) == {
+        i for i in range(2**env.mask_dim) if i not in covered
+    }
+
+
+def test_precompute_refuses_a_database_too_sparse_to_fall_back_on(device):
+    """A cap recorded without the tables to match cannot answer anything.
+
+    Silently producing an empty max would read as a heuristic of 0 everywhere:
+    admissible, useless, and indistinguishable from a solved state.
+    """
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    pdb = PDB(env)
+    pdb.searched_mask_size = 2  # claimed, but nothing was ever built
+
+    with pytest.raises(ValueError, match="too sparse"):
+        PdbHeuristic(env, pdb=pdb)
 
 
 # -- PdbHeuristic.__call__ ----------------------------------------------------

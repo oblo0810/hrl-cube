@@ -22,7 +22,8 @@ from hrl_cube.agents import WorkerAgent
 from hrl_cube.environments.environment import Environment
 from hrl_cube.heuristics.base import MaskedHeuristic
 from hrl_cube.heuristics.learned import LearnedHeuristic
-from hrl_cube.heuristics.pattern_db import PDB, PdbHeuristic
+from hrl_cube.heuristics.fingerprint_table import FingerprintTable
+from hrl_cube.heuristics.pattern_db import PDB, PdbHeuristic, get_index_from_mask
 from hrl_cube.scripts.solve import Solver
 from hrl_cube.scripts.utils import blind_ordering
 
@@ -37,6 +38,10 @@ class SplitHeuristic(MaskedHeuristic):
     cap-sized table holds and so saturates well below the true distance on
     large subgoals. This routes those rows to the learned worker instead and
     keeps the database for the subgoals where it is exact.
+
+    Which subgoals those are comes from the database, not from a size
+    threshold, so a table attached after the fact -- the full one, say -- is
+    used rather than handed to the network.
 
     Neither admissible nor exact overall: the database half is exact, the
     network half carries no guarantee, and the weaker claim wins.
@@ -63,23 +68,43 @@ class SplitHeuristic(MaskedHeuristic):
         return values
 
 
-def load_or_build_pdb(env: Environment, path: str | None, max_mask_size: int) -> PDB:
+def load_or_build_pdb(
+    env: Environment,
+    path: str | None,
+    max_mask_size: int,
+    full_table_path: str | None = None,
+) -> PDB:
     """Reuse a saved database when there is one, otherwise build and save it.
 
     A cap-4 build is about a minute; loading the same tables is under two
     seconds, which is the difference between an evaluation you rerun freely and
     one you do not.
+
+    ``full_table_path`` attaches a separately built table -- in practice the
+    complete one for the full mask, which is 88 million entries and so neither
+    buildable alongside the small ones nor storable in the same file. Once
+    attached, that subgoal is answered exactly instead of by the sub-subset
+    bound, which otherwise cannot exceed the deepest value a cap-sized table
+    holds and so understates deep states badly.
     """
     if path and Path(path).exists():
         pdb = PDB.load(path, env=env)
         print(f"Loaded pattern database from {path}")
-        return pdb
+    else:
+        pdb = PDB(env)
+        pdb.search(max_mask_size=max_mask_size)
+        if path:
+            pdb.save(path)
+            print(f"Built pattern database and saved it to {path}")
 
-    pdb = PDB(env)
-    pdb.search(max_mask_size=max_mask_size)
-    if path:
-        pdb.save(path)
-        print(f"Built pattern database and saved it to {path}")
+    if full_table_path:
+        table = FingerprintTable.load(full_table_path, device=env.device)
+        index = pdb.attach(table)
+        print(
+            f"Attached {len(table):,}-entry table from {full_table_path} "
+            f"for subgoal {index}"
+        )
+
     return pdb
 
 
@@ -106,21 +131,25 @@ def build_worker(
         if pdb is None:
             raise ValueError(f"worker {kind!r} needs a pattern database")
         pdb_heuristic = PdbHeuristic(env, pdb=pdb)
-        covered = pdb_heuristic.max_mask_size
+        total = 2**env.mask_dim
+        bounded = len(pdb_heuristic.submask_indeces)
+        coverage = (
+            f"exact on {total - bounded}/{total} subgoals"
+            f"{' (including the full solve)' if not pdb_heuristic.needs_fallback(total - 1) else ''}"
+        )
 
         if kind == "pdb":
             heuristic = pdb_heuristic
             description = (
-                f"pattern database only -- exact for |S| <= {covered}, "
-                f"max-over-sub-subsets above that"
+                f"pattern database only -- {coverage}, "
+                f"max-over-sub-subsets on the rest"
             )
         else:
             heuristic = SplitHeuristic(
                 pdb_heuristic, LearnedHeuristic(solver.worker_net, env)
             )
             description = (
-                f"pattern database for |S| <= {covered}, "
-                f"learned network for |S| > {covered}"
+                f"pattern database {coverage}, learned network on the rest"
             )
 
     agent = WorkerAgent(
@@ -334,6 +363,7 @@ def run_evaluation(
     env_name: str | None = None,
     worker_kind: str = "net",
     pdb_path: str | None = None,
+    pdb_full_path: str | None = None,
     pdb_max_mask_size: int = 4,
     max_expansions: int = 10_000,
     seed: int | None = None,
@@ -363,7 +393,7 @@ def run_evaluation(
     # each and, worse, is unnecessary -- they are the same tables.
     pdb = None
     if any(kind != "net" for kind in worker_kinds):
-        pdb = load_or_build_pdb(env, pdb_path, pdb_max_mask_size)
+        pdb = load_or_build_pdb(env, pdb_path, pdb_max_mask_size, pdb_full_path)
 
     cases = generate_test_cases(env, num_cubes, scramble_length, seed)
     header = (
@@ -447,6 +477,15 @@ if __name__ == "__main__":
         "saved there. Ignored when no selected worker needs one.",
     )
     parser.add_argument(
+        "--pdb-full",
+        type=str,
+        default=None,
+        help="A separately built FingerprintTable to attach, normally the "
+        "complete table for the full mask. That subgoal is then answered "
+        "exactly instead of by the sub-subset bound, which saturates on deep "
+        "states. Build it with FingerprintTable.build.",
+    )
+    parser.add_argument(
         "--pdb-max-mask-size",
         type=int,
         default=4,
@@ -479,6 +518,7 @@ if __name__ == "__main__":
         env_name=args.env,
         worker_kind=args.worker,
         pdb_path=args.pdb,
+        pdb_full_path=args.pdb_full,
         pdb_max_mask_size=args.pdb_max_mask_size,
         max_expansions=args.max_expansions,
         seed=args.seed,

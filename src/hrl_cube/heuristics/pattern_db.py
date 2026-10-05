@@ -280,6 +280,35 @@ class PDB:
 
         return torch.tensor(values, dtype=torch.float32, device=device)
 
+    def covered_indices(self) -> set[int]:
+        """Subgoals this database can answer exactly, by either backend."""
+        return {i for i, t in self.databases.items() if len(t)} | set(
+            self.fingerprint_tables
+        )
+
+    def attach(self, table: FingerprintTable) -> int:
+        """Adopt a table built elsewhere -- notably one too large to build inline.
+
+        The subgoal is taken from the table rather than passed in, so a file
+        cannot be filed under the wrong mask. Each table keys with its own
+        multiplier, so it need not match this database's.
+
+        Returns:
+            The subgoal index it was filed under.
+        """
+        if table.piece_mask is None:
+            raise ValueError("table carries no piece_mask, so its subgoal is unknown")
+        if table.built_for is not None and table.built_for != env_fingerprint(self.env):
+            raise ValueError(
+                f"table was built for {table.built_for}, "
+                f"not {env_fingerprint(self.env)}"
+            )
+
+        index = int(get_index_from_mask(table.piece_mask.to(self.env.device)))
+        self.fingerprint_tables[index] = table.to(self.env.device)
+        self.databases.pop(index, None)
+        return index
+
     def compact(self, indices: list[int] | None = None) -> None:
         """Replace dict tables with fingerprint tables, in place.
 
@@ -510,7 +539,17 @@ class PDB:
 
 
 class PdbHeuristic(MaskedHeuristic):
-    # heuristic is not exact, as it does not build a full pdb
+    """Exact where the database has a table, an admissible bound elsewhere.
+
+    Which subgoals are exact is a property of the database, not of a size
+    threshold: a table attached after the fact -- the full ``|S| = 8`` one, say,
+    which is far too large to build alongside the others -- is used directly
+    rather than approximated, simply by being present.
+
+    ``is_exact`` is therefore decided per instance: it is true exactly when no
+    subgoal is left needing the fallback.
+    """
+
     is_admissible = True
 
     def __init__(
@@ -528,17 +567,46 @@ class PdbHeuristic(MaskedHeuristic):
         self.pdb = pdb
         self.max_mask_size = self.pdb.searched_mask_size
         self.submask_indeces = self.precompute_submask_indeces()
+        # Every subgoal answerable from a table means every value is a distance,
+        # not a bound -- which is what lets greedy descent solve optimally.
+        self.is_exact = not self.submask_indeces
+
+    def needs_fallback(self, index: int) -> bool:
+        """Whether subgoal ``index`` is answered by a bound rather than a table."""
+        return index in self.submask_indeces
 
     def precompute_submask_indeces(self):
+        """Sub-subgoals to take the max over, for subgoals with no table.
+
+        Keyed on what the database actually covers rather than on
+        ``max_mask_size``, so attaching a table removes that subgoal from the
+        fallback entirely.
+        """
+        covered = self.pdb.covered_indices()
+
         all_mask_indeces = torch.arange(
             2**self.env.mask_dim - 1, -1, -1, device=self.device
         )
         all_masks = get_mask_from_index(all_mask_indeces, self.env.mask_dim)
         all_mask_sizes = torch.count_nonzero(all_masks, dim=-1)
-        max_pdb_masks = all_masks[all_mask_sizes == self.max_mask_size]  # [S, 8]
-        not_in_pdb = all_mask_sizes > self.max_mask_size
+        all_indeces = get_index_from_mask(all_masks).tolist()
 
-        masks_not_in_pdb = all_masks[not_in_pdb]  # [R, 8]
+        # Only cap-sized subgoals that really have tables may serve as the
+        # fallback's parts; a smaller one is dominated by any cap-sized subset
+        # containing it, so it could never tighten the max.
+        is_candidate = torch.tensor(
+            [
+                size == self.max_mask_size and index in covered
+                for size, index in zip(all_mask_sizes.tolist(), all_indeces)
+            ],
+            device=self.device,
+        )
+        max_pdb_masks = all_masks[is_candidate]  # [S, mask_dim]
+
+        uncovered = torch.tensor(
+            [index not in covered for index in all_indeces], device=self.device
+        )
+        masks_not_in_pdb = all_masks[uncovered]  # [R, mask_dim]
         masks_not_in_pdb_indeces = get_index_from_mask(masks_not_in_pdb)  # [R]
 
         submasks_in_pdb_indeces = (
@@ -548,7 +616,14 @@ class PdbHeuristic(MaskedHeuristic):
 
         submask_indeces = {}
         for i, mask_idx in enumerate(masks_not_in_pdb_indeces.tolist()):
-            submask_indeces[mask_idx] = max_pdb_masks[submasks_in_pdb_indeces[i]]
+            parts = max_pdb_masks[submasks_in_pdb_indeces[i]]
+            if parts.shape[0] == 0:
+                raise ValueError(
+                    f"subgoal {mask_idx} has neither a table nor any covered "
+                    f"sub-subgoal of size {self.max_mask_size}; the database is "
+                    "too sparse to answer it even as a bound"
+                )
+            submask_indeces[mask_idx] = parts
 
         return submask_indeces
 

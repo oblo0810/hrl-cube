@@ -270,3 +270,50 @@ def test_build_records_what_it_was_built_for(device):
     assert table.built_for["moves"] == list(env.move_names)
     assert torch.equal(table.piece_mask, mask)
     assert int(table.depths.min()) == 0, "the solved state must sit at depth 0"
+
+
+def test_attaching_a_table_makes_its_subgoal_exact(device):
+    """A table built separately must be used, not approximated.
+
+    This is how the full ``|S| = 8`` table reaches the heuristic: it is far too
+    large to build alongside the others, so it arrives as a file and is adopted.
+    The fallback must then stop covering that subgoal.
+    """
+    from hrl_cube.heuristics.pattern_db import PdbHeuristic, get_index_from_mask
+
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    multiplier = make_multiplier(env.state_dim, SEED, device)
+
+    pdb = PDB(env)
+    pdb.search(max_mask_size=2)
+
+    mask = torch.zeros(env.mask_dim, device=device)
+    mask[[0, 1, 2]] = 1.0
+    index = int(get_index_from_mask(mask))
+
+    bounded = PdbHeuristic(env, pdb=pdb)
+    assert bounded.needs_fallback(index), "a 3-piece subgoal should be bounded at cap 2"
+
+    states = probe_states("Cube2x2Batch", device, n=256)
+    bound = bounded(states, mask)
+
+    assert pdb.attach(FingerprintTable.build(env, mask, multiplier, progress=False)) == index
+    exact = PdbHeuristic(env, pdb=pdb)
+
+    assert not exact.needs_fallback(index)
+    values = exact(states, mask)
+    assert (values >= bound).all(), "the table must never be below the bound it replaces"
+    assert (values > bound).any(), "and should be strictly tighter somewhere"
+
+
+def test_attach_refuses_a_table_from_another_environment(device):
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    other = make_env("PancakePuzzleBatch", batch_size=1, device=device)
+    multiplier = make_multiplier(other.state_dim, SEED, device)
+
+    mask = torch.zeros(other.mask_dim, device=device)
+    mask[0] = 1.0
+    table = FingerprintTable.build(other, mask, multiplier, progress=False)
+
+    with pytest.raises(ValueError, match="built for"):
+        PDB(env).attach(table)
