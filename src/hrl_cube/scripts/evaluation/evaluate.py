@@ -73,12 +73,18 @@ def load_or_build_pdb(
     path: str | None,
     max_mask_size: int,
     full_table_path: str | None = None,
+    store_path: str | None = None,
 ) -> PDB:
     """Reuse a saved database when there is one, otherwise build and save it.
 
     A cap-4 build is about a minute; loading the same tables is under two
     seconds, which is the difference between an evaluation you rerun freely and
     one you do not.
+
+    ``store_path`` is the complete form: a directory written by
+    ``PDB.build_all``, holding one fingerprint table per subgoal. It supersedes
+    the other two arguments, because a database that covers every subgoal has
+    nothing left to bound.
 
     ``full_table_path`` attaches a separately built table -- in practice the
     complete one for the full mask, which is 88 million entries and so neither
@@ -87,6 +93,17 @@ def load_or_build_pdb(
     bound, which otherwise cannot exceed the deepest value a cap-sized table
     holds and so understates deep states badly.
     """
+    if store_path:
+        # A store covers whole subgoal sizes rather than a cap plus extras, so
+        # it supersedes the other two rather than combining with them.
+        pdb = PDB.load_store(store_path, env)
+        print(
+            f"Loaded {len(pdb.fingerprint_tables)} tables "
+            f"({sum(len(t) for t in pdb.fingerprint_tables.values()):,} entries) "
+            f"from {store_path}"
+        )
+        return pdb
+
     if path and Path(path).exists():
         pdb = PDB.load(path, env=env)
         print(f"Loaded pattern database from {path}")
@@ -364,6 +381,7 @@ def run_evaluation(
     worker_kind: str = "net",
     pdb_path: str | None = None,
     pdb_full_path: str | None = None,
+    pdb_store_path: str | None = None,
     pdb_max_mask_size: int = 4,
     max_expansions: int = 10_000,
     seed: int | None = None,
@@ -393,7 +411,9 @@ def run_evaluation(
     # each and, worse, is unnecessary -- they are the same tables.
     pdb = None
     if any(kind != "net" for kind in worker_kinds):
-        pdb = load_or_build_pdb(env, pdb_path, pdb_max_mask_size, pdb_full_path)
+        pdb = load_or_build_pdb(
+            env, pdb_path, pdb_max_mask_size, pdb_full_path, pdb_store_path
+        )
 
     cases = generate_test_cases(env, num_cubes, scramble_length, seed)
     header = (
@@ -477,6 +497,14 @@ if __name__ == "__main__":
         "saved there. Ignored when no selected worker needs one.",
     )
     parser.add_argument(
+        "--pdb-store",
+        type=str,
+        default=None,
+        help="Directory written by PDB.build_all, holding one fingerprint table "
+        "per subgoal. Supersedes --pdb and --pdb-full: with every subgoal "
+        "covered there is nothing left for the sub-subset bound to answer.",
+    )
+    parser.add_argument(
         "--pdb-full",
         type=str,
         default=None,
@@ -519,6 +547,7 @@ if __name__ == "__main__":
         worker_kind=args.worker,
         pdb_path=args.pdb,
         pdb_full_path=args.pdb_full,
+        pdb_store_path=args.pdb_store,
         pdb_max_mask_size=args.pdb_max_mask_size,
         max_expansions=args.max_expansions,
         seed=args.seed,

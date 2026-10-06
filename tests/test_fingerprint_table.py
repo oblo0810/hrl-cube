@@ -317,3 +317,110 @@ def test_attach_refuses_a_table_from_another_environment(device):
 
     with pytest.raises(ValueError, match="built for"):
         PDB(env).attach(table)
+
+
+# -- a database covering a whole puzzle ---------------------------------------
+
+
+def test_build_all_covers_every_subgoal(device):
+    """Every subgoal gets a table, so nothing is left to the fallback."""
+    from hrl_cube.heuristics.pattern_db import PdbHeuristic
+
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    pdb = PDB(env)
+    pdb.build_all(max_mask_size=2)
+
+    assert set(pdb.covered_indices()) == {
+        i for i in range(2**env.mask_dim) if bin(i).count("1") <= 2
+    }
+    assert not pdb.databases, "build_all should leave no dict tables behind"
+
+    # Sizes above the cap still need the bound, so this one is not yet exact.
+    heuristic = PdbHeuristic(env, pdb=pdb)
+    assert not heuristic.is_exact
+
+    # But everything it does cover answers from a table.
+    mask = torch.zeros(env.mask_dim, device=device)
+    mask[[0, 3]] = 1.0
+    states = probe_states("Cube2x2Batch", device)
+    assert not heuristic.needs_fallback(
+        int((mask.long() * 2 ** torch.arange(env.mask_dim - 1, -1, -1, device=device)).sum())
+    )
+    assert heuristic(states, mask).shape == (states.shape[0],)
+
+
+def test_build_all_matches_the_dict_builder(device):
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+
+    reference = PDB(env)
+    reference.search(max_mask_size=2)
+    states = probe_states("Cube2x2Batch", device)
+    mask = torch.zeros(env.mask_dim, device=device)
+    mask[[1, 4]] = 1.0
+    expected = reference.get(states, mask)
+
+    built = PDB(env)
+    built.build_all(max_mask_size=2)
+    assert torch.equal(built.get(states, mask), expected)
+
+
+def test_store_round_trip_and_resume(device, tmp_path):
+    """A store reloads identically, and a second build reuses what is there."""
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    store = tmp_path / "store"
+
+    pdb = PDB(env)
+    pdb.build_all(max_mask_size=2, store=store)
+    written = sorted(p.name for p in store.glob("subgoal_*.pt"))
+    assert len(written) == 1 + 8 + 28
+    assert (store / "manifest.json").exists()
+
+    states = probe_states("Cube2x2Batch", device)
+    mask = torch.zeros(env.mask_dim, device=device)
+    mask[[2, 6]] = 1.0
+    expected = pdb.get(states, mask)
+
+    back = PDB.load_store(store, env)
+    assert torch.equal(back.get(states, mask), expected)
+
+    # Resuming must not rebuild, and must not change the answers.
+    again = PDB(env)
+    again.build_all(max_mask_size=2, store=store)
+    assert torch.equal(again.get(states, mask), expected)
+    assert sorted(p.name for p in store.glob("subgoal_*.pt")) == written
+
+
+def test_load_store_can_take_a_subset(device, tmp_path):
+    """A complete 2x2 store is 11.8 GB; an evaluation rarely needs all of it."""
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    store = tmp_path / "store"
+    PDB(env).build_all(max_mask_size=1, store=store)
+
+    partial = PDB.load_store(store, env, indices=[0, 128])
+    assert set(partial.fingerprint_tables) == {0, 128}
+
+    with pytest.raises(ValueError, match="does not hold"):
+        PDB.load_store(store, env, indices=[255])
+
+
+def test_load_store_refuses_another_environment(device, tmp_path):
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    store = tmp_path / "store"
+    PDB(env).build_all(max_mask_size=1, store=store)
+
+    other = make_env("PancakePuzzleBatch", batch_size=1, device=device)
+    with pytest.raises(ValueError, match="holds tables for"):
+        PDB.load_store(store, other)
+
+
+def test_build_all_without_holding_uses_no_memory(device, tmp_path):
+    """The path for an artifact larger than RAM: build, write, forget."""
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    store = tmp_path / "store"
+
+    pdb = PDB(env)
+    pdb.build_all(max_mask_size=1, store=store, hold=False)
+
+    assert not pdb.fingerprint_tables
+    assert len(list(store.glob("subgoal_*.pt"))) == 1 + env.mask_dim
+    assert len(PDB.load_store(store, env).fingerprint_tables) == 1 + env.mask_dim

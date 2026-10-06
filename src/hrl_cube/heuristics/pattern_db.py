@@ -20,6 +20,7 @@ standard library debugger.
 """
 
 from __future__ import annotations
+import json
 from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
@@ -47,6 +48,10 @@ PDB_FORMAT_VERSION = 1
 # the same tables compact identically; override per database if a collision check
 # ever fails.
 PDB_FINGERPRINT_SEED = 0x5CA1AB1E
+
+# Layout version for a directory store, bumped when its manifest or file naming
+# changes so a stale store is refused rather than half-read.
+PDB_STORE_VERSION = 1
 
 
 UNBUILT = 0
@@ -308,6 +313,158 @@ class PDB:
         self.fingerprint_tables[index] = table.to(self.env.device)
         self.databases.pop(index, None)
         return index
+
+    def build_all(
+        self,
+        *,
+        max_mask_size: int | None = None,
+        store: str | Path | None = None,
+        hold: bool = True,
+        chunk_size: int = 250_000,
+        max_depth: int = 64,
+        device: torch.device | None = None,
+    ) -> None:
+        """Build every subgoal as a ``FingerprintTable``.
+
+        The dict builder cannot do this: a single ``|S| = 8`` table is 88 million
+        entries, which is roughly 10 GB of python objects. The tensor builder
+        handles any size, so this is the path to a database that covers a puzzle
+        completely rather than up to a cap.
+
+        Size it before starting. For the 2x2 the complete set is 1.31 billion
+        entries, about 11.8 GB at 9 bytes each, and it is wildly uneven: the
+        163 subgoals of size <= 4 are 0.09 GB between them while the eight of
+        size 7 are 6.35 GB.
+
+        Args:
+            max_mask_size: Stop after this subgoal size. ``None`` builds all of
+                them.
+            store: Directory to write each table to as it finishes. Tables
+                already present are loaded instead of rebuilt, so an interrupted
+                build resumes where it stopped.
+            hold: Keep the tables in memory. Set ``False`` with a ``store`` to
+                build an artifact larger than RAM; load it back selectively
+                afterwards with ``load_store``.
+            chunk_size: Passed to ``FingerprintTable.build``. Lower it first if
+                a large subgoal runs out of memory.
+            max_depth: Safety limit per subgoal.
+            device: Where to keep the finished tables. Defaults to the
+                environment's device when ``hold``, otherwise they go to CPU on
+                their way to disk.
+        """
+        if store is not None:
+            store = Path(store)
+            store.mkdir(parents=True, exist_ok=True)
+
+        cap = self.env.mask_dim if max_mask_size is None else max_mask_size
+        indices = _subgoal_indices(self.env.mask_dim, cap)
+        keep_on = (device or self.env.device) if hold else torch.device("cpu")
+
+        for index in tqdm(indices, desc="Building subgoals"):
+            path = None if store is None else store / self._store_filename(index)
+
+            if path is not None and path.exists():
+                table = FingerprintTable.load(path, device=keep_on if hold else None)
+            else:
+                mask = get_mask_from_index(
+                    torch.tensor([index], device=self.env.device),
+                    mask_dim=self.env.mask_dim,
+                ).flatten()
+                table = FingerprintTable.build(
+                    self.env,
+                    mask,
+                    self.multiplier,
+                    chunk_size=chunk_size,
+                    max_depth=max_depth,
+                    progress=False,
+                )
+                if path is not None:
+                    table.save(path)
+
+            if hold:
+                self.fingerprint_tables[index] = table.to(keep_on)
+                self.databases.pop(index, None)
+            else:
+                del table
+
+        self.searched_mask_size = max(self.searched_mask_size, cap)
+        if store is not None:
+            self._write_store_manifest(store, indices, cap)
+
+    def _store_filename(self, index: int) -> str:
+        width = len(str(2**self.env.mask_dim - 1))
+        return f"subgoal_{index:0{width}d}.pt"
+
+    def _write_store_manifest(
+        self, store: Path, indices: list[int], max_mask_size: int
+    ) -> None:
+        (store / "manifest.json").write_text(
+            json.dumps(
+                {
+                    "format": PDB_STORE_VERSION,
+                    "built_for": self.built_for,
+                    "mask_dim": self.env.mask_dim,
+                    "max_mask_size": max_mask_size,
+                    "subgoals": sorted(indices),
+                },
+                indent=2,
+            )
+        )
+
+    @classmethod
+    def load_store(
+        cls,
+        store: str | Path,
+        env: Environment,
+        *,
+        indices: list[int] | None = None,
+        device: torch.device | None = None,
+    ) -> "PDB":
+        """Load a database written by ``build_all``.
+
+        Args:
+            store: Directory holding the tables and their manifest.
+            env: Environment the tables will be queried with; checked against
+                what they were built for.
+            indices: Subgoals to load. ``None`` loads every one the manifest
+                lists, which for a complete 2x2 store is 11.8 GB -- pass a
+                subset when only part of it is needed.
+            device: Where to put them. Defaults to the environment's device.
+
+        Raises:
+            ValueError: on a store format or environment mismatch, or if a
+                requested subgoal is not in the store.
+        """
+        store = Path(store)
+        manifest = json.loads((store / "manifest.json").read_text())
+
+        if manifest.get("format") != PDB_STORE_VERSION:
+            raise ValueError(
+                f"{store} is store format {manifest.get('format')}, "
+                f"expected {PDB_STORE_VERSION}"
+            )
+        if manifest["built_for"] != env_fingerprint(env):
+            raise ValueError(
+                f"{store} holds tables for {manifest['built_for']}, "
+                f"not {env_fingerprint(env)}"
+            )
+
+        pdb = cls(env)
+        available = set(manifest["subgoals"])
+        wanted = sorted(available) if indices is None else sorted(set(indices))
+
+        missing = [i for i in wanted if i not in available]
+        if missing:
+            raise ValueError(f"{store} does not hold subgoals {missing[:8]}")
+
+        for index in tqdm(wanted, desc="Loading subgoals"):
+            table = FingerprintTable.load(
+                store / pdb._store_filename(index), device=device or env.device
+            )
+            pdb.fingerprint_tables[index] = table
+
+        pdb.searched_mask_size = manifest["max_mask_size"]
+        return pdb
 
     def compact(self, indices: list[int] | None = None) -> None:
         """Replace dict tables with fingerprint tables, in place.
