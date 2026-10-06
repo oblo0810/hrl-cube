@@ -310,6 +310,7 @@ class Cube2x2Batch(Environment):
         max_len: int,
         k_values: torch.Tensor | None = None,
         return_action_ids: bool = False,
+        exact: bool = False,
     ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
         self.reset()
         if k_values is None:
@@ -319,7 +320,15 @@ class Cube2x2Batch(Environment):
         self.mask = sample_visible_stickers(k_tensor, self.device)
         if max_len <= 0:
             return torch.zeros(self.batch_size, dtype=torch.int64, device=self.device)
-        lengths = torch.randint(0, max_len + 1, (self.batch_size,), device=self.device)
+        if exact:
+            lengths = torch.randint(
+                max_len, max_len + 1, (self.batch_size,), device=self.device
+            )
+        else:
+            lengths = torch.randint(
+                0, max_len + 1, (self.batch_size,), device=self.device
+            )
+
         action_ids = torch.randint(
             0, self.move_perm.shape[0], (max_len, self.batch_size), device=self.device
         )
@@ -341,6 +350,21 @@ class Cube2x2Batch(Environment):
         perm = self.move_perm.unsqueeze(0).expand(states.shape[0], -1, -1)
         states_exp = states.unsqueeze(1).expand(-1, self.num_actions, -1)
         return torch.gather(states_exp, 2, perm)
+
+    def closed_piece_mask(self, piece_masks: torch.Tensor) -> torch.Tensor:
+        """Seven corners home forces the eighth, so that subgoal is the full one.
+
+        Decisive rather than sampled: the abstraction onto seven corners has
+        ``P(8,7) * 3**7 = 88,179,840`` states, exactly the number of reachable
+        cubes, so it is injective -- its goal has a single preimage. Six corners
+        leaves ``P(8,6) * 3**6``, six cubes per abstract state, and is not
+        equivalent.
+        """
+        piece_masks = piece_masks.to(self.device)
+        unconstrained = (piece_masks == 0).sum(dim=-1, keepdim=True)
+        return torch.where(
+            unconstrained <= 1, torch.ones_like(piece_masks), piece_masks
+        )
 
     def visible_elements(
         self, states: torch.Tensor, piece_masks: torch.Tensor

@@ -17,5 +17,8 @@ wheels/
 saved_models
 saved_manager_models
 
+# Saved Heuristics
+precomputed_pdbs
+
 # Training Logs
 worker_training_logs

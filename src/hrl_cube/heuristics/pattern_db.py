@@ -22,6 +22,7 @@ standard library debugger.
 from __future__ import annotations
 import json
 from collections import defaultdict
+from collections.abc import Iterable
 from itertools import combinations
 from pathlib import Path
 
@@ -70,13 +71,17 @@ def _as_batched_masks(piece_masks: torch.Tensor, batch: int) -> torch.Tensor:
     return piece_masks
 
 
-def _subgoal_indices(mask_dim: int, max_mask_size: int) -> list[int]:
-    """Table indices for every subgoal naming at most ``max_mask_size`` pieces.
+def _subgoal_indices(mask_dim: int, sizes: Iterable[int]) -> list[int]:
+    """Table indices for every subgoal naming one of ``sizes`` pieces.
+
+    Sizes rather than a cap, because a useful set is not always contiguous: on
+    the 2x2 the 7-corner subgoals are answered by the full table, so a complete
+    database is built for sizes 0-6 and 8.
 
     Piece 0 is the most significant bit, matching ``get_index_from_mask``.
     """
     indices = []
-    for size in range(min(max_mask_size, mask_dim) + 1):
+    for size in sorted({s for s in sizes if 0 <= s <= mask_dim}):
         for pieces in combinations(range(mask_dim), size):
             indices.append(sum(1 << (mask_dim - 1 - piece) for piece in pieces))
     return sorted(indices)
@@ -225,7 +230,12 @@ class PDB:
         Returns:
             ``[N]`` float tensor on ``states.device``.
         """
-        piece_masks = _as_batched_masks(piece_masks, states.shape[0])
+        # A subgoal whose closure is wider has the same goal set, so the wider
+        # table holds its distances -- and keys them by the wider mask, which is
+        # why the mask is replaced rather than just the index.
+        piece_masks = self.env.closed_piece_mask(
+            _as_batched_masks(piece_masks, states.shape[0])
+        )
         indices = get_index_from_mask(piece_masks).tolist()
 
         # Nothing compacted is the common case, and it needs no partitioning:
@@ -285,6 +295,29 @@ class PDB:
 
         return torch.tensor(values, dtype=torch.float32, device=device)
 
+    def complete_mask_size(self) -> int:
+        """Largest subgoal size usable as a part of the sub-subset fallback.
+
+        Two conditions, and the second is easy to miss: every subgoal of that
+        size must be answerable, *and* the size must be below every size that
+        is not. A part has to be a subset of what it bounds, so a completely
+        covered size above a gap -- the full mask, when the 6-piece subgoals are
+        missing -- cannot serve.
+        """
+        covered = self.covered_indices()
+
+        for size in range(self.env.mask_dim + 1):
+            indices = _subgoal_indices(self.env.mask_dim, [size])
+            masks = get_mask_from_index(
+                torch.tensor(indices, device=self.env.device),
+                mask_dim=self.env.mask_dim,
+            )
+            closed = get_index_from_mask(self.env.closed_piece_mask(masks)).tolist()
+            if not all(c in covered for c in closed):
+                return size - 1
+
+        return self.env.mask_dim
+
     def covered_indices(self) -> set[int]:
         """Subgoals this database can answer exactly, by either backend."""
         return {i for i, t in self.databases.items() if len(t)} | set(
@@ -317,7 +350,7 @@ class PDB:
     def build_all(
         self,
         *,
-        max_mask_size: int | None = None,
+        mask_sizes: Iterable[int] | None = None,
         store: str | Path | None = None,
         hold: bool = True,
         chunk_size: int = 250_000,
@@ -337,8 +370,9 @@ class PDB:
         size 7 are 6.35 GB.
 
         Args:
-            max_mask_size: Stop after this subgoal size. ``None`` builds all of
-                them.
+            mask_sizes: Subgoal sizes to build. ``None`` builds every size.
+                Need not be contiguous: a size whose subgoals are all answered
+                by their closure can be left out entirely.
             store: Directory to write each table to as it finishes. Tables
                 already present are loaded instead of rebuilt, so an interrupted
                 build resumes where it stopped.
@@ -356,9 +390,23 @@ class PDB:
             store = Path(store)
             store.mkdir(parents=True, exist_ok=True)
 
-        cap = self.env.mask_dim if max_mask_size is None else max_mask_size
-        indices = _subgoal_indices(self.env.mask_dim, cap)
+        # Size 0 is always included: the empty subgoal is a single entry, every
+        # state satisfies it, and leaving it out makes coverage start at a gap.
+        sizes = sorted(
+            {0} | set(range(self.env.mask_dim + 1) if mask_sizes is None else mask_sizes)
+        )
+        indices = _subgoal_indices(self.env.mask_dim, sizes)
         keep_on = (device or self.env.device) if hold else torch.device("cpu")
+
+        # A subgoal whose closure is wider is answered by the wider table, so
+        # building it would store distances that already exist elsewhere. On the
+        # 2x2 that skips the eight 7-corner tables -- 6.35 of the 11.8 GB a
+        # complete database would otherwise take.
+        masks = get_mask_from_index(
+            torch.tensor(indices, device=self.env.device), mask_dim=self.env.mask_dim
+        )
+        closed = get_index_from_mask(self.env.closed_piece_mask(masks)).tolist()
+        indices = [i for i, c in zip(indices, closed) if c == i]
 
         for index in tqdm(indices, desc="Building subgoals"):
             path = None if store is None else store / self._store_filename(index)
@@ -387,16 +435,16 @@ class PDB:
             else:
                 del table
 
-        self.searched_mask_size = max(self.searched_mask_size, cap)
+        self.searched_mask_size = max(self.searched_mask_size, max(sizes))
         if store is not None:
-            self._write_store_manifest(store, indices, cap)
+            self._write_store_manifest(store, indices, list(sizes))
 
     def _store_filename(self, index: int) -> str:
         width = len(str(2**self.env.mask_dim - 1))
         return f"subgoal_{index:0{width}d}.pt"
 
     def _write_store_manifest(
-        self, store: Path, indices: list[int], max_mask_size: int
+        self, store: Path, indices: list[int], mask_sizes: list[int]
     ) -> None:
         (store / "manifest.json").write_text(
             json.dumps(
@@ -404,7 +452,7 @@ class PDB:
                     "format": PDB_STORE_VERSION,
                     "built_for": self.built_for,
                     "mask_dim": self.env.mask_dim,
-                    "max_mask_size": max_mask_size,
+                    "mask_sizes": sorted(mask_sizes),
                     "subgoals": sorted(indices),
                 },
                 indent=2,
@@ -463,7 +511,7 @@ class PDB:
             )
             pdb.fingerprint_tables[index] = table
 
-        pdb.searched_mask_size = manifest["max_mask_size"]
+        pdb.searched_mask_size = max(manifest["mask_sizes"])
         return pdb
 
     def compact(self, indices: list[int] | None = None) -> None:
@@ -642,7 +690,7 @@ class PDB:
         # Enumerate the subgoals that will actually be built rather than walking
         # all 2**mask_dim and discarding most: at mask_dim=16 that is 65,536
         # iterations to produce 17 tables, and it only gets worse for the 3x3.
-        for mask_idx in tqdm(_subgoal_indices(self.env.mask_dim, max_mask_size)):
+        for mask_idx in tqdm(_subgoal_indices(self.env.mask_dim, range(max_mask_size + 1))):
             mask = get_mask_from_index(
                 torch.tensor([mask_idx], device=self.env.device),
                 mask_dim=self.env.mask_dim,
@@ -722,7 +770,7 @@ class PdbHeuristic(MaskedHeuristic):
             pdb = PDB(env)
             pdb.search(max_mask_size=max_mask_size, max_depth=max_depth)
         self.pdb = pdb
-        self.max_mask_size = self.pdb.searched_mask_size
+        self.max_mask_size = self.pdb.complete_mask_size()
         self.submask_indeces = self.precompute_submask_indeces()
         # Every subgoal answerable from a table means every value is a distance,
         # not a bound -- which is what lets greedy descent solve optimally.
@@ -746,6 +794,10 @@ class PdbHeuristic(MaskedHeuristic):
         )
         all_masks = get_mask_from_index(all_mask_indeces, self.env.mask_dim)
         all_mask_sizes = torch.count_nonzero(all_masks, dim=-1)
+        # A subgoal counts as covered when its *closure* has a table.
+        closed_indeces = get_index_from_mask(
+            self.env.closed_piece_mask(all_masks)
+        ).tolist()
         all_indeces = get_index_from_mask(all_masks).tolist()
 
         # Only cap-sized subgoals that really have tables may serve as the
@@ -753,15 +805,15 @@ class PdbHeuristic(MaskedHeuristic):
         # containing it, so it could never tighten the max.
         is_candidate = torch.tensor(
             [
-                size == self.max_mask_size and index in covered
-                for size, index in zip(all_mask_sizes.tolist(), all_indeces)
+                size == self.max_mask_size and closed in covered
+                for size, closed in zip(all_mask_sizes.tolist(), closed_indeces)
             ],
             device=self.device,
         )
         max_pdb_masks = all_masks[is_candidate]  # [S, mask_dim]
 
         uncovered = torch.tensor(
-            [index not in covered for index in all_indeces], device=self.device
+            [closed not in covered for closed in closed_indeces], device=self.device
         )
         masks_not_in_pdb = all_masks[uncovered]  # [R, mask_dim]
         masks_not_in_pdb_indeces = get_index_from_mask(masks_not_in_pdb)  # [R]

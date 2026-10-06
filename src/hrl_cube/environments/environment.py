@@ -94,6 +94,7 @@ class Environment(ABC):
         max_len: int,
         k_values: torch.Tensor | None = None,
         return_action_ids: bool = False,
+        exact: bool = False,
     ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
         """
         Scrambles the environment batches by applying random valid moves.
@@ -102,6 +103,7 @@ class Environment(ABC):
             max_len: Maximum length of the scramble sequence.
             k_values: Optional tensor of k values for scrambling.
             return_action_ids: Whether to return the sequence of action IDs.
+            exact: Whether every puzzle should be scrambled exaclte ``max_len`` times.
 
         Returns:
             Either the lengths of scrambles, or a tuple of (lengths, action_ids).
@@ -156,6 +158,34 @@ class Environment(ABC):
             torch.Tensor: A tensor containing all possible next states.
         """
         pass
+
+    def closed_piece_mask(self, piece_masks: torch.Tensor) -> torch.Tensor:
+        """Widen a subgoal to any pieces its placement already forces.
+
+        Two subgoals with the same *goal set* have the same distance function,
+        so the smaller one can be answered by the larger one's table. The
+        classic case is a permutation puzzle with one piece left unconstrained:
+        there is only one slot for it, so it is home whether or not the subgoal
+        says so.
+
+        Used by the pattern database to avoid storing a table whose contents are
+        already implied -- on the 2x2 that is the eight 7-corner subgoals, 6.35
+        of the 11.8 GB a complete database would otherwise need. It is domain
+        knowledge, so it stays here and in the database; nothing in ``agents`` or
+        the manager consults it.
+
+        The default is the identity: claiming an equivalence that does not hold
+        would silently answer with the wrong distance, so an environment must
+        opt in and be able to prove it.
+
+        Args:
+            piece_masks (torch.Tensor): ``[..., mask_dim]`` identity-indexed mask.
+
+        Returns:
+            torch.Tensor: A mask with the same goal set, possibly naming more
+            pieces.
+        """
+        return piece_masks
 
     @abstractmethod
     def visible_elements(

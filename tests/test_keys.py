@@ -196,3 +196,53 @@ def test_a_full_mask_hides_nothing(env_name, device):
 
     assert env.visible_elements(states, full).all()
     assert torch.equal(masked_state(env, states, full), states)
+
+
+# -- subgoal closure ----------------------------------------------------------
+
+
+@pytest.mark.parametrize("env_name", ENV_NAMES)
+def test_closure_preserves_the_goal_set(env_name, device):
+    """The property the alias rests on: a wider mask must accept the same states.
+
+    If a closure ever widened a subgoal whose goal set was genuinely larger, the
+    database would answer it with the wrong distance and nothing would complain.
+    """
+    env, states = sample(env_name, device, n=20_000, scramble=30)
+
+    for omit in range(env.mask_dim):
+        mask = torch.ones(env.mask_dim, device=device)
+        mask[omit] = 0.0
+        closed = env.closed_piece_mask(mask)
+        if torch.equal(closed, mask):
+            continue  # no claim made for this subgoal
+        assert torch.equal(
+            env.check_if_solved(states, mask), env.check_if_solved(states, closed)
+        ), f"{env_name}: closure of omit-{omit} changed the goal set"
+
+
+def test_cube_closes_one_corner_but_not_two(device):
+    """P(8,7)*3^7 equals the reachable count; P(8,6)*3^6 does not."""
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+
+    one = torch.ones(env.mask_dim, device=device)
+    one[2] = 0.0
+    assert env.closed_piece_mask(one).all()
+
+    two = torch.ones(env.mask_dim, device=device)
+    two[[2, 5]] = 0.0
+    assert torch.equal(env.closed_piece_mask(two), two)
+
+
+def test_fifteen_claims_no_closure(device):
+    """Deliberate: the condition is per-tile parity, not a count.
+
+    Tiles 2, 4, 5, 7, 10, 12, 13 and 15 can swap with the blank reachably, so a
+    uniform "omit one" rule would be wrong for eight of the fifteen.
+    """
+    env = make_env("FifteenPuzzleBatch", batch_size=1, device=device)
+
+    for omit in range(env.mask_dim):
+        mask = torch.ones(env.mask_dim, device=device)
+        mask[omit] = 0.0
+        assert torch.equal(env.closed_piece_mask(mask), mask)

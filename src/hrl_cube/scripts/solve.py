@@ -23,9 +23,12 @@ class Solver:
         # Load environment
         if env_name is not None:
             from hrl_cube.environments import make_env
+
             self.env = make_env(env_name, batch_size=1, device=device)
         else:
-            path_to_check = manager_model_path if manager_model_path else worker_model_path
+            path_to_check = (
+                manager_model_path if manager_model_path else worker_model_path
+            )
             self.env = load_env_from_config(path_to_check, batch_size=1, device=device)
 
         # Load Worker
@@ -43,6 +46,7 @@ class Solver:
             self.manager_net = load_manager_model(manager_model_path, device)
         else:
             from hrl_cube.models.model_manager import ManagerModel
+
             self.manager_net = ManagerModel(
                 state_dim=self.env.state_dim,
                 one_hot_depth=self.env.num_classes,
@@ -53,7 +57,7 @@ class Solver:
         self.manager_net.eval()
         self.manager = ManagerAgent(model=self.manager_net)
 
-    def solve(self, initial_state: torch.Tensor) -> dict:
+    def solve(self, initial_state: torch.Tensor, greedy: bool = False) -> dict:
         """
         Solves a single scrambled cube.
 
@@ -202,7 +206,9 @@ class Solver:
             "tries": tries,
         }
 
-    def solve_hybrid(self, initial_state: torch.Tensor, hrl_steps: int | None = None) -> dict:
+    def solve_hybrid(
+        self, initial_state: torch.Tensor, hrl_steps: int | None = None
+    ) -> dict:
         """
         Solves the puzzle by using the Manager for the first `hrl_steps` subgoals,
         and then letting the Worker solve the rest directly.
@@ -304,9 +310,7 @@ class Solver:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Solve a scrambled puzzle using HRL."
-    )
+    parser = argparse.ArgumentParser(description="Solve a scrambled puzzle using HRL.")
     parser.add_argument(
         "--worker-model", type=str, required=True, help="Path to worker checkpoint"
     )
@@ -377,7 +381,9 @@ if __name__ == "__main__":
 
     if result["success"]:
         tries_info = f" (in {result['tries']} tries)" if "tries" in result else ""
-        print(f"\n✅ Puzzle Solved in {result['total_moves']} total moves{tries_info}!\n")
+        print(
+            f"\n✅ Puzzle Solved in {result['total_moves']} total moves{tries_info}!\n"
+        )
         for step in result["steps"]:
             print(f"Step {step['step']}: Manager picked piece {step['piece_solved']}")
             print(

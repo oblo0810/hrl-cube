@@ -5,9 +5,7 @@ from hrl_cube.environments.environment import Environment
 PUZZLE_SIZE = 16
 
 
-def resolve_piece_mask(
-    states: torch.Tensor, piece_mask: torch.Tensor
-) -> torch.Tensor:
+def resolve_piece_mask(states: torch.Tensor, piece_mask: torch.Tensor) -> torch.Tensor:
     """Map an identity-indexed piece mask onto the positions its pancakes occupy.
 
     ``piece_mask[p]`` says "pancake ``p`` belongs to the subgoal". Because a
@@ -98,6 +96,7 @@ class PancakePuzzleBatch(Environment):
         max_len: int,
         k_values: torch.Tensor | None = None,
         return_action_ids: bool = False,
+        exact: bool = False,
     ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
         """
         Scrambles the environment batches by applying random valid moves.
@@ -126,7 +125,14 @@ class PancakePuzzleBatch(Environment):
                 )
             return torch.zeros(self.batch_size, dtype=torch.int64, device=self.device)
 
-        lengths = torch.randint(0, max_len + 1, (self.batch_size,), device=self.device)
+        if exact:
+            lengths = torch.randint(
+                max_len, max_len + 1, (self.batch_size,), device=self.device
+            )
+        else:
+            lengths = torch.randint(
+                0, max_len + 1, (self.batch_size,), device=self.device
+            )
 
         action_ids_list = []
 
@@ -159,6 +165,21 @@ class PancakePuzzleBatch(Environment):
             )
             return lengths, action_ids_tensor
         return lengths
+
+    def closed_piece_mask(self, piece_masks: torch.Tensor) -> torch.Tensor:
+        """One pancake left over has only one slot, so it is already home.
+
+        ``P(16,15) = 16!`` equals the number of reachable stacks, so the
+        abstraction onto fifteen pancakes is injective. Two left over gives
+        ``16!/2`` -- two stacks per abstract state -- and is not equivalent,
+        since prefix reversals generate every permutation including a swap of
+        the remaining pair.
+        """
+        piece_masks = piece_masks.to(self.device)
+        unconstrained = (piece_masks == 0).sum(dim=-1, keepdim=True)
+        return torch.where(
+            unconstrained <= 1, torch.ones_like(piece_masks), piece_masks
+        )
 
     def visible_elements(
         self, states: torch.Tensor, piece_masks: torch.Tensor

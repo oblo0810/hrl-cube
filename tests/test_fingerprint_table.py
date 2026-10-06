@@ -328,7 +328,7 @@ def test_build_all_covers_every_subgoal(device):
 
     env = make_env("Cube2x2Batch", batch_size=1, device=device)
     pdb = PDB(env)
-    pdb.build_all(max_mask_size=2)
+    pdb.build_all(mask_sizes=range(3))
 
     assert set(pdb.covered_indices()) == {
         i for i in range(2**env.mask_dim) if bin(i).count("1") <= 2
@@ -360,7 +360,7 @@ def test_build_all_matches_the_dict_builder(device):
     expected = reference.get(states, mask)
 
     built = PDB(env)
-    built.build_all(max_mask_size=2)
+    built.build_all(mask_sizes=range(3))
     assert torch.equal(built.get(states, mask), expected)
 
 
@@ -370,7 +370,7 @@ def test_store_round_trip_and_resume(device, tmp_path):
     store = tmp_path / "store"
 
     pdb = PDB(env)
-    pdb.build_all(max_mask_size=2, store=store)
+    pdb.build_all(mask_sizes=range(3), store=store)
     written = sorted(p.name for p in store.glob("subgoal_*.pt"))
     assert len(written) == 1 + 8 + 28
     assert (store / "manifest.json").exists()
@@ -385,7 +385,7 @@ def test_store_round_trip_and_resume(device, tmp_path):
 
     # Resuming must not rebuild, and must not change the answers.
     again = PDB(env)
-    again.build_all(max_mask_size=2, store=store)
+    again.build_all(mask_sizes=range(3), store=store)
     assert torch.equal(again.get(states, mask), expected)
     assert sorted(p.name for p in store.glob("subgoal_*.pt")) == written
 
@@ -394,7 +394,7 @@ def test_load_store_can_take_a_subset(device, tmp_path):
     """A complete 2x2 store is 11.8 GB; an evaluation rarely needs all of it."""
     env = make_env("Cube2x2Batch", batch_size=1, device=device)
     store = tmp_path / "store"
-    PDB(env).build_all(max_mask_size=1, store=store)
+    PDB(env).build_all(mask_sizes=range(2), store=store)
 
     partial = PDB.load_store(store, env, indices=[0, 128])
     assert set(partial.fingerprint_tables) == {0, 128}
@@ -406,7 +406,7 @@ def test_load_store_can_take_a_subset(device, tmp_path):
 def test_load_store_refuses_another_environment(device, tmp_path):
     env = make_env("Cube2x2Batch", batch_size=1, device=device)
     store = tmp_path / "store"
-    PDB(env).build_all(max_mask_size=1, store=store)
+    PDB(env).build_all(mask_sizes=range(2), store=store)
 
     other = make_env("PancakePuzzleBatch", batch_size=1, device=device)
     with pytest.raises(ValueError, match="holds tables for"):
@@ -419,8 +419,56 @@ def test_build_all_without_holding_uses_no_memory(device, tmp_path):
     store = tmp_path / "store"
 
     pdb = PDB(env)
-    pdb.build_all(max_mask_size=1, store=store, hold=False)
+    pdb.build_all(mask_sizes=range(2), store=store, hold=False)
 
     assert not pdb.fingerprint_tables
     assert len(list(store.glob("subgoal_*.pt"))) == 1 + env.mask_dim
     assert len(PDB.load_store(store, env).fingerprint_tables) == 1 + env.mask_dim
+
+
+def test_closure_removes_a_subgoal_from_the_fallback(device):
+    """A 7-corner subgoal is answered by the full table, not by a bound."""
+    from hrl_cube.heuristics.pattern_db import PdbHeuristic, get_index_from_mask
+
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    multiplier = make_multiplier(env.state_dim, SEED, device)
+
+    pdb = PDB(env)
+    pdb.search(max_mask_size=1)
+    full = torch.ones(env.mask_dim, device=device)
+    pdb.attach(FingerprintTable.build(env, full, multiplier, progress=False))
+
+    seven = full.clone()
+    seven[3] = 0.0
+    index = int(get_index_from_mask(seven))
+
+    heuristic = PdbHeuristic(env, pdb=pdb)
+    assert not heuristic.needs_fallback(index), "closure should make this exact"
+
+    # And it must answer exactly what the full mask answers.
+    states = probe_states("Cube2x2Batch", device)
+    assert torch.equal(heuristic(states, seven), heuristic(states, full))
+
+
+def test_build_all_skips_subgoals_its_closure_answers(device, tmp_path):
+    """The eight 7-corner tables are 6.35 GB of distances already stored."""
+    env = make_env("Cube2x2Batch", batch_size=1, device=device)
+    store = tmp_path / "store"
+
+    pdb = PDB(env)
+    pdb.build_all(mask_sizes=range(2), store=store)
+
+    # Size 1 and the empty subgoal, but on an 8-piece cube "omit 7" is not
+    # reached at this cap -- so this checks the mechanism, not the saving.
+    assert set(pdb.fingerprint_tables) == {
+        i for i in range(2**env.mask_dim) if bin(i).count("1") <= 1
+    }
+
+    # At the full cap the eight 7-corner subgoals are skipped entirely.
+    masks = torch.stack([
+        torch.tensor([1.0] * env.mask_dim, device=device).index_fill_(
+            0, torch.tensor([j], device=device), 0.0
+        )
+        for j in range(env.mask_dim)
+    ])
+    assert env.closed_piece_mask(masks).all(), "every 7-corner mask closes to full"

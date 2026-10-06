@@ -43,9 +43,7 @@ class FifteenPuzzleBatch(Environment):
         # bijection, so translating the mask to positions is a constant reindex
         # rather than a data-dependent gather -- see ``check_if_solved``.
         self._goal_not_blank = self._solved_state != 0  # drops the blank's goal
-        self._blank_class = self._solved_state.new_zeros(
-            PUZZLE_SIZE, dtype=torch.bool
-        )
+        self._blank_class = self._solved_state.new_zeros(PUZZLE_SIZE, dtype=torch.bool)
         self._blank_class[0] = True  # tile 0 stays visible whatever the mask says
 
     def reset(self) -> torch.Tensor:
@@ -101,6 +99,7 @@ class FifteenPuzzleBatch(Environment):
         max_len: int,
         k_values: torch.Tensor | None = None,
         return_action_ids: bool = False,
+        exact: bool = False,
     ) -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
         """
         Scrambles the environment batches by applying random valid moves.
@@ -133,7 +132,14 @@ class FifteenPuzzleBatch(Environment):
                 )
             return lengths
 
-        lengths = torch.randint(0, max_len + 1, (self.batch_size,), device=self.device)
+        if exact:
+            lengths = torch.randint(
+                max_len, max_len + 1, (self.batch_size,), device=self.device
+            )
+        else:
+            lengths = torch.randint(
+                0, max_len + 1, (self.batch_size,), device=self.device
+            )
 
         cols = torch.arange(PUZZLE_SIZE, device=self.device)
         # Locate the blank once. Each move tells us exactly where it went, so the
@@ -185,6 +191,27 @@ class FifteenPuzzleBatch(Environment):
             )
             return lengths, action_ids_tensor
         return lengths
+
+    def closed_piece_mask(self, piece_masks: torch.Tensor) -> torch.Tensor:
+        """No equivalence is claimed here, and the obvious one would be wrong.
+
+        ``check_if_solved`` pins *goal* positions, so omitting tile ``j`` leaves
+        both ``home(j)`` and the blank's home unchecked. The state with those two
+        swapped is reachable exactly when the blank's displacement is odd, which
+        depends on where ``j`` belongs rather than on how many tiles are omitted:
+
+            equivalent     tiles  1, 3, 6, 8, 9, 11, 14
+            NOT equivalent tiles  2, 4, 5, 7, 10, 12, 13, 15
+
+        Confirmed against the group invariant (permutation parity XOR blank
+        displacement parity), not by sampling -- random scrambles only ever turn
+        up the counterexamples within a move or two of solved, which is half of
+        them, and would have made a uniform "omit one" rule look safe.
+
+        Encoding the parity rule is possible; it is left out until something
+        needs it, because a wrong equivalence returns wrong distances silently.
+        """
+        return piece_masks
 
     def visible_elements(
         self, states: torch.Tensor, piece_masks: torch.Tensor
