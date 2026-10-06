@@ -22,3 +22,7 @@ precomputed_pdbs
 
 # Training Logs
 worker_training_logs
+
+# Evaluation results
+results
+plots

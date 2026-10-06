@@ -57,7 +57,7 @@ class Solver:
         self.manager_net.eval()
         self.manager = ManagerAgent(model=self.manager_net)
 
-    def solve(self, initial_state: torch.Tensor, greedy: bool = False) -> dict:
+    def solve(self, initial_state: torch.Tensor) -> dict:
         """
         Solves a single scrambled cube.
 
@@ -65,7 +65,10 @@ class Solver:
             initial_state: [24] integer tensor representing the scrambled cube.
 
         Returns:
-            Dictionary with success flag, total_moves, and step-by-step details.
+            Dictionary with success flag, total_moves, total_expansions and
+            step-by-step details. On a failure ``total_moves`` is ``-1`` but
+            ``total_expansions`` is real: it includes the search that gave up,
+            which is usually the most expensive one in the attempt.
         """
         current_state = initial_state.clone().to(self.device)
         current_mask = torch.zeros(self.env.mask_dim, device=self.device)
@@ -93,6 +96,7 @@ class Solver:
                 return {
                     "success": False,
                     "total_moves": -1,
+                    "total_expansions": total_expansions + result.num_expansions,
                     "steps": steps,
                     "reason": f"Worker failed to solve piece {selected_piece} at step {step_idx + 1}",
                 }
@@ -156,6 +160,7 @@ class Solver:
         push_children(current_state, current_mask, [])
 
         tries = 0
+        expansions_spent = 0
 
         while stack and tries < max_tries:
             state, mask, piece_to_try, steps = stack.pop()
@@ -165,6 +170,7 @@ class Solver:
             next_mask[piece_to_try] = 1.0
 
             result = self.worker.search(state, next_mask, track_path=True)
+            expansions_spent += result.num_expansions
 
             if result.solved:
                 move_path = result.move_path or []
@@ -201,6 +207,9 @@ class Solver:
         return {
             "success": False,
             "total_moves": -1,
+            # Summed over every try, abandoned branches included: with no
+            # surviving path there is nothing else to charge the work to.
+            "total_expansions": expansions_spent,
             "steps": [],
             "reason": f"Exceeded max_tries ({max_tries}) or exhausted search space.",
             "tries": tries,
@@ -238,6 +247,7 @@ class Solver:
                 return {
                     "success": False,
                     "total_moves": -1,
+                    "total_expansions": total_expansions + result.num_expansions,
                     "steps": steps,
                     "reason": f"Worker failed to solve piece {selected_piece} at step {step_idx + 1}",
                 }
@@ -276,6 +286,7 @@ class Solver:
                 return {
                     "success": False,
                     "total_moves": -1,
+                    "total_expansions": total_expansions + result.num_expansions,
                     "steps": steps,
                     "reason": "Worker failed to solve the remaining pieces.",
                 }

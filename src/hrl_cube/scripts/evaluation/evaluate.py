@@ -12,7 +12,11 @@ options answer different questions:
 """
 
 import argparse
+import json
 import random
+import subprocess
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 import torch
@@ -28,6 +32,48 @@ from hrl_cube.scripts.solve import Solver
 from hrl_cube.scripts.utils import blind_ordering
 
 WORKER_KINDS = ("net", "pdb", "split")
+
+# Conditions in the order they are reported. Fixed here rather than taken from
+# the order the evaluation loop happens to produce them in, so that the printed
+# table and the saved summary keep one row order whatever flags a run was given.
+CONDITIONS = (
+    "manager",
+    "random",
+    "no_hrl",
+    "manager_backtrack",
+    "manager_hybrid",
+    "static_hybrid",
+)
+
+
+@dataclass
+class SolveRecord:
+    """One attempt: one worker, one condition, one puzzle.
+
+    Written whether or not it succeeded, which is the point. Aggregates alone
+    cannot answer the two questions the evaluation exists to answer: *which*
+    puzzles a configuration failed and *where* in the schedule it gave up, and
+    whether two workers differ on the puzzles they both attempted. ``case``
+    is the pairing key -- the index into the frozen test set -- so records from
+    different workers line up even when they fail on different puzzles.
+    """
+
+    worker: str
+    condition: str
+    case: int
+    success: bool
+    moves: int  # -1 when unsolved
+    expansions: int
+    reason: str = ""  # which subgoal the solve gave up on, when it did
+    tries: int | None = None  # backtracking only
+
+# An exact heuristic makes search unnecessary. With ``f = g + w * h`` and
+# ``w > 1``, an optimal path's nodes get cheaper the deeper they are
+# (``f = w * h0 - g * (w - 1)``) while every node off one costs at least ``w``
+# more than the on-path node at its depth -- so the search descends straight to
+# the goal in ``h0`` steps and the path it returns is still optimal. Any weight
+# above 1 does it; 100 is margin.
+GREEDY_WEIGHT = 100.0
 
 
 class SplitHeuristic(MaskedHeuristic):
@@ -169,14 +215,26 @@ def build_worker(
                 f"pattern database {coverage}, learned network on the rest"
             )
 
+    # Gated on exactness, not on ``kind``: weighted A* is w-suboptimal in
+    # general, so this weight on the learned network -- or on a database that
+    # answers some subgoals with the sub-subset bound -- would quietly return
+    # paths up to GREEDY_WEIGHT times longer than optimal.
+    greedy = isinstance(heuristic, PdbHeuristic) and heuristic.is_exact
+
     agent = WorkerAgent(
         env=env,
         heuristic=heuristic,
         max_expansions=max_expansions,
-        weight=1.0,
-        batch_size=100,
+        weight=GREEDY_WEIGHT if greedy else 1.0,
+        # One node per iteration. The search loop expands ``batch_size`` nodes
+        # per iteration and counts every one, so batching a descent that only
+        # ever needs its best child pays that factor in both expansions and
+        # heuristic evaluations for nothing.
+        batch_size=1 if greedy else 100,
     )
-    agent.description = description
+    agent.description = (
+        f"{description}; greedy descent, exact heuristic" if greedy else description
+    )
     return agent
 
 
@@ -192,12 +250,20 @@ def evaluate_ordering(
     total_moves = 0
     total_expansions = 0
 
-    for piece in ordering:
+    # Failures report the search they spent and the subgoal they stopped on, the
+    # same way Solver.solve does -- a baseline whose failures cannot be located
+    # is one that cannot be compared against the manager it is there to judge.
+    for step_idx, piece in enumerate(ordering):
         current_mask[piece] = 1.0
         result = worker.search(current_state, current_mask)
 
         if not result.solved:
-            return {"success": False, "total_moves": -1, "total_expansions": -1}
+            return {
+                "success": False,
+                "total_moves": -1,
+                "total_expansions": total_expansions + result.num_expansions,
+                "reason": f"Worker failed to solve piece {piece} at step {step_idx + 1}",
+            }
 
         total_moves += result.num_moves
         total_expansions += result.num_expansions
@@ -208,7 +274,12 @@ def evaluate_ordering(
         result = worker.search(current_state, current_mask)
 
         if not result.solved:
-            return {"success": False, "total_moves": -1, "total_expansions": -1}
+            return {
+                "success": False,
+                "total_moves": -1,
+                "total_expansions": total_expansions + result.num_expansions,
+                "reason": "Worker failed to solve the remaining pieces.",
+            }
 
         total_moves += result.num_moves
         total_expansions += result.num_expansions
@@ -221,12 +292,29 @@ def evaluate_ordering(
     }
 
 
+@dataclass
+class TestCase:
+    """One puzzle of the frozen test set.
+
+    ``scramble_length`` is the number of moves actually applied, not the
+    ``--scramble`` ceiling: ``Environment.scramble`` samples a length uniformly
+    in ``[0, max_len]`` per puzzle. A mean taken over a test set therefore mixes
+    near-solved puzzles with hard ones, so the length is kept per case and saved
+    with the results -- it is what lets a figure condition on difficulty instead
+    of averaging it away.
+    """
+
+    state: torch.Tensor
+    ordering: list[int]
+    scramble_length: int
+
+
 def generate_test_cases(
     env: Environment,
     num_cubes: int,
     scramble_length: int,
     seed: int | None,
-) -> list[tuple[torch.Tensor, list[int]]]:
+) -> list[TestCase]:
     """Scrambled states paired with the random ordering each is scored against.
 
     Both are drawn once and replayed for every worker. Without that, a run of
@@ -240,114 +328,165 @@ def generate_test_cases(
     cases = []
     for _ in range(num_cubes):
         env.reset()
-        env.scramble(max_len=scramble_length)
+        lengths = env.scramble(max_len=scramble_length)
         ordering = list(range(env.mask_dim))
         random.shuffle(ordering)
-        cases.append((env.state[0].clone(), ordering))
+        cases.append(
+            TestCase(
+                state=env.state[0].clone(),
+                ordering=ordering,
+                scramble_length=int(lengths[0]),
+            )
+        )
     return cases
 
 
 def evaluate_worker(
     solver: Solver,
-    cases: list[tuple[torch.Tensor, list[int]]],
+    cases: list[TestCase],
     backtrack: bool,
     hybrid: bool,
     static: bool,
     label: str,
-) -> dict:
-    """Run every selected evaluation for whichever worker ``solver`` is holding."""
+) -> list[SolveRecord]:
+    """Run every selected evaluation for whichever worker ``solver`` is holding.
+
+    Returns one record per (condition, puzzle), failures included. Aggregating
+    here instead would throw away the two things the records are for: the
+    identity of the puzzles a configuration failed, and the ability to compare
+    two workers on the same puzzle rather than on whichever ones each happened
+    to finish.
+    """
     worker = solver.worker
     env = solver.env
     device = solver.device
 
-    stats = {
-        "manager": {"successes": 0, "moves": [], "expansions": []},
-        "random": {"successes": 0, "moves": [], "expansions": []},
-        "no_hrl": {"successes": 0, "moves": [], "expansions": []},
-    }
-    if backtrack:
-        stats["manager_backtrack"] = {
-            "successes": 0, "moves": [], "expansions": [], "tries": []
-        }
-    if hybrid:
-        stats["manager_hybrid"] = {"successes": 0, "moves": [], "expansions": []}
-    if static:
-        stats["static_hybrid"] = {"successes": 0, "moves": [], "expansions": []}
+    records: list[SolveRecord] = []
 
-    def record(bucket, moves, expansions, tries=None):
-        stats[bucket]["successes"] += 1
-        stats[bucket]["moves"].append(moves)
-        stats[bucket]["expansions"].append(expansions)
-        if tries is not None:
-            stats[bucket]["tries"].append(tries)
+    def record(condition: str, case: int, res: dict, tries: int | None = None):
+        success = bool(res.get("success"))
+        records.append(
+            SolveRecord(
+                worker=label,
+                condition=condition,
+                case=case,
+                success=success,
+                moves=int(res["total_moves"]) if success else -1,
+                expansions=int(res.get("total_expansions", 0)),
+                reason=str(res.get("reason", "")),
+                tries=tries,
+            )
+        )
 
-    for state, rand_ordering in tqdm(cases, desc=f"Evaluating [{label}]"):
+    for case_idx, case in enumerate(tqdm(cases, desc=f"Evaluating [{label}]")):
+        state = case.state
+
         # 1. Manager
-        res = solver.solve(state)
-        if res.get("success"):
-            record("manager", res["total_moves"], res.get("total_expansions", 0))
+        record("manager", case_idx, solver.solve(state))
 
         # 1b. Manager with backtracking
         if backtrack:
             res = solver.solve_backtracking(state, max_tries=100)
-            if res.get("success"):
-                record(
-                    "manager_backtrack",
-                    res["total_moves"],
-                    res.get("total_expansions", 0),
-                    res.get("tries", 0),
-                )
+            record("manager_backtrack", case_idx, res, tries=int(res.get("tries", 0)))
 
         # 1c. Manager, then one full shot for whatever is left
         if hybrid:
-            res = solver.solve_hybrid(state, hrl_steps=env.mask_dim // 2)
-            if res.get("success"):
-                record("manager_hybrid", res["total_moves"], res.get("total_expansions", 0))
+            record(
+                "manager_hybrid",
+                case_idx,
+                solver.solve_hybrid(state, hrl_steps=env.mask_dim // 2),
+            )
 
         # 1d. The same shape of schedule, but fixed rather than chosen
         if static:
-            res = evaluate_ordering(
-                worker, state, list(range(env.mask_dim // 2)), one_shot_rest=True
+            record(
+                "static_hybrid",
+                case_idx,
+                evaluate_ordering(
+                    worker, state, list(range(env.mask_dim // 2)), one_shot_rest=True
+                ),
             )
-            if res.get("success"):
-                record("static_hybrid", res["total_moves"], res.get("total_expansions", 0))
 
         # 2. A random ordering -- the same one for every worker
-        res = evaluate_ordering(worker, state, rand_ordering)
-        if res["success"]:
-            record("random", res["total_moves"], res["total_expansions"])
+        record("random", case_idx, evaluate_ordering(worker, state, case.ordering))
 
         # 3. No HRL at all
         full_mask = torch.ones(env.mask_dim, device=device)
         res = worker.search(state, full_mask)
-        if res.solved:
-            record("no_hrl", res.num_moves, res.num_expansions)
+        record(
+            "no_hrl",
+            case_idx,
+            {
+                "success": res.solved,
+                "total_moves": res.num_moves,
+                "total_expansions": res.num_expansions,
+            },
+        )
 
-    return stats
+    return records
 
 
-def print_results(stats: dict, num_cubes: int, header: str) -> None:
+def summarize(records: list[SolveRecord], num_cubes: int) -> dict[str, dict]:
+    """Per-condition aggregates, in ``CONDITIONS`` order.
+
+    The single source of truth for both the printed tables and the saved file.
+    Computing them twice is how a figure ends up disagreeing with the terminal
+    output that was pasted beside it.
+    """
+    by_condition: dict[str, list[SolveRecord]] = {}
+    for r in records:
+        by_condition.setdefault(r.condition, []).append(r)
+
+    summary = {}
+    for condition in CONDITIONS:
+        rows = by_condition.get(condition)
+        if not rows:
+            continue
+        solved = [r for r in rows if r.success]
+        n = len(solved)
+        entry = {
+            "attempts": len(rows),
+            "successes": n,
+            "solve_rate": n / num_cubes if num_cubes else 0.0,
+            "avg_moves": sum(r.moves for r in solved) / n if n else 0.0,
+            "avg_expansions": sum(r.expansions for r in solved) / n if n else 0.0,
+            # Failures cost search too, and for a budget-limited run they cost
+            # the most -- averaged separately so neither hides the other.
+            "avg_expansions_failed": (
+                sum(r.expansions for r in rows if not r.success) / (len(rows) - n)
+                if len(rows) - n
+                else 0.0
+            ),
+            "failed_cases": [r.case for r in rows if not r.success],
+        }
+        tries = [r.tries for r in solved if r.tries is not None]
+        if tries:
+            entry["avg_tries"] = sum(tries) / len(tries)
+        summary[condition] = entry
+    return summary
+
+
+def print_results(summary: dict[str, dict], num_cubes: int, header: str) -> None:
     print("\n" + "=" * 60)
     print("  EVALUATION RESULTS")
     print(f"  {header}")
     print("=" * 60)
 
-    for name, data in stats.items():
+    for name, data in summary.items():
         succ = data["successes"]
-        rate = (succ / num_cubes) * 100
-        avg_moves = sum(data["moves"]) / succ if succ > 0 else 0
-        avg_expansions = sum(data["expansions"]) / succ if succ > 0 else 0
 
         print(f"\n[{name.upper()}]")
-        print(f"  Solve Rate: {rate:.1f}% ({succ}/{num_cubes})")
+        print(f"  Solve Rate: {data['solve_rate'] * 100:.1f}% ({succ}/{num_cubes})")
         if succ > 0:
-            print(f"  Avg Moves: {avg_moves:.1f}")
-            print(f"  Avg A* Expansions: {avg_expansions:.1f}")
-            if "tries" in data:
-                print(f"  Avg Backtrack Tries: {sum(data['tries']) / succ:.1f}")
+            print(f"  Avg Moves: {data['avg_moves']:.1f}")
+            print(f"  Avg A* Expansions: {data['avg_expansions']:.1f}")
+            if "avg_tries" in data:
+                print(f"  Avg Backtrack Tries: {data['avg_tries']:.1f}")
 
 
-def print_comparison(by_worker: dict[str, dict], num_cubes: int, header: str) -> None:
+def print_comparison(
+    by_worker: dict[str, dict[str, dict]], num_cubes: int, header: str
+) -> None:
     """Side-by-side solve rate and move count, one column per worker."""
     print("\n" + "=" * 60)
     print("  WORKER COMPARISON   (solve rate / avg moves)")
@@ -362,11 +501,75 @@ def print_comparison(by_worker: dict[str, dict], num_cubes: int, header: str) ->
         cells = []
         for worker in workers:
             data = by_worker[worker][row]
-            succ = data["successes"]
-            moves = sum(data["moves"]) / succ if succ else 0
-            cells.append(f"{succ / num_cubes * 100:5.1f}% / {moves:5.1f}")
+            cells.append(
+                f"{data['solve_rate'] * 100:5.1f}% / {data['avg_moves']:5.1f}"
+            )
         print(f"  {row.upper():<18}" + "".join(f"{c:>18}" for c in cells))
     print()
+
+
+def git_commit() -> str | None:
+    """The commit the run was made from, so a figure can be traced to its code."""
+    try:
+        return subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        # Not a checkout, or no git -- worth recording as unknown rather than
+        # failing a run that has already done all its work.
+        return None
+
+
+def resolve_save_path(save_file: str, header_slug: str) -> Path:
+    """Where to write, refusing to clobber an existing run.
+
+    A directory gets a timestamped filename. A file path is honoured as given,
+    but only if nothing is there: an evaluation is expensive and a silently
+    overwritten result is one a thesis cannot cite.
+    """
+    path = Path(save_file)
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H-%M-%S")
+
+    if path.is_dir() or save_file.endswith("/"):
+        path = path / f"{header_slug}_{stamp}.json"
+    if path.exists():
+        raise FileExistsError(
+            f"{path} already exists; pass a new path or a directory to get a "
+            "timestamped filename"
+        )
+    return path
+
+
+def save_results(
+    path: Path,
+    metadata: dict,
+    cases: list[TestCase],
+    records: list[SolveRecord],
+    by_worker: dict[str, dict],
+) -> None:
+    """Write one run as a single JSON document.
+
+    ``summary`` duplicates what is in ``records`` on purpose -- it is the part
+    that can be read without loading anything -- while ``records`` is the flat
+    table the plotting stage consumes, one row per attempt and keyed by
+    ``(worker, condition, case)``.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "metadata": metadata,
+        "cases": [
+            {"case": i, "scramble_length": c.scramble_length, "ordering": c.ordering}
+            for i, c in enumerate(cases)
+        ],
+        "records": [asdict(r) for r in records],
+        "summary": by_worker,
+    }
+    with open(path, "w") as f:
+        json.dump(payload, f, indent=2)
+    print(f"\nWrote {len(records)} records to {path}")
 
 
 def run_evaluation(
@@ -386,9 +589,23 @@ def run_evaluation(
     max_expansions: int = 10_000,
     seed: int | None = None,
     run_all: bool = False,
+    save_file: str | None = None,
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Device: {device}\n")
+
+    # Resolved first: a run is minutes of work, and finding out only at the end
+    # that the destination is taken would throw all of it away.
+    save_path = (
+        resolve_save_path(
+            save_file,
+            # --all ignores --worker, so naming the file after it would label a
+            # three-worker run after whichever default was never used.
+            f"{env_name or 'env'}_{'all' if run_all else worker_kind}",
+        )
+        if save_file
+        else None
+    )
 
     if run_all:
         # Everything this harness can measure, on one set of puzzles.
@@ -421,21 +638,63 @@ def run_evaluation(
         f"scramble={scramble_length}  seed={seed}"
     )
 
-    by_worker = {}
+    by_worker: dict[str, dict] = {}
+    records: list[SolveRecord] = []
+    descriptions: dict[str, str] = {}
+
     for kind in worker_kinds:
         # Every solve in a run -- the manager's, the baselines', and the direct
         # one -- goes through this single agent, so the comparison between rows
         # is not confounded by which worker each happened to use.
         solver.worker = build_worker(kind, solver, pdb, max_expansions)
+        descriptions[kind] = solver.worker.description
         print(f"\nWorker [{kind}]: {solver.worker.description}")
 
-        by_worker[kind] = evaluate_worker(
+        worker_records = evaluate_worker(
             solver, cases, backtrack, hybrid, static, kind
         )
+        records.extend(worker_records)
+        by_worker[kind] = summarize(worker_records, num_cubes)
         print_results(by_worker[kind], num_cubes, f"worker={kind}  {header}")
 
     if len(by_worker) > 1:
         print_comparison(by_worker, num_cubes, header)
+
+    if save_path is not None:
+        metadata = {
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "git_commit": git_commit(),
+            "env": type(env).__name__,
+            "device": str(device),
+            "num_cubes": num_cubes,
+            "scramble_length": scramble_length,
+            "seed": seed,
+            "max_expansions": max_expansions,
+            "worker_kinds": worker_kinds,
+            "worker_descriptions": descriptions,
+            "conditions": {
+                "backtrack": backtrack,
+                "hybrid": hybrid,
+                "static": static,
+            },
+            "worker_model": worker_path,
+            "manager_model": manager_path,
+            "manager_blind": bool(solver.manager_net.blind),
+            # A blind manager replays one fixed schedule on every puzzle, so that
+            # schedule *is* the result and belongs in the record.
+            "blind_ordering": (
+                blind_ordering(solver.manager_net, env.mask_dim, device)
+                if solver.manager_net.blind
+                else None
+            ),
+            "pdb": {
+                "store": pdb_store_path,
+                "file": pdb_path,
+                "full_table": pdb_full_path,
+                "max_mask_size": pdb_max_mask_size,
+            },
+        }
+        save_results(save_path, metadata, cases, records, by_worker)
 
     return by_worker
 
@@ -527,6 +786,14 @@ if __name__ == "__main__":
         help="Search budget per subgoal before a solve counts as failed.",
     )
     parser.add_argument(
+        "--save-file",
+        type=str,
+        default=None,
+        help="Write the run to this JSON path: metadata, the test cases, one "
+        "record per attempt and the summary. A directory gets a timestamped "
+        "filename; an existing file is never overwritten.",
+    )
+    parser.add_argument(
         "--seed",
         type=int,
         default=None,
@@ -552,4 +819,5 @@ if __name__ == "__main__":
         max_expansions=args.max_expansions,
         seed=args.seed,
         run_all=args.all,
+        save_file=args.save_file,
     )
