@@ -15,6 +15,7 @@ import argparse
 import json
 import random
 import subprocess
+import time
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -56,6 +57,12 @@ class SolveRecord:
     whether two workers differ on the puzzles they both attempted. ``case``
     is the pairing key -- the index into the frozen test set -- so records from
     different workers line up even when they fail on different puzzles.
+
+    ``time`` is wall-clock seconds for the whole attempt, failure included: an
+    ordering-condition record times its entire schedule, not the per-piece
+    solves separately. The searches end in host-synced results (move counts,
+    expansion counts), so a queued-but-unfinished GPU step is not measured as
+    finished work.
     """
 
     worker: str
@@ -64,6 +71,7 @@ class SolveRecord:
     success: bool
     moves: int  # -1 when unsolved
     expansions: int
+    time: float = 0.0  # seconds; 0.0 only in records written before timing
     reason: str = ""  # which subgoal the solve gave up on, when it did
     tries: int | None = None  # backtracking only
 
@@ -341,6 +349,57 @@ def generate_test_cases(
     return cases
 
 
+def load_test_cases(path: str, env: Environment) -> list[TestCase]:
+    """Read a frozen test set written by ``generate_test_set.py``.
+
+    A directory is read as its ``length_*/cases.json`` folders, a single file
+    as the one set it holds; either way ``case`` is the position in the merged
+    list, so runs -- and workers within a run -- replay one fixed ordering of
+    one fixed set of puzzles. A seed can do that only until someone regenerates
+    with a different one; a file on disk does not depend on being remembered.
+
+    Validated against the environment rather than trusted: a set built for one
+    puzzle silently replayed on another would otherwise evaluate nothing at
+    all, or worse, something.
+    """
+    root = Path(path)
+    if root.is_dir():
+        files = sorted(root.glob("length_*/cases.json"))
+        if not files:
+            raise FileNotFoundError(f"no length_*/cases.json under {root}")
+    elif root.is_file():
+        files = [root]
+    else:
+        raise FileNotFoundError(f"no test set at {path}")
+
+    cases: list[TestCase] = []
+    for file in files:
+        with open(file) as f:
+            entries = json.load(f)
+
+        for entry in entries:
+            state = torch.tensor(entry["state"], dtype=torch.long, device=env.device)
+            if state.shape != (env.state_dim,):
+                raise ValueError(
+                    f"{file}: state has shape {tuple(state.shape)}, "
+                    f"expected ({env.state_dim},) -- is this set for this environment?"
+                )
+            ordering = [int(i) for i in entry["ordering"]]
+            if sorted(ordering) != list(range(env.mask_dim)):
+                raise ValueError(
+                    f"{file}: ordering is not a permutation of "
+                    f"0..{env.mask_dim - 1}"
+                )
+            cases.append(
+                TestCase(
+                    state=state,
+                    ordering=ordering,
+                    scramble_length=int(entry["scramble_length"]),
+                )
+            )
+    return cases
+
+
 def evaluate_worker(
     solver: Solver,
     cases: list[TestCase],
@@ -363,7 +422,13 @@ def evaluate_worker(
 
     records: list[SolveRecord] = []
 
-    def record(condition: str, case: int, res: dict, tries: int | None = None):
+    def record(
+        condition: str,
+        case: int,
+        res: dict,
+        tries: int | None = None,
+        solve_time: float = 0.0,
+    ):
         success = bool(res.get("success"))
         records.append(
             SolveRecord(
@@ -373,6 +438,7 @@ def evaluate_worker(
                 success=success,
                 moves=int(res["total_moves"]) if success else -1,
                 expansions=int(res.get("total_expansions", 0)),
+                time=solve_time,
                 reason=str(res.get("reason", "")),
                 tries=tries,
             )
@@ -382,36 +448,54 @@ def evaluate_worker(
         state = case.state
 
         # 1. Manager
-        record("manager", case_idx, solver.solve(state))
+        start = time.perf_counter()
+        res = solver.solve(state)
+        record("manager", case_idx, res, solve_time=time.perf_counter() - start)
 
         # 1b. Manager with backtracking
         if backtrack:
+            start = time.perf_counter()
             res = solver.solve_backtracking(state, max_tries=100)
-            record("manager_backtrack", case_idx, res, tries=int(res.get("tries", 0)))
+            record(
+                "manager_backtrack",
+                case_idx,
+                res,
+                tries=int(res.get("tries", 0)),
+                solve_time=time.perf_counter() - start,
+            )
 
         # 1c. Manager, then one full shot for whatever is left
         if hybrid:
+            start = time.perf_counter()
+            res = solver.solve_hybrid(state, hrl_steps=env.mask_dim // 2)
             record(
                 "manager_hybrid",
                 case_idx,
-                solver.solve_hybrid(state, hrl_steps=env.mask_dim // 2),
+                res,
+                solve_time=time.perf_counter() - start,
             )
 
         # 1d. The same shape of schedule, but fixed rather than chosen
         if static:
+            start = time.perf_counter()
+            res = evaluate_ordering(
+                worker, state, list(range(env.mask_dim // 2)), one_shot_rest=True
+            )
             record(
                 "static_hybrid",
                 case_idx,
-                evaluate_ordering(
-                    worker, state, list(range(env.mask_dim // 2)), one_shot_rest=True
-                ),
+                res,
+                solve_time=time.perf_counter() - start,
             )
 
         # 2. A random ordering -- the same one for every worker
-        record("random", case_idx, evaluate_ordering(worker, state, case.ordering))
+        start = time.perf_counter()
+        res = evaluate_ordering(worker, state, case.ordering)
+        record("random", case_idx, res, solve_time=time.perf_counter() - start)
 
         # 3. No HRL at all
         full_mask = torch.ones(env.mask_dim, device=device)
+        start = time.perf_counter()
         res = worker.search(state, full_mask)
         record(
             "no_hrl",
@@ -421,6 +505,7 @@ def evaluate_worker(
                 "total_moves": res.num_moves,
                 "total_expansions": res.num_expansions,
             },
+            solve_time=time.perf_counter() - start,
         )
 
     return records
@@ -588,6 +673,7 @@ def run_evaluation(
     pdb_max_mask_size: int = 4,
     max_expansions: int = 10_000,
     seed: int | None = None,
+    test_set: str | None = None,
     run_all: bool = False,
     save_file: str | None = None,
 ):
@@ -632,10 +718,23 @@ def run_evaluation(
             env, pdb_path, pdb_max_mask_size, pdb_full_path, pdb_store_path
         )
 
-    cases = generate_test_cases(env, num_cubes, scramble_length, seed)
+    if test_set:
+        cases = load_test_cases(test_set, env)
+        # The set decides how many puzzles a run faces; leaving the default
+        # --num-cubes of 100 in the denominator would divide by the wrong
+        # number the moment a set holds any other size.
+        num_cubes = len(cases)
+        print(f"Loaded {num_cubes} frozen test cases from {test_set}\n")
+    else:
+        cases = generate_test_cases(env, num_cubes, scramble_length, seed)
+
     header = (
         f"env={type(env).__name__}  cubes={num_cubes}  "
-        f"scramble={scramble_length}  seed={seed}"
+        + (
+            f"test_set={test_set}"
+            if test_set
+            else f"scramble={scramble_length}  seed={seed}"
+        )
     )
 
     by_worker: dict[str, dict] = {}
@@ -667,8 +766,12 @@ def run_evaluation(
             "env": type(env).__name__,
             "device": str(device),
             "num_cubes": num_cubes,
-            "scramble_length": scramble_length,
+            # Both are properties of the loaded set rather than of this run,
+            # so they are written as such -- a scramble ceiling that was never
+            # used would mislabel the results as its own.
+            "scramble_length": scramble_length if not test_set else None,
             "seed": seed,
+            "test_set": test_set,
             "max_expansions": max_expansions,
             "worker_kinds": worker_kinds,
             "worker_descriptions": descriptions,
@@ -798,7 +901,15 @@ if __name__ == "__main__":
         type=int,
         default=None,
         help="Seed for the scrambles and the random-ordering baseline, so a run "
-        "is reproducible and two runs are comparable.",
+        "is reproducible and two runs are comparable. Ignored with --test-set.",
+    )
+    parser.add_argument(
+        "--test-set",
+        type=str,
+        default=None,
+        help="Frozen test set to evaluate, written by generate_test_set.py: a "
+        "directory of length_*/cases.json folders or a single JSON file. "
+        "Replaces generation; --num-cubes, --scramble and --seed are ignored.",
     )
     args = parser.parse_args()
 
@@ -818,6 +929,7 @@ if __name__ == "__main__":
         pdb_max_mask_size=args.pdb_max_mask_size,
         max_expansions=args.max_expansions,
         seed=args.seed,
+        test_set=args.test_set,
         run_all=args.all,
         save_file=args.save_file,
     )
