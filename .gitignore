@@ -25,4 +25,4 @@ worker_training_logs
 
 # Evaluation results
 results
-plots
+/plots
