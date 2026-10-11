@@ -288,3 +288,17 @@ def scramble_lengths(run: Run) -> dict[int, int]:
     near-solved puzzles with hard ones.
     """
     return {c.case: c.scramble_length for c in run.cases}
+
+
+def by_scramble_length(run: Run, records: list[Record]) -> dict[int, list[Record]]:
+    """Records binned by the scramble length of the puzzle each belongs to.
+
+    Keyed by every length the test set holds, with an empty list where a length
+    saw no attempts -- so a figure over all lengths keeps its gaps visible
+    instead of silently collapsing to the lengths that happen to have data.
+    """
+    lengths = scramble_lengths(run)
+    bins: dict[int, list[Record]] = {length: [] for length in lengths.values()}
+    for r in records:
+        bins.setdefault(lengths.get(r.case, r.case), []).append(r)
+    return dict(sorted(bins.items()))

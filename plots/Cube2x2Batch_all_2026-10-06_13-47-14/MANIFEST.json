@@ -1,0 +1,59 @@
+{
+  "source": {
+    "path": "results/Cube2x2Batch_all_2026-10-06_13-47-14.json",
+    "sha256": "83ed6e8650abd197779250a339d8ade7cff0f4516bfedbb0bf83577da81cfed8",
+    "bytes": 383390
+  },
+  "run": {
+    "env": "Cube2x2Batch",
+    "seed": 0,
+    "num_cubes": 100,
+    "scramble_length": 14,
+    "workers": [
+      "net",
+      "pdb",
+      "split"
+    ],
+    "conditions": [
+      "manager",
+      "random",
+      "no_hrl",
+      "manager_backtrack",
+      "manager_hybrid",
+      "static_hybrid"
+    ],
+    "evaluated_utc": "2026-10-06T14:42:48.911541+00:00",
+    "evaluation_git_commit": "ab5d9f01b0a830381e1e46e5058216726c2ec65f"
+  },
+  "figures": {
+    "erfolgsquote": {
+      "files": [
+        "erfolgsquote.pdf",
+        "erfolgsquote.svg"
+      ],
+      "module": "hrl_cube.scripts.evaluation.plots.success_rate",
+      "generated_utc": "2026-10-06T14:45:56.524943+00:00",
+      "plotting_git_commit": "ab5d9f01b0a830381e1e46e5058216726c2ec65f",
+      "options": {
+        "conditions": null,
+        "workers": null,
+        "full_labels": false
+      }
+    },
+    "expansionen": {
+      "files": [
+        "expansionen.pdf",
+        "expansionen.svg"
+      ],
+      "module": "hrl_cube.scripts.evaluation.plots.expansions",
+      "generated_utc": "2026-10-06T14:52:06.780584+00:00",
+      "plotting_git_commit": "ab5d9f01b0a830381e1e46e5058216726c2ec65f",
+      "options": {
+        "conditions": null,
+        "workers": null,
+        "shared_cases": true,
+        "full_labels": false
+      }
+    }
+  }
+}

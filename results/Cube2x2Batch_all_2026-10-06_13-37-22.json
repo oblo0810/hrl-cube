@@ -1,0 +1,809 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-10-06T13:37:43.369866+00:00",
+    "git_commit": "6a317269d2f3e9556cf0cf841d1a137fa5b9a9d6",
+    "env": "Cube2x2Batch",
+    "device": "cuda",
+    "num_cubes": 3,
+    "scramble_length": 14,
+    "seed": 0,
+    "max_expansions": 10000,
+    "worker_kinds": [
+      "net",
+      "pdb",
+      "split"
+    ],
+    "worker_descriptions": {
+      "net": "learned network",
+      "pdb": "pattern database only -- exact on 256/256 subgoals (including the full solve), max-over-sub-subsets on the rest; greedy descent, exact heuristic",
+      "split": "pattern database exact on 256/256 subgoals (including the full solve), learned network on the rest"
+    },
+    "conditions": {
+      "backtrack": true,
+      "hybrid": true,
+      "static": true
+    },
+    "worker_model": "saved_models/2026-06-19_20-16-19/model_final.pt",
+    "manager_model": "saved_manager_models/2026-08-25_12-29-33/model_final.pt",
+    "manager_blind": true,
+    "blind_ordering": [
+      5,
+      1,
+      4,
+      0,
+      3,
+      7,
+      6,
+      2
+    ],
+    "pdb": {
+      "store": "precomputed_pdbs/cube2",
+      "file": null,
+      "full_table": null,
+      "max_mask_size": 4
+    }
+  },
+  "cases": [
+    {
+      "case": 0,
+      "scramble_length": 8,
+      "ordering": [
+        4,
+        1,
+        5,
+        2,
+        0,
+        3,
+        7,
+        6
+      ]
+    },
+    {
+      "case": 1,
+      "scramble_length": 5,
+      "ordering": [
+        1,
+        0,
+        4,
+        5,
+        3,
+        2,
+        7,
+        6
+      ]
+    },
+    {
+      "case": 2,
+      "scramble_length": 1,
+      "ordering": [
+        5,
+        4,
+        3,
+        6,
+        0,
+        1,
+        7,
+        2
+      ]
+    }
+  ],
+  "records": [
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 0,
+      "success": true,
+      "moves": 24,
+      "expansions": 1465,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 0,
+      "success": true,
+      "moves": 24,
+      "expansions": 1465,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 20,
+      "expansions": 2152,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 24,
+      "expansions": 2665,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 0,
+      "success": false,
+      "moves": -1,
+      "expansions": 10979,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 0,
+      "success": true,
+      "moves": 8,
+      "expansions": 613,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 1,
+      "success": true,
+      "moves": 27,
+      "expansions": 2378,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 1,
+      "success": true,
+      "moves": 27,
+      "expansions": 2378,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 23,
+      "expansions": 3265,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 15,
+      "expansions": 1529,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 1,
+      "success": true,
+      "moves": 17,
+      "expansions": 754,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 1,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 0,
+      "success": true,
+      "moves": 36,
+      "expansions": 36,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 0,
+      "success": true,
+      "moves": 36,
+      "expansions": 36,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 22,
+      "expansions": 22,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 24,
+      "expansions": 24,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 0,
+      "success": true,
+      "moves": 28,
+      "expansions": 28,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 0,
+      "success": true,
+      "moves": 8,
+      "expansions": 8,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 1,
+      "success": true,
+      "moves": 21,
+      "expansions": 21,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 1,
+      "success": true,
+      "moves": 21,
+      "expansions": 21,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 19,
+      "expansions": 19,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 15,
+      "expansions": 15,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 1,
+      "success": true,
+      "moves": 17,
+      "expansions": 17,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 1,
+      "success": true,
+      "moves": 5,
+      "expansions": 5,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 0,
+      "success": false,
+      "moves": -1,
+      "expansions": 11279,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 0,
+      "success": true,
+      "moves": 36,
+      "expansions": 7979,
+      "reason": "",
+      "tries": 11
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 22,
+      "expansions": 2453,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 24,
+      "expansions": 5265,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 0,
+      "success": true,
+      "moves": 28,
+      "expansions": 7266,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 0,
+      "success": true,
+      "moves": 8,
+      "expansions": 613,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 1,
+      "success": true,
+      "moves": 21,
+      "expansions": 1154,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 1,
+      "success": true,
+      "moves": 21,
+      "expansions": 1154,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 19,
+      "expansions": 1053,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 15,
+      "expansions": 1329,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 1,
+      "success": true,
+      "moves": 17,
+      "expansions": 754,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 1,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 2,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    }
+  ],
+  "summary": {
+    "net": {
+      "manager": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 17.333333333333332,
+        "avg_expansions": 1281.3333333333333,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "random": {
+        "attempts": 3,
+        "successes": 2,
+        "solve_rate": 0.6666666666666666,
+        "avg_moves": 9.0,
+        "avg_expansions": 377.5,
+        "avg_expansions_failed": 10979.0,
+        "failed_cases": [
+          0
+        ]
+      },
+      "no_hrl": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 4.666666666666667,
+        "avg_expansions": 309.0,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "manager_backtrack": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 17.333333333333332,
+        "avg_expansions": 1281.3333333333333,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": [],
+        "avg_tries": 8.0
+      },
+      "manager_hybrid": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 14.666666666666666,
+        "avg_expansions": 1806.0,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "static_hybrid": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 13.333333333333334,
+        "avg_expansions": 1398.3333333333333,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      }
+    },
+    "pdb": {
+      "manager": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 19.333333333333332,
+        "avg_expansions": 19.333333333333332,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "random": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 15.333333333333334,
+        "avg_expansions": 15.333333333333334,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "no_hrl": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 4.666666666666667,
+        "avg_expansions": 4.666666666666667,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "manager_backtrack": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 19.333333333333332,
+        "avg_expansions": 19.333333333333332,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": [],
+        "avg_tries": 8.0
+      },
+      "manager_hybrid": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 14.0,
+        "avg_expansions": 14.0,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "static_hybrid": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 13.333333333333334,
+        "avg_expansions": 13.333333333333334,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      }
+    },
+    "split": {
+      "manager": {
+        "attempts": 3,
+        "successes": 2,
+        "solve_rate": 0.6666666666666666,
+        "avg_moves": 11.0,
+        "avg_expansions": 577.5,
+        "avg_expansions_failed": 11279.0,
+        "failed_cases": [
+          0
+        ]
+      },
+      "random": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 15.333333333333334,
+        "avg_expansions": 2673.6666666666665,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "no_hrl": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 4.666666666666667,
+        "avg_expansions": 309.0,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "manager_backtrack": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 19.333333333333332,
+        "avg_expansions": 3044.6666666666665,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": [],
+        "avg_tries": 9.0
+      },
+      "manager_hybrid": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 14.0,
+        "avg_expansions": 1169.0,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "static_hybrid": {
+        "attempts": 3,
+        "successes": 3,
+        "solve_rate": 1.0,
+        "avg_moves": 13.333333333333334,
+        "avg_expansions": 2198.3333333333335,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      }
+    }
+  }
+}

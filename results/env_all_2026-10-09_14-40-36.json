@@ -1,0 +1,5788 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-10-09T15:47:53.032926+00:00",
+    "git_commit": "8e4f59a11ed2dbdbb3cda447c9211e308f53b081",
+    "env": "Cube2x2Batch",
+    "device": "cuda",
+    "num_cubes": 28,
+    "scramble_length": null,
+    "seed": null,
+    "test_set": "test_sets/cube2x2_TEST",
+    "max_expansions": 10000,
+    "worker_kinds": [
+      "net",
+      "pdb",
+      "split"
+    ],
+    "worker_descriptions": {
+      "net": "learned network",
+      "pdb": "pattern database only -- exact on 163/256 subgoals, max-over-sub-subsets on the rest",
+      "split": "pattern database exact on 163/256 subgoals, learned network on the rest"
+    },
+    "conditions": {
+      "backtrack": true,
+      "hybrid": true,
+      "static": true
+    },
+    "worker_model": "pretrained_models/cube2_worker/2026-06-19_20-16-19/model_final.pt",
+    "manager_model": "pretrained_models/cube2_manager/2026-06-16_18-21-08/model_final.pt",
+    "manager_blind": false,
+    "blind_ordering": null,
+    "pdb": {
+      "store": null,
+      "file": null,
+      "full_table": null,
+      "max_mask_size": 4
+    }
+  },
+  "cases": [
+    {
+      "case": 0,
+      "scramble_length": 1,
+      "ordering": [
+        3,
+        6,
+        1,
+        5,
+        7,
+        0,
+        4,
+        2
+      ]
+    },
+    {
+      "case": 1,
+      "scramble_length": 1,
+      "ordering": [
+        2,
+        6,
+        4,
+        0,
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "case": 2,
+      "scramble_length": 2,
+      "ordering": [
+        5,
+        3,
+        4,
+        1,
+        2,
+        6,
+        7,
+        0
+      ]
+    },
+    {
+      "case": 3,
+      "scramble_length": 2,
+      "ordering": [
+        5,
+        3,
+        2,
+        0,
+        6,
+        1,
+        7,
+        4
+      ]
+    },
+    {
+      "case": 4,
+      "scramble_length": 3,
+      "ordering": [
+        0,
+        5,
+        7,
+        2,
+        1,
+        6,
+        4,
+        3
+      ]
+    },
+    {
+      "case": 5,
+      "scramble_length": 3,
+      "ordering": [
+        7,
+        5,
+        6,
+        2,
+        3,
+        0,
+        4,
+        1
+      ]
+    },
+    {
+      "case": 6,
+      "scramble_length": 4,
+      "ordering": [
+        1,
+        6,
+        5,
+        4,
+        7,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "case": 7,
+      "scramble_length": 4,
+      "ordering": [
+        7,
+        5,
+        6,
+        2,
+        4,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "case": 8,
+      "scramble_length": 5,
+      "ordering": [
+        6,
+        3,
+        1,
+        0,
+        7,
+        2,
+        5,
+        4
+      ]
+    },
+    {
+      "case": 9,
+      "scramble_length": 5,
+      "ordering": [
+        4,
+        6,
+        5,
+        3,
+        2,
+        7,
+        1,
+        0
+      ]
+    },
+    {
+      "case": 10,
+      "scramble_length": 6,
+      "ordering": [
+        5,
+        7,
+        6,
+        4,
+        0,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "case": 11,
+      "scramble_length": 6,
+      "ordering": [
+        4,
+        1,
+        7,
+        3,
+        6,
+        0,
+        2,
+        5
+      ]
+    },
+    {
+      "case": 12,
+      "scramble_length": 7,
+      "ordering": [
+        6,
+        7,
+        2,
+        4,
+        0,
+        3,
+        1,
+        5
+      ]
+    },
+    {
+      "case": 13,
+      "scramble_length": 7,
+      "ordering": [
+        3,
+        2,
+        7,
+        1,
+        6,
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "case": 14,
+      "scramble_length": 8,
+      "ordering": [
+        5,
+        0,
+        6,
+        4,
+        1,
+        7,
+        2,
+        3
+      ]
+    },
+    {
+      "case": 15,
+      "scramble_length": 8,
+      "ordering": [
+        2,
+        0,
+        3,
+        5,
+        4,
+        6,
+        7,
+        1
+      ]
+    },
+    {
+      "case": 16,
+      "scramble_length": 9,
+      "ordering": [
+        3,
+        6,
+        0,
+        1,
+        5,
+        2,
+        4,
+        7
+      ]
+    },
+    {
+      "case": 17,
+      "scramble_length": 9,
+      "ordering": [
+        2,
+        7,
+        1,
+        0,
+        6,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "case": 18,
+      "scramble_length": 10,
+      "ordering": [
+        2,
+        1,
+        5,
+        7,
+        4,
+        6,
+        3,
+        0
+      ]
+    },
+    {
+      "case": 19,
+      "scramble_length": 10,
+      "ordering": [
+        3,
+        4,
+        5,
+        0,
+        1,
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "case": 20,
+      "scramble_length": 11,
+      "ordering": [
+        1,
+        0,
+        2,
+        5,
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "case": 21,
+      "scramble_length": 11,
+      "ordering": [
+        7,
+        5,
+        0,
+        1,
+        3,
+        4,
+        6,
+        2
+      ]
+    },
+    {
+      "case": 22,
+      "scramble_length": 12,
+      "ordering": [
+        3,
+        1,
+        0,
+        6,
+        4,
+        5,
+        2,
+        7
+      ]
+    },
+    {
+      "case": 23,
+      "scramble_length": 12,
+      "ordering": [
+        1,
+        7,
+        4,
+        5,
+        6,
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "case": 24,
+      "scramble_length": 13,
+      "ordering": [
+        3,
+        0,
+        6,
+        7,
+        1,
+        5,
+        2,
+        4
+      ]
+    },
+    {
+      "case": 25,
+      "scramble_length": 13,
+      "ordering": [
+        7,
+        2,
+        0,
+        4,
+        1,
+        6,
+        5,
+        3
+      ]
+    },
+    {
+      "case": 26,
+      "scramble_length": 14,
+      "ordering": [
+        0,
+        2,
+        3,
+        7,
+        6,
+        5,
+        4,
+        1
+      ]
+    },
+    {
+      "case": 27,
+      "scramble_length": 14,
+      "ordering": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        0,
+        5,
+        4
+      ]
+    }
+  ],
+  "records": [
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 13,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 13,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 13,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 4,
+      "success": false,
+      "moves": -1,
+      "expansions": 13055,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 4,
+      "success": true,
+      "moves": 19,
+      "expansions": 7042,
+      "reason": "",
+      "tries": 28
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 4,
+      "success": true,
+      "moves": 15,
+      "expansions": 829,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 4,
+      "success": true,
+      "moves": 13,
+      "expansions": 827,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 4,
+      "success": true,
+      "moves": 5,
+      "expansions": 214,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 4,
+      "success": true,
+      "moves": 3,
+      "expansions": 113,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 3,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 3,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 3,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 14,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 14,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 113,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 6,
+      "success": true,
+      "moves": 6,
+      "expansions": 215,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 6,
+      "success": true,
+      "moves": 6,
+      "expansions": 215,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 6,
+      "success": true,
+      "moves": 6,
+      "expansions": 215,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 6,
+      "success": true,
+      "moves": 18,
+      "expansions": 1052,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 6,
+      "success": true,
+      "moves": 10,
+      "expansions": 340,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 6,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 114,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 114,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 114,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 7,
+      "success": true,
+      "moves": 22,
+      "expansions": 1652,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 7,
+      "success": false,
+      "moves": -1,
+      "expansions": 13565,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 9,
+      "success": true,
+      "moves": 21,
+      "expansions": 1554,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 9,
+      "success": true,
+      "moves": 21,
+      "expansions": 1554,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 9,
+      "success": true,
+      "moves": 19,
+      "expansions": 3141,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 9,
+      "success": false,
+      "moves": -1,
+      "expansions": 10465,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 9,
+      "success": true,
+      "moves": 19,
+      "expansions": 2740,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 9,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 10,
+      "success": true,
+      "moves": 8,
+      "expansions": 228,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 10,
+      "success": true,
+      "moves": 8,
+      "expansions": 228,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 10,
+      "success": true,
+      "moves": 8,
+      "expansions": 228,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 10,
+      "success": true,
+      "moves": 14,
+      "expansions": 1627,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 10,
+      "success": false,
+      "moves": -1,
+      "expansions": 13054,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 10,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 11,
+      "success": false,
+      "moves": -1,
+      "expansions": 13679,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 11,
+      "success": true,
+      "moves": 28,
+      "expansions": 4278,
+      "reason": "",
+      "tries": 69
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 11,
+      "success": true,
+      "moves": 22,
+      "expansions": 4153,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 11,
+      "success": false,
+      "moves": -1,
+      "expansions": 10865,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 11,
+      "success": false,
+      "moves": -1,
+      "expansions": 18491,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 11,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 12,
+      "success": false,
+      "moves": -1,
+      "expansions": 11466,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 12,
+      "success": false,
+      "moves": -1,
+      "expansions": 600797,
+      "reason": "Exceeded max_tries (100) or exhausted search space.",
+      "tries": 100
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 12,
+      "success": false,
+      "moves": -1,
+      "expansions": 10453,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 12,
+      "success": true,
+      "moves": 13,
+      "expansions": 728,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 12,
+      "success": false,
+      "moves": -1,
+      "expansions": 12091,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 12,
+      "success": true,
+      "moves": 7,
+      "expansions": 513,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 13,
+      "success": true,
+      "moves": 15,
+      "expansions": 752,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 13,
+      "success": true,
+      "moves": 15,
+      "expansions": 752,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 13,
+      "success": true,
+      "moves": 15,
+      "expansions": 752,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 13,
+      "success": true,
+      "moves": 9,
+      "expansions": 328,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 13,
+      "success": true,
+      "moves": 9,
+      "expansions": 240,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 13,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 14,
+      "success": true,
+      "moves": 20,
+      "expansions": 2966,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 14,
+      "success": true,
+      "moves": 20,
+      "expansions": 2966,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 14,
+      "success": true,
+      "moves": 18,
+      "expansions": 1653,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 14,
+      "success": true,
+      "moves": 6,
+      "expansions": 28,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 14,
+      "success": true,
+      "moves": 10,
+      "expansions": 252,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 14,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 15,
+      "success": true,
+      "moves": 6,
+      "expansions": 127,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 15,
+      "success": true,
+      "moves": 6,
+      "expansions": 127,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 15,
+      "success": true,
+      "moves": 6,
+      "expansions": 127,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 15,
+      "success": true,
+      "moves": 20,
+      "expansions": 3452,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 15,
+      "success": false,
+      "moves": -1,
+      "expansions": 11279,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 15,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 10654,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 16,
+      "success": true,
+      "moves": 27,
+      "expansions": 3466,
+      "reason": "",
+      "tries": 59
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 10653,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 10253,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 11266,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 16,
+      "success": true,
+      "moves": 7,
+      "expansions": 513,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 17,
+      "success": true,
+      "moves": 7,
+      "expansions": 128,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 17,
+      "success": true,
+      "moves": 7,
+      "expansions": 128,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 17,
+      "success": true,
+      "moves": 7,
+      "expansions": 128,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 17,
+      "success": false,
+      "moves": -1,
+      "expansions": 10353,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 17,
+      "success": false,
+      "moves": -1,
+      "expansions": 11579,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 17,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 18,
+      "success": true,
+      "moves": 18,
+      "expansions": 953,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 18,
+      "success": true,
+      "moves": 18,
+      "expansions": 953,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 18,
+      "success": true,
+      "moves": 14,
+      "expansions": 740,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 18,
+      "success": true,
+      "moves": 18,
+      "expansions": 953,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 18,
+      "success": true,
+      "moves": 24,
+      "expansions": 1278,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 18,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 19,
+      "success": false,
+      "moves": -1,
+      "expansions": 10478,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 19,
+      "success": true,
+      "moves": 22,
+      "expansions": 1078,
+      "reason": "",
+      "tries": 69
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 19,
+      "success": true,
+      "moves": 22,
+      "expansions": 3765,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 19,
+      "success": true,
+      "moves": 16,
+      "expansions": 841,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 19,
+      "success": false,
+      "moves": -1,
+      "expansions": 11479,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 19,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 20,
+      "success": false,
+      "moves": -1,
+      "expansions": 11265,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 20,
+      "success": true,
+      "moves": 19,
+      "expansions": 4352,
+      "reason": "",
+      "tries": 28
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 20,
+      "success": true,
+      "moves": 13,
+      "expansions": 839,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 20,
+      "success": true,
+      "moves": 19,
+      "expansions": 1940,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 20,
+      "success": false,
+      "moves": -1,
+      "expansions": 13666,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 20,
+      "success": true,
+      "moves": 7,
+      "expansions": 513,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 21,
+      "success": false,
+      "moves": -1,
+      "expansions": 11978,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 21,
+      "success": true,
+      "moves": 23,
+      "expansions": 2665,
+      "reason": "",
+      "tries": 18
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 21,
+      "success": true,
+      "moves": 17,
+      "expansions": 952,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 21,
+      "success": false,
+      "moves": -1,
+      "expansions": 10140,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 21,
+      "success": true,
+      "moves": 13,
+      "expansions": 552,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 21,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 22,
+      "success": false,
+      "moves": -1,
+      "expansions": 15766,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 22,
+      "success": true,
+      "moves": 26,
+      "expansions": 6766,
+      "reason": "",
+      "tries": 69
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 22,
+      "success": false,
+      "moves": -1,
+      "expansions": 10340,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 22,
+      "success": true,
+      "moves": 16,
+      "expansions": 852,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 22,
+      "success": false,
+      "moves": -1,
+      "expansions": 19191,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 22,
+      "success": true,
+      "moves": 8,
+      "expansions": 613,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 23,
+      "success": false,
+      "moves": -1,
+      "expansions": 12879,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 23,
+      "success": true,
+      "moves": 24,
+      "expansions": 5066,
+      "reason": "",
+      "tries": 85
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 23,
+      "success": false,
+      "moves": -1,
+      "expansions": 10253,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 23,
+      "success": false,
+      "moves": -1,
+      "expansions": 10765,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 23,
+      "success": false,
+      "moves": -1,
+      "expansions": 15579,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 23,
+      "success": true,
+      "moves": 8,
+      "expansions": 813,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 24,
+      "success": false,
+      "moves": -1,
+      "expansions": 13478,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 24,
+      "success": true,
+      "moves": 23,
+      "expansions": 1365,
+      "reason": "",
+      "tries": 18
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 24,
+      "success": true,
+      "moves": 19,
+      "expansions": 1352,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 24,
+      "success": true,
+      "moves": 23,
+      "expansions": 1365,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 24,
+      "success": true,
+      "moves": 25,
+      "expansions": 4865,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 24,
+      "success": true,
+      "moves": 9,
+      "expansions": 713,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 25,
+      "success": false,
+      "moves": -1,
+      "expansions": 14591,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 25,
+      "success": true,
+      "moves": 27,
+      "expansions": 3778,
+      "reason": "",
+      "tries": 34
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 25,
+      "success": false,
+      "moves": -1,
+      "expansions": 10365,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 25,
+      "success": false,
+      "moves": -1,
+      "expansions": 10665,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 25,
+      "success": false,
+      "moves": -1,
+      "expansions": 11891,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 25,
+      "success": true,
+      "moves": 9,
+      "expansions": 713,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 26,
+      "success": false,
+      "moves": -1,
+      "expansions": 11066,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 26,
+      "success": false,
+      "moves": -1,
+      "expansions": 611550,
+      "reason": "Exceeded max_tries (100) or exhausted search space.",
+      "tries": 100
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 26,
+      "success": true,
+      "moves": 22,
+      "expansions": 2653,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 26,
+      "success": true,
+      "moves": 22,
+      "expansions": 1453,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 26,
+      "success": true,
+      "moves": 16,
+      "expansions": 1741,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 26,
+      "success": true,
+      "moves": 10,
+      "expansions": 813,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 27,
+      "success": false,
+      "moves": -1,
+      "expansions": 11366,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "manager_backtrack",
+      "case": 27,
+      "success": false,
+      "moves": -1,
+      "expansions": 604084,
+      "reason": "Exceeded max_tries (100) or exhausted search space.",
+      "tries": 100
+    },
+    {
+      "worker": "net",
+      "condition": "manager_hybrid",
+      "case": 27,
+      "success": true,
+      "moves": 22,
+      "expansions": 6753,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "static_hybrid",
+      "case": 27,
+      "success": false,
+      "moves": -1,
+      "expansions": 10665,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 27,
+      "success": false,
+      "moves": -1,
+      "expansions": 12379,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 27,
+      "success": true,
+      "moves": 10,
+      "expansions": 1413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 13,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 3,
+      "success": false,
+      "moves": -1,
+      "expansions": 11478,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 13,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 4,
+      "success": false,
+      "moves": -1,
+      "expansions": 11155,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 4,
+      "success": true,
+      "moves": 19,
+      "expansions": 2042,
+      "reason": "",
+      "tries": 28
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 4,
+      "success": true,
+      "moves": 15,
+      "expansions": 829,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 4,
+      "success": true,
+      "moves": 13,
+      "expansions": 827,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 4,
+      "success": false,
+      "moves": -1,
+      "expansions": 16866,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 4,
+      "success": true,
+      "moves": 3,
+      "expansions": 113,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 3,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 3,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 3,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 14,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 5,
+      "success": false,
+      "moves": -1,
+      "expansions": 10867,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 113,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 6,
+      "success": true,
+      "moves": 6,
+      "expansions": 215,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 6,
+      "success": true,
+      "moves": 6,
+      "expansions": 215,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 6,
+      "success": true,
+      "moves": 6,
+      "expansions": 215,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 6,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 6,
+      "success": false,
+      "moves": -1,
+      "expansions": 11591,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 6,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 114,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 114,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 114,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 7,
+      "success": true,
+      "moves": 22,
+      "expansions": 1952,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 9,
+      "success": true,
+      "moves": 21,
+      "expansions": 1154,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 9,
+      "success": true,
+      "moves": 21,
+      "expansions": 1154,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 9,
+      "success": true,
+      "moves": 19,
+      "expansions": 6441,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 9,
+      "success": false,
+      "moves": -1,
+      "expansions": 10665,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 9,
+      "success": true,
+      "moves": 5,
+      "expansions": 214,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 9,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 10,
+      "success": false,
+      "moves": -1,
+      "expansions": 11078,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 10,
+      "success": true,
+      "moves": 24,
+      "expansions": 1465,
+      "reason": "",
+      "tries": 18
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 10,
+      "success": true,
+      "moves": 20,
+      "expansions": 1352,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 10,
+      "success": true,
+      "moves": 14,
+      "expansions": 1527,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 10,
+      "success": false,
+      "moves": -1,
+      "expansions": 11254,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 10,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 11,
+      "success": true,
+      "moves": 26,
+      "expansions": 1966,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 11,
+      "success": true,
+      "moves": 26,
+      "expansions": 1966,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 11,
+      "success": true,
+      "moves": 20,
+      "expansions": 1153,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 11,
+      "success": false,
+      "moves": -1,
+      "expansions": 10865,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 11,
+      "success": false,
+      "moves": -1,
+      "expansions": 13191,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 11,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 12,
+      "success": false,
+      "moves": -1,
+      "expansions": 11567,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 12,
+      "success": true,
+      "moves": 27,
+      "expansions": 1666,
+      "reason": "",
+      "tries": 28
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 12,
+      "success": true,
+      "moves": 23,
+      "expansions": 1453,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 12,
+      "success": true,
+      "moves": 17,
+      "expansions": 4028,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 12,
+      "success": false,
+      "moves": -1,
+      "expansions": 11478,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 12,
+      "success": true,
+      "moves": 7,
+      "expansions": 513,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 13,
+      "success": true,
+      "moves": 15,
+      "expansions": 752,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 13,
+      "success": true,
+      "moves": 15,
+      "expansions": 752,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 13,
+      "success": true,
+      "moves": 15,
+      "expansions": 752,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 13,
+      "success": true,
+      "moves": 9,
+      "expansions": 328,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 13,
+      "success": true,
+      "moves": 9,
+      "expansions": 240,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 13,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 14,
+      "success": false,
+      "moves": -1,
+      "expansions": 11578,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 14,
+      "success": true,
+      "moves": 16,
+      "expansions": 665,
+      "reason": "",
+      "tries": 18
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 14,
+      "success": true,
+      "moves": 14,
+      "expansions": 652,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 14,
+      "success": true,
+      "moves": 6,
+      "expansions": 28,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 14,
+      "success": true,
+      "moves": 10,
+      "expansions": 252,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 14,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 15,
+      "success": false,
+      "moves": -1,
+      "expansions": 10865,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 15,
+      "success": true,
+      "moves": 22,
+      "expansions": 1753,
+      "reason": "",
+      "tries": 49
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 15,
+      "success": true,
+      "moves": 18,
+      "expansions": 1052,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 15,
+      "success": true,
+      "moves": 20,
+      "expansions": 5452,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 15,
+      "success": false,
+      "moves": -1,
+      "expansions": 11178,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 15,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 10654,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 16,
+      "success": true,
+      "moves": 25,
+      "expansions": 1466,
+      "reason": "",
+      "tries": 79
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 10653,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 10253,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 11266,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 16,
+      "success": true,
+      "moves": 7,
+      "expansions": 513,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 17,
+      "success": true,
+      "moves": 7,
+      "expansions": 128,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 17,
+      "success": true,
+      "moves": 7,
+      "expansions": 128,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 17,
+      "success": true,
+      "moves": 7,
+      "expansions": 128,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 17,
+      "success": true,
+      "moves": 21,
+      "expansions": 9053,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 17,
+      "success": true,
+      "moves": 27,
+      "expansions": 1766,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 17,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 18,
+      "success": true,
+      "moves": 18,
+      "expansions": 953,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 18,
+      "success": true,
+      "moves": 18,
+      "expansions": 953,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 18,
+      "success": true,
+      "moves": 14,
+      "expansions": 740,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 18,
+      "success": true,
+      "moves": 18,
+      "expansions": 953,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 18,
+      "success": false,
+      "moves": -1,
+      "expansions": 11391,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 18,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 19,
+      "success": false,
+      "moves": -1,
+      "expansions": 10552,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 19,
+      "success": false,
+      "moves": -1,
+      "expansions": 585609,
+      "reason": "Exceeded max_tries (100) or exhausted search space.",
+      "tries": 100
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 19,
+      "success": false,
+      "moves": -1,
+      "expansions": 10552,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 19,
+      "success": true,
+      "moves": 20,
+      "expansions": 1065,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 19,
+      "success": false,
+      "moves": -1,
+      "expansions": 11479,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 19,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 20,
+      "success": false,
+      "moves": -1,
+      "expansions": 10865,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 20,
+      "success": true,
+      "moves": 19,
+      "expansions": 1552,
+      "reason": "",
+      "tries": 38
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 20,
+      "success": true,
+      "moves": 13,
+      "expansions": 739,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 20,
+      "success": true,
+      "moves": 17,
+      "expansions": 1040,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 20,
+      "success": false,
+      "moves": -1,
+      "expansions": 11866,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 20,
+      "success": true,
+      "moves": 7,
+      "expansions": 513,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 21,
+      "success": true,
+      "moves": 21,
+      "expansions": 1154,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 21,
+      "success": true,
+      "moves": 21,
+      "expansions": 1154,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 21,
+      "success": true,
+      "moves": 17,
+      "expansions": 3041,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 21,
+      "success": true,
+      "moves": 17,
+      "expansions": 8840,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 21,
+      "success": false,
+      "moves": -1,
+      "expansions": 11579,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 21,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 22,
+      "success": true,
+      "moves": 20,
+      "expansions": 1253,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 22,
+      "success": true,
+      "moves": 20,
+      "expansions": 1253,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 22,
+      "success": true,
+      "moves": 20,
+      "expansions": 1153,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 22,
+      "success": true,
+      "moves": 16,
+      "expansions": 852,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 22,
+      "success": false,
+      "moves": -1,
+      "expansions": 11579,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 22,
+      "success": true,
+      "moves": 8,
+      "expansions": 613,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 23,
+      "success": false,
+      "moves": -1,
+      "expansions": 11365,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 23,
+      "success": true,
+      "moves": 16,
+      "expansions": 1240,
+      "reason": "",
+      "tries": 31
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 23,
+      "success": true,
+      "moves": 14,
+      "expansions": 839,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 23,
+      "success": true,
+      "moves": 20,
+      "expansions": 1065,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 23,
+      "success": true,
+      "moves": 28,
+      "expansions": 1766,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 23,
+      "success": true,
+      "moves": 8,
+      "expansions": 613,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 24,
+      "success": false,
+      "moves": -1,
+      "expansions": 11665,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 24,
+      "success": true,
+      "moves": 23,
+      "expansions": 1652,
+      "reason": "",
+      "tries": 49
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 24,
+      "success": true,
+      "moves": 19,
+      "expansions": 4039,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 24,
+      "success": false,
+      "moves": -1,
+      "expansions": 10365,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 24,
+      "success": false,
+      "moves": -1,
+      "expansions": 10991,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 24,
+      "success": true,
+      "moves": 9,
+      "expansions": 713,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 25,
+      "success": false,
+      "moves": -1,
+      "expansions": 11678,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 25,
+      "success": true,
+      "moves": 25,
+      "expansions": 1565,
+      "reason": "",
+      "tries": 41
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 25,
+      "success": true,
+      "moves": 21,
+      "expansions": 3752,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 25,
+      "success": true,
+      "moves": 25,
+      "expansions": 9365,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 25,
+      "success": false,
+      "moves": -1,
+      "expansions": 12191,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 25,
+      "success": true,
+      "moves": 9,
+      "expansions": 713,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 26,
+      "success": false,
+      "moves": -1,
+      "expansions": 11879,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 26,
+      "success": false,
+      "moves": -1,
+      "expansions": 578798,
+      "reason": "Exceeded max_tries (100) or exhausted search space.",
+      "tries": 100
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 26,
+      "success": true,
+      "moves": 26,
+      "expansions": 4253,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 26,
+      "success": true,
+      "moves": 22,
+      "expansions": 3653,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 26,
+      "success": false,
+      "moves": -1,
+      "expansions": 11279,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 26,
+      "success": true,
+      "moves": 10,
+      "expansions": 813,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 27,
+      "success": false,
+      "moves": -1,
+      "expansions": 11479,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_backtrack",
+      "case": 27,
+      "success": true,
+      "moves": 22,
+      "expansions": 1166,
+      "reason": "",
+      "tries": 18
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager_hybrid",
+      "case": 27,
+      "success": true,
+      "moves": 20,
+      "expansions": 4653,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "static_hybrid",
+      "case": 27,
+      "success": false,
+      "moves": -1,
+      "expansions": 10465,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "random",
+      "case": 27,
+      "success": false,
+      "moves": -1,
+      "expansions": 10566,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "pdb",
+      "condition": "no_hrl",
+      "case": 27,
+      "success": true,
+      "moves": 10,
+      "expansions": 1713,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 0,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 1,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 2,
+      "success": true,
+      "moves": 2,
+      "expansions": 13,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 2,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 3,
+      "success": false,
+      "moves": -1,
+      "expansions": 11378,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 3,
+      "success": true,
+      "moves": 2,
+      "expansions": 13,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 4,
+      "success": false,
+      "moves": -1,
+      "expansions": 13055,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 4,
+      "success": true,
+      "moves": 19,
+      "expansions": 7042,
+      "reason": "",
+      "tries": 28
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 4,
+      "success": true,
+      "moves": 15,
+      "expansions": 829,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 4,
+      "success": true,
+      "moves": 13,
+      "expansions": 827,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 4,
+      "success": false,
+      "moves": -1,
+      "expansions": 11866,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 4,
+      "success": true,
+      "moves": 3,
+      "expansions": 113,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 3,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 3,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 3,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 14,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 5,
+      "success": false,
+      "moves": -1,
+      "expansions": 10867,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 5,
+      "success": true,
+      "moves": 3,
+      "expansions": 113,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 6,
+      "success": true,
+      "moves": 6,
+      "expansions": 215,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 6,
+      "success": true,
+      "moves": 6,
+      "expansions": 215,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 6,
+      "success": true,
+      "moves": 6,
+      "expansions": 215,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 6,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 6,
+      "success": false,
+      "moves": -1,
+      "expansions": 11591,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 6,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 114,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 114,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 114,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 7,
+      "success": true,
+      "moves": 22,
+      "expansions": 1652,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 7,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 8,
+      "success": true,
+      "moves": 1,
+      "expansions": 1,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 9,
+      "success": true,
+      "moves": 21,
+      "expansions": 1554,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 9,
+      "success": true,
+      "moves": 21,
+      "expansions": 1554,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 9,
+      "success": true,
+      "moves": 19,
+      "expansions": 3141,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 9,
+      "success": false,
+      "moves": -1,
+      "expansions": 10665,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 9,
+      "success": true,
+      "moves": 5,
+      "expansions": 214,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 9,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 10,
+      "success": false,
+      "moves": -1,
+      "expansions": 11078,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 10,
+      "success": true,
+      "moves": 26,
+      "expansions": 4265,
+      "reason": "",
+      "tries": 21
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 10,
+      "success": true,
+      "moves": 20,
+      "expansions": 1352,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 10,
+      "success": true,
+      "moves": 14,
+      "expansions": 1627,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 10,
+      "success": false,
+      "moves": -1,
+      "expansions": 13054,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 10,
+      "success": true,
+      "moves": 4,
+      "expansions": 213,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 11,
+      "success": true,
+      "moves": 26,
+      "expansions": 4666,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 11,
+      "success": true,
+      "moves": 26,
+      "expansions": 4666,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 11,
+      "success": true,
+      "moves": 20,
+      "expansions": 1253,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 11,
+      "success": false,
+      "moves": -1,
+      "expansions": 10865,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 11,
+      "success": false,
+      "moves": -1,
+      "expansions": 18491,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 11,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 12,
+      "success": false,
+      "moves": -1,
+      "expansions": 14767,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 12,
+      "success": true,
+      "moves": 27,
+      "expansions": 3966,
+      "reason": "",
+      "tries": 28
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 12,
+      "success": true,
+      "moves": 23,
+      "expansions": 1453,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 12,
+      "success": true,
+      "moves": 17,
+      "expansions": 1628,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 12,
+      "success": false,
+      "moves": -1,
+      "expansions": 11878,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 12,
+      "success": true,
+      "moves": 7,
+      "expansions": 513,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 13,
+      "success": true,
+      "moves": 15,
+      "expansions": 752,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 13,
+      "success": true,
+      "moves": 15,
+      "expansions": 752,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 13,
+      "success": true,
+      "moves": 15,
+      "expansions": 752,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 13,
+      "success": true,
+      "moves": 9,
+      "expansions": 328,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 13,
+      "success": true,
+      "moves": 9,
+      "expansions": 240,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 13,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 14,
+      "success": true,
+      "moves": 14,
+      "expansions": 1352,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 14,
+      "success": true,
+      "moves": 14,
+      "expansions": 1352,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 14,
+      "success": true,
+      "moves": 14,
+      "expansions": 652,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 14,
+      "success": true,
+      "moves": 6,
+      "expansions": 28,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 14,
+      "success": true,
+      "moves": 10,
+      "expansions": 252,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 14,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 15,
+      "success": false,
+      "moves": -1,
+      "expansions": 10965,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 15,
+      "success": true,
+      "moves": 22,
+      "expansions": 4553,
+      "reason": "",
+      "tries": 49
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 15,
+      "success": true,
+      "moves": 18,
+      "expansions": 1052,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 15,
+      "success": true,
+      "moves": 20,
+      "expansions": 3452,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 15,
+      "success": false,
+      "moves": -1,
+      "expansions": 15691,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 15,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 10654,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 587486,
+      "reason": "Exceeded max_tries (100) or exhausted search space.",
+      "tries": 100
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 10653,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 10253,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 16,
+      "success": false,
+      "moves": -1,
+      "expansions": 11266,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 16,
+      "success": true,
+      "moves": 7,
+      "expansions": 513,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 17,
+      "success": true,
+      "moves": 7,
+      "expansions": 128,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 17,
+      "success": true,
+      "moves": 7,
+      "expansions": 128,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 17,
+      "success": true,
+      "moves": 7,
+      "expansions": 128,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 17,
+      "success": false,
+      "moves": -1,
+      "expansions": 10353,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 17,
+      "success": false,
+      "moves": -1,
+      "expansions": 11579,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 17,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 18,
+      "success": true,
+      "moves": 18,
+      "expansions": 953,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 18,
+      "success": true,
+      "moves": 18,
+      "expansions": 953,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 18,
+      "success": true,
+      "moves": 14,
+      "expansions": 740,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 18,
+      "success": true,
+      "moves": 18,
+      "expansions": 953,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 18,
+      "success": false,
+      "moves": -1,
+      "expansions": 11391,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 18,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 19,
+      "success": false,
+      "moves": -1,
+      "expansions": 10552,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 19,
+      "success": false,
+      "moves": -1,
+      "expansions": 616409,
+      "reason": "Exceeded max_tries (100) or exhausted search space.",
+      "tries": 100
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 19,
+      "success": false,
+      "moves": -1,
+      "expansions": 10552,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 19,
+      "success": true,
+      "moves": 20,
+      "expansions": 1065,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 19,
+      "success": false,
+      "moves": -1,
+      "expansions": 11479,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 19,
+      "success": true,
+      "moves": 6,
+      "expansions": 413,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 20,
+      "success": false,
+      "moves": -1,
+      "expansions": 11265,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 20,
+      "success": true,
+      "moves": 19,
+      "expansions": 4352,
+      "reason": "",
+      "tries": 28
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 20,
+      "success": true,
+      "moves": 13,
+      "expansions": 839,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 20,
+      "success": true,
+      "moves": 17,
+      "expansions": 1040,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 20,
+      "success": false,
+      "moves": -1,
+      "expansions": 13666,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 20,
+      "success": true,
+      "moves": 7,
+      "expansions": 513,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 21,
+      "success": true,
+      "moves": 21,
+      "expansions": 2354,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 21,
+      "success": true,
+      "moves": 21,
+      "expansions": 2354,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 21,
+      "success": true,
+      "moves": 17,
+      "expansions": 2641,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 21,
+      "success": false,
+      "moves": -1,
+      "expansions": 10140,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 21,
+      "success": false,
+      "moves": -1,
+      "expansions": 13079,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 21,
+      "success": true,
+      "moves": 5,
+      "expansions": 313,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 22,
+      "success": true,
+      "moves": 20,
+      "expansions": 1953,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 22,
+      "success": true,
+      "moves": 20,
+      "expansions": 1953,
+      "reason": "",
+      "tries": 8
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 22,
+      "success": true,
+      "moves": 20,
+      "expansions": 1153,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 22,
+      "success": true,
+      "moves": 16,
+      "expansions": 852,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 22,
+      "success": false,
+      "moves": -1,
+      "expansions": 13479,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 22,
+      "success": true,
+      "moves": 8,
+      "expansions": 613,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 23,
+      "success": false,
+      "moves": -1,
+      "expansions": 12265,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 23,
+      "success": true,
+      "moves": 16,
+      "expansions": 3740,
+      "reason": "",
+      "tries": 28
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 23,
+      "success": true,
+      "moves": 14,
+      "expansions": 839,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 23,
+      "success": true,
+      "moves": 20,
+      "expansions": 1065,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 23,
+      "success": true,
+      "moves": 28,
+      "expansions": 3166,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 23,
+      "success": true,
+      "moves": 8,
+      "expansions": 813,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 24,
+      "success": false,
+      "moves": -1,
+      "expansions": 13365,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 24,
+      "success": true,
+      "moves": 23,
+      "expansions": 3252,
+      "reason": "",
+      "tries": 49
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 24,
+      "success": true,
+      "moves": 19,
+      "expansions": 1939,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 24,
+      "success": false,
+      "moves": -1,
+      "expansions": 10365,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 24,
+      "success": false,
+      "moves": -1,
+      "expansions": 10991,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 24,
+      "success": true,
+      "moves": 9,
+      "expansions": 713,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 25,
+      "success": false,
+      "moves": -1,
+      "expansions": 14278,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 25,
+      "success": true,
+      "moves": 19,
+      "expansions": 1252,
+      "reason": "",
+      "tries": 49
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 25,
+      "success": true,
+      "moves": 21,
+      "expansions": 2252,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 25,
+      "success": false,
+      "moves": -1,
+      "expansions": 10665,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 25,
+      "success": false,
+      "moves": -1,
+      "expansions": 12791,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 25,
+      "success": true,
+      "moves": 9,
+      "expansions": 713,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 26,
+      "success": false,
+      "moves": -1,
+      "expansions": 16979,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 26,
+      "success": false,
+      "moves": -1,
+      "expansions": 599698,
+      "reason": "Exceeded max_tries (100) or exhausted search space.",
+      "tries": 100
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 26,
+      "success": true,
+      "moves": 26,
+      "expansions": 2453,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 26,
+      "success": true,
+      "moves": 22,
+      "expansions": 1453,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 26,
+      "success": false,
+      "moves": -1,
+      "expansions": 12579,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 26,
+      "success": true,
+      "moves": 10,
+      "expansions": 813,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager",
+      "case": 27,
+      "success": false,
+      "moves": -1,
+      "expansions": 12879,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "manager_backtrack",
+      "case": 27,
+      "success": true,
+      "moves": 22,
+      "expansions": 1166,
+      "reason": "",
+      "tries": 18
+    },
+    {
+      "worker": "split",
+      "condition": "manager_hybrid",
+      "case": 27,
+      "success": true,
+      "moves": 20,
+      "expansions": 2753,
+      "reason": "",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "static_hybrid",
+      "case": 27,
+      "success": false,
+      "moves": -1,
+      "expansions": 10465,
+      "reason": "Worker failed to solve the remaining pieces.",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "random",
+      "case": 27,
+      "success": false,
+      "moves": -1,
+      "expansions": 10566,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null
+    },
+    {
+      "worker": "split",
+      "condition": "no_hrl",
+      "case": 27,
+      "success": true,
+      "moves": 10,
+      "expansions": 1413,
+      "reason": "",
+      "tries": null
+    }
+  ],
+  "summary": {
+    "net": {
+      "manager": {
+        "attempts": 28,
+        "successes": 15,
+        "solve_rate": 0.5357142857142857,
+        "avg_moves": 7.666666666666667,
+        "avg_expansions": 469.8,
+        "avg_expansions_failed": 12440.076923076924,
+        "failed_cases": [
+          4,
+          11,
+          12,
+          16,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "random": {
+        "attempts": 28,
+        "successes": 15,
+        "solve_rate": 0.5357142857142857,
+        "avg_moves": 9.4,
+        "avg_expansions": 816.9333333333333,
+        "avg_expansions_failed": 13500.76923076923,
+        "failed_cases": [
+          7,
+          10,
+          11,
+          12,
+          15,
+          16,
+          17,
+          19,
+          20,
+          22,
+          23,
+          25,
+          27
+        ]
+      },
+      "no_hrl": {
+        "attempts": 28,
+        "successes": 28,
+        "solve_rate": 1.0,
+        "avg_moves": 5.357142857142857,
+        "avg_expansions": 386.7142857142857,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "manager_backtrack": {
+        "attempts": 28,
+        "successes": 25,
+        "solve_rate": 0.8928571428571429,
+        "avg_moves": 14.12,
+        "avg_expansions": 1876.12,
+        "avg_expansions_failed": 605477.0,
+        "failed_cases": [
+          12,
+          26,
+          27
+        ],
+        "avg_tries": 23.88
+      },
+      "manager_hybrid": {
+        "attempts": 28,
+        "successes": 23,
+        "solve_rate": 0.8214285714285714,
+        "avg_moves": 11.26086956521739,
+        "avg_expansions": 1234.9565217391305,
+        "avg_expansions_failed": 10412.8,
+        "failed_cases": [
+          12,
+          16,
+          22,
+          23,
+          25
+        ]
+      },
+      "static_hybrid": {
+        "attempts": 28,
+        "successes": 20,
+        "solve_rate": 0.7142857142857143,
+        "avg_moves": 11.95,
+        "avg_expansions": 855.95,
+        "avg_expansions_failed": 10521.375,
+        "failed_cases": [
+          9,
+          11,
+          16,
+          17,
+          21,
+          23,
+          25,
+          27
+        ]
+      }
+    },
+    "pdb": {
+      "manager": {
+        "attempts": 28,
+        "successes": 15,
+        "solve_rate": 0.5357142857142857,
+        "avg_moves": 9.866666666666667,
+        "avg_expansions": 513.2666666666667,
+        "avg_expansions_failed": 11260.0,
+        "failed_cases": [
+          4,
+          10,
+          12,
+          14,
+          15,
+          16,
+          19,
+          20,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "random": {
+        "attempts": 28,
+        "successes": 10,
+        "solve_rate": 0.35714285714285715,
+        "avg_moves": 8.8,
+        "avg_expansions": 445.6,
+        "avg_expansions_failed": 11782.777777777777,
+        "failed_cases": [
+          3,
+          4,
+          5,
+          6,
+          10,
+          11,
+          12,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "no_hrl": {
+        "attempts": 28,
+        "successes": 28,
+        "solve_rate": 1.0,
+        "avg_moves": 5.357142857142857,
+        "avg_expansions": 390.2857142857143,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "manager_backtrack": {
+        "attempts": 28,
+        "successes": 26,
+        "solve_rate": 0.9285714285714286,
+        "avg_moves": 14.846153846153847,
+        "avg_expansions": 920.4230769230769,
+        "avg_expansions_failed": 582203.5,
+        "failed_cases": [
+          19,
+          26
+        ],
+        "avg_tries": 19.884615384615383
+      },
+      "manager_hybrid": {
+        "attempts": 28,
+        "successes": 26,
+        "solve_rate": 0.9285714285714286,
+        "avg_moves": 12.884615384615385,
+        "avg_expansions": 1436.923076923077,
+        "avg_expansions_failed": 10602.5,
+        "failed_cases": [
+          16,
+          19
+        ]
+      },
+      "static_hybrid": {
+        "attempts": 28,
+        "successes": 23,
+        "solve_rate": 0.8214285714285714,
+        "avg_moves": 12.652173913043478,
+        "avg_expansions": 2185.304347826087,
+        "avg_expansions_failed": 10522.6,
+        "failed_cases": [
+          9,
+          11,
+          16,
+          24,
+          27
+        ]
+      }
+    },
+    "split": {
+      "manager": {
+        "attempts": 28,
+        "successes": 16,
+        "solve_rate": 0.5714285714285714,
+        "avg_moves": 10.125,
+        "avg_expansions": 878.1875,
+        "avg_expansions_failed": 12675.166666666666,
+        "failed_cases": [
+          4,
+          10,
+          12,
+          15,
+          16,
+          19,
+          20,
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "random": {
+        "attempts": 28,
+        "successes": 9,
+        "solve_rate": 0.32142857142857145,
+        "avg_moves": 6.777777777777778,
+        "avg_expansions": 454.44444444444446,
+        "avg_expansions_failed": 12509.578947368422,
+        "failed_cases": [
+          3,
+          4,
+          5,
+          6,
+          10,
+          11,
+          12,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      "no_hrl": {
+        "attempts": 28,
+        "successes": 28,
+        "solve_rate": 1.0,
+        "avg_moves": 5.357142857142857,
+        "avg_expansions": 386.7142857142857,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "manager_backtrack": {
+        "attempts": 28,
+        "successes": 25,
+        "solve_rate": 0.8928571428571429,
+        "avg_moves": 14.2,
+        "avg_expansions": 1905.56,
+        "avg_expansions_failed": 601197.6666666666,
+        "failed_cases": [
+          16,
+          19,
+          26
+        ],
+        "avg_tries": 17.04
+      },
+      "manager_hybrid": {
+        "attempts": 28,
+        "successes": 26,
+        "solve_rate": 0.9285714285714286,
+        "avg_moves": 12.884615384615385,
+        "avg_expansions": 1021.5384615384615,
+        "avg_expansions_failed": 10602.5,
+        "failed_cases": [
+          16,
+          19
+        ]
+      },
+      "static_hybrid": {
+        "attempts": 28,
+        "successes": 20,
+        "solve_rate": 0.7142857142857143,
+        "avg_moves": 11.4,
+        "avg_expansions": 810.2,
+        "avg_expansions_failed": 10471.375,
+        "failed_cases": [
+          9,
+          11,
+          16,
+          17,
+          21,
+          24,
+          25,
+          27
+        ]
+      }
+    }
+  }
+}

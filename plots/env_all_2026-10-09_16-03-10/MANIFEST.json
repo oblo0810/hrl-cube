@@ -1,0 +1,44 @@
+{
+  "source": {
+    "path": "results/env_all_2026-10-09_16-03-10.json",
+    "sha256": "9e421c0729e580868b288c96d177080d4c8b9fbb8fef68ef4c1adff27fc9196a",
+    "bytes": 129212
+  },
+  "run": {
+    "env": "Cube2x2Batch",
+    "seed": null,
+    "num_cubes": 28,
+    "scramble_length": null,
+    "workers": [
+      "net",
+      "pdb",
+      "split"
+    ],
+    "conditions": [
+      "manager",
+      "random",
+      "no_hrl",
+      "manager_backtrack",
+      "manager_hybrid",
+      "static_hybrid"
+    ],
+    "evaluated_utc": "2026-10-09T16:17:15.906612+00:00",
+    "evaluation_git_commit": "8e4f59a11ed2dbdbb3cda447c9211e308f53b081"
+  },
+  "figures": {
+    "zeit_nach_laenge": {
+      "files": [
+        "zeit_nach_laenge.pdf",
+        "zeit_nach_laenge.svg"
+      ],
+      "module": "hrl_cube.scripts.evaluation.plots.time_by_length",
+      "generated_utc": "2026-10-09T16:35:35.709997+00:00",
+      "plotting_git_commit": "1abe9c2b8db21b27363dc4778a52028e0a3532d3",
+      "options": {
+        "worker": "pdb",
+        "condition": "manager",
+        "hide_n": false
+      }
+    }
+  }
+}
