@@ -1,11 +1,10 @@
 """Erfolgsquote je Scramble-Länge: how difficulty moves the solve rate.
 
-One worker, one condition, one bar per scramble length, with 95% Wilson
-intervals. A single figure is fixed to one (worker, condition) pair on
-purpose: the question it answers is *where on the difficulty scale an
-approach starts to fail*, and grouping several workers or conditions into
-one set of bars would turn that into a comparison figure with 42 bars and
-no readable axis.
+Several pieces -- one bar series per (worker, condition) pair -- with the bars
+of one scramble length standing side by side, so the figure answers the
+comparative question directly: *which* approach starts failing at which
+difficulty. A single piece still works and is what the old fixed-pair figure
+drew. Each bar carries a 95% Wilson interval.
 
 The intervals matter more here than in the pooled figure, because each bar
 is measured on a slice of the test set rather than all of it. At 100 puzzles
@@ -16,7 +15,10 @@ Run it::
 
     uv run python -m hrl_cube.scripts.evaluation.plots.success_rate_by_length \\\\
         --run results/Cube2x2Batch_all_2026-10-06_13-47-14.json \\\\
-        --worker net --condition manager
+        --worker net,pdb --condition manager
+
+Equal-length ``--worker`` and ``--condition`` lists zip into pieces; a single
+value on either side applies to every entry of the other.
 
 The figure lands in ``plots/<results file stem>/`` beside a manifest naming the
 data it was drawn from.
@@ -29,79 +31,100 @@ import argparse
 import matplotlib.pyplot as plt
 
 from hrl_cube.scripts.evaluation.plots import load, output, style
+from hrl_cube.scripts.evaluation.plots.pieces import legend_labels, pairs_from, split_list
 
 MODULE = "hrl_cube.scripts.evaluation.plots.success_rate_by_length"
 
 
 def plot_success_rate_by_length(
     run: load.Run,
-    worker: str,
-    condition: str,
+    pieces: list[tuple[str, str]],
     show_n: bool = True,
 ):
-    """Bars with Wilson intervals, one per scramble length.
+    """Bars with Wilson intervals, one group per scramble length.
 
     Args:
         run: The run to draw.
-        worker: The single worker kind to show.
-        condition: The single condition to show.
-        show_n: Note each bar's attempt count under its tick. A rate measured
-            on a slice of the set is not interpretable without its ``n``, and
-            the slices differ once a worker skips or fails out of a length.
+        pieces: One bar series per (worker, condition) pair, in the order
+            given. The bars of one length stand side by side in that order.
+        show_n: Note each bar's attempt count under its tick -- which only one
+            piece can have, because with several, every bar at a length has
+            its own ``n`` and a single number under a shared tick would name
+            none of them. A rate measured on a slice of the set is not
+            interpretable without its ``n``, and the slices differ once a
+            worker skips or fails out of a length.
 
     Returns:
         The ``Figure``, not yet saved.
     """
-    rows = load.select(run, worker=worker, condition=condition)
-    if not rows:
-        raise ValueError(
-            f"{run.path} holds no records for worker {worker!r} under "
-            f"condition {condition!r}"
-        )
+    if not pieces:
+        raise ValueError("no (worker, condition) pieces to draw")
 
     # Every length the test set holds, so a length without attempts keeps its
     # place as a gap rather than the figure collapsing onto the easy lengths.
-    bins = load.by_scramble_length(run, rows)
-    lengths = sorted(bins)
+    lengths = sorted(set(load.scramble_lengths(run).values()))
+
+    # One binning per piece. The keys are the test set's lengths, not what each
+    # piece attempted, so every binning holds every length and a piece without
+    # attempts at a length keeps its gap.
+    binnings = []
+    for worker, condition in pieces:
+        rows = load.select(run, worker=worker, condition=condition)
+        if not rows:
+            raise ValueError(
+                f"{run.path} holds no records for worker {worker!r} under "
+                f"condition {condition!r}"
+            )
+        binnings.append(load.by_scramble_length(run, rows))
 
     fig, ax = plt.subplots(figsize=style.figure_size(aspect=0.52))
 
-    centers, heights, lows, highs = [], [], [], []
-    for position, length in enumerate(lengths):
-        bin_rows = bins[length]
-        if not bin_rows:
-            continue  # leave a gap: never attempted, not never solved
+    # The group's bars fill 80% of its slot, so neighbouring lengths stay
+    # separated however many pieces there are.
+    width = 0.8 / len(pieces)
+    offsets = [(i - (len(pieces) - 1) / 2) * width for i in range(len(pieces))]
 
-        successes, attempts = sum(1 for r in bin_rows if r.success), len(bin_rows)
-        rate = successes / attempts
-        low, high = load.wilson_interval(successes, attempts)
-        centers.append(position)
-        heights.append(rate * 100)
-        lows.append((rate - low) * 100)
-        highs.append((high - rate) * 100)
+    for bins, offset, (worker, _condition), label in zip(
+        binnings, offsets, pieces, legend_labels(pieces)
+    ):
+        centers, heights, lows, highs = [], [], [], []
+        for position, length in enumerate(lengths):
+            bin_rows = bins[length]
+            if not bin_rows:
+                continue  # leave a gap: never attempted, not never solved
 
-    # One call with every bar, rather than one call per bar, so ``yerr`` is a
-    # (2, n) array of asymmetric intervals like the pooled figure passes.
-    ax.bar(
-        centers,
-        heights,
-        width=0.8,
-        color=style.worker_color(worker),
-        yerr=[lows, highs],
-        # Asymmetric near 0 and 1, which is exactly where these bars live.
-        error_kw={
-            "ecolor": style.INK,
-            "elinewidth": 0.7,
-            "capsize": 2.0,
-            "capthick": 0.7,
-        },
-    )
+            successes, attempts = sum(1 for r in bin_rows if r.success), len(bin_rows)
+            rate = successes / attempts
+            low, high = load.wilson_interval(successes, attempts)
+            centers.append(position + offset)
+            heights.append(rate * 100)
+            lows.append((rate - low) * 100)
+            highs.append((high - rate) * 100)
+
+        # One call per piece with every bar of that piece, rather than one call
+        # per bar, so ``yerr`` is a (2, n) array of asymmetric intervals like
+        # the pooled figure passes.
+        ax.bar(
+            centers,
+            heights,
+            width=width,
+            label=label,
+            color=style.worker_color(worker),
+            yerr=[lows, highs],
+            # Asymmetric near 0 and 1, which is exactly where these bars live.
+            error_kw={
+                "ecolor": style.INK,
+                "elinewidth": 0.7,
+                "capsize": 2.0,
+                "capthick": 0.7,
+            },
+        )
 
     labels = []
     for length in lengths:
         label = str(length)
-        if show_n and bins[length]:
-            label += f"\n(n = {len(bins[length])})"
+        if show_n and len(pieces) == 1 and binnings[0][length]:
+            label += f"\n(n = {len(binnings[0][length])})"
         labels.append(label)
 
     ax.set_xticks(range(len(lengths)))
@@ -114,8 +137,15 @@ def plot_success_rate_by_length(
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.grid(axis="x", visible=False)  # vertical gridlines add nothing to bars
 
-    # No legend: one worker and one condition, both named by the manifest and
-    # the figure's Typst caption. A key with a single entry would be clutter.
+    if len(pieces) > 1:
+        # Legend above the axes: inside it would sit on top of a 100% bar,
+        # which is exactly the case this evaluation produces most often.
+        ax.legend(
+            loc="lower left",
+            bbox_to_anchor=(0.0, 1.01),
+            ncols=min(len(pieces), 3),
+            borderaxespad=0.0,
+        )
 
     return fig
 
@@ -141,14 +171,17 @@ def main() -> None:
     parser.add_argument(
         "--worker",
         required=True,
-        choices=("net", "pdb", "split"),
-        help="The single worker kind whose solve rates are drawn.",
+        type=split_list,
+        help="Worker kind(s) whose solve rates are drawn, comma-separated, "
+        "e.g. net or net,pdb,split.",
     )
     parser.add_argument(
         "--condition",
         required=True,
-        choices=load.CONDITIONS,
-        help="The single condition whose solve rates are drawn.",
+        type=split_list,
+        help="Condition(s) whose solve rates are drawn, comma-separated, e.g. "
+        "manager or manager,random. Paired with the workers: equal-length "
+        "lists zip into pieces, a single value applies to every worker.",
     )
     parser.add_argument(
         "--hide-n",
@@ -157,14 +190,15 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    pieces = pairs_from(args.worker, args.condition)
+
     run = load.latest_run(args.run)
     print(f"Drawing {run}")
 
     style.apply()
     fig = plot_success_rate_by_length(
         run,
-        worker=args.worker,
-        condition=args.condition,
+        pieces,
         show_n=not args.hide_n,
     )
 
@@ -173,11 +207,10 @@ def main() -> None:
         run,
         args.name,
         module=MODULE,
-        # The worker and condition are recorded so the figure cannot later be
-        # mistaken for one drawn from another pair.
+        # The pieces are recorded so the figure cannot later be mistaken for
+        # one drawn from another set of pairs.
         options={
-            "worker": args.worker,
-            "condition": args.condition,
+            "pieces": [[worker, condition] for worker, condition in pieces],
             "hide_n": args.hide_n,
         },
         root=args.plots_root,

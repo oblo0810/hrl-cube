@@ -20,16 +20,22 @@ from tqdm import tqdm
 from hrl_cube.environments import make_env
 from hrl_cube.agents import WorkerAgent
 from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, ManagerModelConfig
-from hrl_cube.scripts.utils import load_model, save_final_model
+from hrl_cube.scripts.utils import load_model, load_pdb_heuristic, save_final_model
 
 
 @dataclass
 class RunConfig:
     model_type: str = "ManagerModel"
     env_name: str = "Cube2x2Batch"
-    # Worker checkpoint the manager hands its subgoals to. Its heuristic defines
-    # the reward, so a run is only comparable to another that used the same one.
+    # Worker the manager hands its subgoals to: the trained checkpoint
+    # (``net``) or a precomputed pattern database store (``pdb``). The worker
+    # defines the reward, so a run is only comparable to another that used the
+    # same one, which is why the kind and the store are saved with the run.
+    worker_kind: str = "net"  # "net" | "pdb"
     worker_model_path: str = ""
+    # Store directory written by scripts/heuristics/fingerprint.py; required
+    # when worker_kind is "pdb". Only the cube2 store exists so far.
+    pdb_store_path: str = ""
     epochs: int = 5_000
     batch_size: int = 8192
     lr: float = 1e-4
@@ -99,13 +105,32 @@ def build_env_and_agents(
         blind=model_config.blind,
     ).to(device)
 
-    worker_agent = WorkerAgent(
-        heuristic_model=load_model(run_config.worker_model_path, device),
-        env=env,
-        max_expansions=run_config.worker_max_expansions,
-        weight=run_config.worker_weight,
-        batch_size=run_config.worker_batch_size,
-    )
+    if run_config.worker_kind == "net":
+        worker_agent = WorkerAgent(
+            heuristic_model=load_model(run_config.worker_model_path, device),
+            env=env,
+            max_expansions=run_config.worker_max_expansions,
+            weight=run_config.worker_weight,
+            batch_size=run_config.worker_batch_size,
+        )
+    elif run_config.worker_kind == "pdb":
+        # The database heuristic drives the same greedy rollout and search the
+        # learned one does; only where the values come from changes. A rollout
+        # against an exact PDB is an optimal solve, so the reward's move costs
+        # become the true optimal ones.
+        if not run_config.pdb_store_path:
+            raise ValueError("worker_kind 'pdb' needs a pdb_store_path")
+        worker_agent = WorkerAgent(
+            heuristic=load_pdb_heuristic(run_config.pdb_store_path, env),
+            env=env,
+            max_expansions=run_config.worker_max_expansions,
+            weight=run_config.worker_weight,
+            batch_size=run_config.worker_batch_size,
+        )
+    else:
+        raise ValueError(
+            f"worker_kind must be 'net' or 'pdb', got {run_config.worker_kind!r}"
+        )
 
     return env, worker_agent, manager_model
 
@@ -314,6 +339,7 @@ def train_heuristic_hrl(
 CUBE2_RUN_CONFIG = RunConfig(
     env_name="Cube2x2Batch",
     worker_model_path="pretrained_models/cube2_worker/2026-06-19_20-16-19/model_final.pt",
+    pdb_store_path="precomputed_pdbs/cube2",
     epochs=10_000,
     batch_size=2048,
     min_scramble_length=1,
@@ -404,6 +430,21 @@ if __name__ == "__main__":
         default=None,
         help="Override the worker checkpoint set in the run config",
     )
+    parser.add_argument(
+        "--worker-kind",
+        type=str,
+        default=None,
+        choices=("net", "pdb"),
+        help="Hand subgoals to the trained worker checkpoint (net, default) or "
+        "to the precomputed pattern database (pdb) instead.",
+    )
+    parser.add_argument(
+        "--pdb-store",
+        type=str,
+        default=None,
+        help="PDB store directory for --worker-kind pdb, e.g. "
+        "precomputed_pdbs/cube2",
+    )
     args = parser.parse_args()
 
     if args.env not in CONFIGS:
@@ -412,6 +453,10 @@ if __name__ == "__main__":
     run_config, model_config = CONFIGS[args.env]
     if args.model is not None:
         run_config.worker_model_path = args.model
+    if args.worker_kind is not None:
+        run_config.worker_kind = args.worker_kind
+    if args.pdb_store is not None:
+        run_config.pdb_store_path = args.pdb_store
 
     model_manager = train_heuristic_hrl(run_config, model_config)
 

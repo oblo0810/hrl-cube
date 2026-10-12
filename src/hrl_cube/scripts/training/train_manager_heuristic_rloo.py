@@ -315,6 +315,7 @@ def train_heuristic_hrl_rloo(
 CUBE2_RUN_CONFIG = RunConfig(
     env_name="Cube2x2Batch",
     worker_model_path="pretrained_models/cube2_worker/2026-06-19_20-16-19/model_final.pt",
+    pdb_store_path="precomputed_pdbs/cube2",
     epochs=10_000,
     batch_size=2048,
     min_scramble_length=1,
@@ -440,6 +441,21 @@ if __name__ == "__main__":
         help="Override the worker checkpoint set in the run config",
     )
     parser.add_argument(
+        "--worker-kind",
+        type=str,
+        default=None,
+        choices=("net", "pdb"),
+        help="Hand subgoals to the trained worker checkpoint (net, default) or "
+        "to the precomputed pattern database (pdb) instead.",
+    )
+    parser.add_argument(
+        "--pdb-store",
+        type=str,
+        default=None,
+        help="PDB store directory for --worker-kind pdb, e.g. "
+        "precomputed_pdbs/cube2",
+    )
+    parser.add_argument(
         "--blind",
         action="store_true",
         help="Hide the puzzle state; the manager can only learn a fixed ordering",
@@ -452,6 +468,10 @@ if __name__ == "__main__":
     run_config, model_config = CONFIGS[args.env]
     if args.model is not None:
         run_config.worker_model_path = args.model
+    if args.worker_kind is not None:
+        run_config.worker_kind = args.worker_kind
+    if args.pdb_store is not None:
+        run_config.pdb_store_path = args.pdb_store
     # The flag can only force blindness on; a config that already asks for it
     # (FifteenPuzzleBatchBlind) must not be silently turned sighted by its absence.
     model_config.blind = model_config.blind or args.blind

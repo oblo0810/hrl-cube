@@ -1,6 +1,8 @@
 """Zeit je Scramble-Länge: how long the attempts took at each difficulty.
 
-One worker, one condition, one bar per scramble length: the mean wall-clock
+Several pieces -- one bar series per (worker, condition) pair -- with the bars
+of one scramble length standing side by side, so the figure shows which
+approach pays what cost at which difficulty. Each bar is the mean wall-clock
 time over *all* attempts at that length, failures included.
 
 Failures included, unlike the moves figure. A failed attempt's ``moves`` is
@@ -20,7 +22,10 @@ Run it::
 
     uv run python -m hrl_cube.scripts.evaluation.plots.time_by_length \\\\
         --run results/env_all_2026-10-09_16-03-10.json \\\\
-        --worker net --condition manager
+        --worker net,pdb --condition manager
+
+Equal-length ``--worker`` and ``--condition`` lists zip into pieces; a single
+value on either side applies to every entry of the other.
 
 The figure lands in ``plots/<results file stem>/`` beside a manifest naming the
 data it was drawn from.
@@ -35,67 +40,85 @@ from matplotlib.ticker import FuncFormatter
 import matplotlib.pyplot as plt
 
 from hrl_cube.scripts.evaluation.plots import load, output, style
+from hrl_cube.scripts.evaluation.plots.pieces import legend_labels, pairs_from, split_list
 
 MODULE = "hrl_cube.scripts.evaluation.plots.time_by_length"
 
 
 def plot_time_by_length(
     run: load.Run,
-    worker: str,
-    condition: str,
+    pieces: list[tuple[str, str]],
     show_n: bool = True,
 ):
-    """Bars of mean attempt time, one per scramble length.
+    """Bars of mean attempt time, one group per scramble length.
 
     Args:
         run: The run to draw.
-        worker: The single worker kind to show.
-        condition: The single condition to show.
-        show_n: Note each bar's attempt count under its tick.
+        pieces: One bar series per (worker, condition) pair, in the order
+            given. The bars of one length stand side by side in that order.
+        show_n: Note each bar's attempt count under its tick -- which only one
+            piece can have, because with several, every bar at a length has
+            its own ``n`` and a single number under a shared tick would name
+            none of them.
 
     Returns:
         The ``Figure``, not yet saved.
     """
-    rows = load.select(run, worker=worker, condition=condition)
-    if not rows:
-        raise ValueError(
-            f"{run.path} holds no records for worker {worker!r} under "
-            f"condition {condition!r}"
-        )
-    if not any(r.time > 0 for r in rows):
-        # Times were only written once per-solve timing landed in evaluate.py;
-        # a zero everywhere means an older file, whose bars would all be drawn
-        # at height zero and read as "instant" rather than "unmeasured".
-        raise ValueError(
-            f"{run.path} predates per-solve timing -- every record for worker "
-            f"{worker!r} under condition {condition!r} has time 0.0"
-        )
+    if not pieces:
+        raise ValueError("no (worker, condition) pieces to draw")
 
     # Every length the test set holds, so a length without attempts keeps its
     # place as a gap rather than the axis collapsing around the easy lengths.
-    bins = load.by_scramble_length(run, rows)
-    lengths = sorted(bins)
+    lengths = sorted(set(load.scramble_lengths(run).values()))
+
+    binnings = []
+    for worker, condition in pieces:
+        rows = load.select(run, worker=worker, condition=condition)
+        if not rows:
+            raise ValueError(
+                f"{run.path} holds no records for worker {worker!r} under "
+                f"condition {condition!r}"
+            )
+        if not any(r.time > 0 for r in rows):
+            # Times were only written once per-solve timing landed in
+            # evaluate.py; a zero everywhere means an older file, whose bars
+            # would all be drawn at height zero and read as "instant" rather
+            # than "unmeasured".
+            raise ValueError(
+                f"{run.path} predates per-solve timing -- every record for "
+                f"worker {worker!r} under condition {condition!r} has time 0.0"
+            )
+        binnings.append(load.by_scramble_length(run, rows))
 
     fig, ax = plt.subplots(figsize=style.figure_size(aspect=0.52))
 
-    for position, length in enumerate(lengths):
-        bin_rows = bins[length]
-        if not bin_rows:
-            continue
+    # The group's bars fill 80% of its slot, so neighbouring lengths stay
+    # separated however many pieces there are.
+    width = 0.8 / len(pieces)
+    offsets = [(i - (len(pieces) - 1) / 2) * width for i in range(len(pieces))]
 
-        mean_time = sum(r.time for r in bin_rows) / len(bin_rows)
-        ax.bar(
-            position,
-            mean_time,
-            width=0.8,
-            color=style.worker_color(worker),
-        )
+    for bins, offset, (worker, _condition), label in zip(
+        binnings, offsets, pieces, legend_labels(pieces)
+    ):
+        for position, length in enumerate(lengths):
+            bin_rows = bins[length]
+            if not bin_rows:
+                continue
+
+            mean_time = sum(r.time for r in bin_rows) / len(bin_rows)
+            ax.bar(
+                position + offset,
+                mean_time,
+                width=width,
+                label=label if position == 0 else None,
+                color=style.worker_color(worker),
+            )
 
     labels = []
     for length in lengths:
         label = str(length)
-        if show_n and bins[length]:
-            label += f"\n(n = {len(bins[length])})"
+        if show_n and len(pieces) == 1 and binnings[0][length]:
+            label += f"\n(n = {len(binnings[0][length])})"
         labels.append(label)
 
     ax.set_xticks(range(len(lengths)))
@@ -110,8 +133,15 @@ def plot_time_by_length(
         FuncFormatter(lambda value, _pos: f"{value:g}".replace(".", ","))
     )
 
-    # No legend: one worker and one condition, both named by the manifest and
-    # the figure's Typst caption.
+    if len(pieces) > 1:
+        # Legend above the axes: inside it would sit on top of the tallest
+        # bar, which is exactly the hard lengths this figure is about.
+        ax.legend(
+            loc="lower left",
+            bbox_to_anchor=(0.0, 1.01),
+            ncols=min(len(pieces), 3),
+            borderaxespad=0.0,
+        )
 
     return fig
 
@@ -137,14 +167,18 @@ def main() -> None:
     parser.add_argument(
         "--worker",
         required=True,
-        choices=("net", "pdb", "split"),
-        help="The single worker kind whose attempt times are drawn.",
+        type=split_list,
+        help="Worker kind(s) whose attempt times are drawn, comma-separated, "
+        "e.g. net or net,pdb,split.",
     )
     parser.add_argument(
         "--condition",
         required=True,
-        choices=load.CONDITIONS,
-        help="The single condition whose attempt times are drawn.",
+        type=split_list,
+        help="Condition(s) whose attempt times are drawn, comma-separated, "
+        "e.g. manager or manager,random. Paired with the workers: "
+        "equal-length lists zip into pieces, a single value applies to every "
+        "worker.",
     )
     parser.add_argument(
         "--hide-n",
@@ -153,14 +187,15 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    pieces = pairs_from(args.worker, args.condition)
+
     run = load.latest_run(args.run)
     print(f"Drawing {run}")
 
     style.apply()
     fig = plot_time_by_length(
         run,
-        worker=args.worker,
-        condition=args.condition,
+        pieces,
         show_n=not args.hide_n,
     )
 
@@ -169,11 +204,10 @@ def main() -> None:
         run,
         args.name,
         module=MODULE,
-        # The worker and condition are recorded so the figure cannot later be
-        # mistaken for one drawn from another pair.
+        # The pieces are recorded so the figure cannot later be mistaken for
+        # one drawn from another set of pairs.
         options={
-            "worker": args.worker,
-            "condition": args.condition,
+            "pieces": [[worker, condition] for worker, condition in pieces],
             "hide_n": args.hide_n,
         },
         root=args.plots_root,

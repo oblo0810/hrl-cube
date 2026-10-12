@@ -7,6 +7,7 @@ import json
 from hrl_cube.models.model import ModelConfig
 from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, ManagerModelConfig
 from hrl_cube.environments import Environment, make_env
+from hrl_cube.heuristics.pattern_db import PDB, PdbHeuristic
 
 
 def load_model(model_path: str, device: torch.device) -> ResNetModel:
@@ -49,6 +50,44 @@ def load_model(model_path: str, device: torch.device) -> ResNetModel:
             continue
 
     raise RuntimeError(f"Could not load model from {model_path}")
+
+
+def load_pdb_heuristic(store_path: str, env: Environment) -> PdbHeuristic:
+    """Load a precomputed PDB store as a worker heuristic.
+
+    A store directory -- ``precomputed_pdbs/cube2``, written by
+    ``scripts/heuristics/fingerprint.py`` -- holds one fingerprint table per
+    subgoal (the full-mask table included), so the heuristic is exact on
+    every subgoal: no fallback bounds, and a greedy rollout or descent
+    never has to backtrack. That is the same worker the evaluation harness
+    calls ``pdb``, which is what makes a manager trained against it
+    comparable to the numbers that harness reports.
+
+    Raises:
+        ValueError: if the store leaves any subgoal to the sub-subset
+            bound. A manager trained against a bounding worker gets
+            sub-optimal move costs and worker failures it would never see
+            with the exact one, so an inexact database is refused rather
+            than warned about.
+    """
+    pdb = PDB.load_store(store_path, env)
+    heuristic = PdbHeuristic(env, pdb=pdb)
+    print(
+        f"Loaded PDB worker from {store_path}: "
+        f"{len(pdb.fingerprint_tables)} tables, "
+        f"{sum(len(t) for t in pdb.fingerprint_tables.values()):,} entries, "
+        f"exact={heuristic.is_exact}"
+    )
+    if not heuristic.is_exact:
+        raise ValueError(
+            f"{store_path} leaves {len(heuristic.submask_indeces)} subgoals to "
+            "the sub-subset bound, so the worker would not be exact. The "
+            "complete store -- the one the evaluation harness uses, with the "
+            "full-mask table attached -- answers every subgoal exactly; "
+            "rebuild it with scripts/heuristics/fingerprint.py including the "
+            "full mask size."
+        )
+    return heuristic
 
 
 def load_manager_model(model_path: str, device: torch.device) -> ManagerModel:

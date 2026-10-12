@@ -11,13 +11,17 @@ from tqdm import tqdm
 from hrl_cube.environments import make_env
 from hrl_cube.agents import WorkerAgent
 from hrl_cube.models.model_manager import ManagerAgent, ManagerModel, ManagerModelConfig
-from hrl_cube.scripts.utils import load_model, save_final_model
+from hrl_cube.scripts.utils import load_model, load_pdb_heuristic, save_final_model
 
 
 @dataclass
 class RunConfig:
     model_type: str = "ManagerModel"
     env_name: str = "Cube2x2Batch"
+    # What the subgoals were handed to; saved so a checkpoint's training worker
+    # stays known, exactly like the heuristic trainer's run config.
+    worker_kind: str = "net"  # "net" | "pdb"
+    pdb_store_path: str = ""
     epochs: int = 1000
     batch_size: int = 256
     min_scramble_length: int = 1
@@ -219,8 +223,23 @@ if __name__ == "__main__":
     parser.add_argument(
         "--model",
         type=str,
-        required=True,
-        help="Path to saved worker model checkpoint",
+        required=False,
+        default=None,
+        help="Path to saved worker model checkpoint (required for --worker-kind net)",
+    )
+    parser.add_argument(
+        "--worker-kind",
+        type=str,
+        default="net",
+        choices=("net", "pdb"),
+        help="Hand subgoals to the trained worker checkpoint (net, default) or "
+        "to the precomputed pattern database (pdb) instead.",
+    )
+    parser.add_argument(
+        "--pdb-store",
+        type=str,
+        default="precomputed_pdbs/cube2",
+        help="PDB store directory for --worker-kind pdb",
     )
     parser.add_argument(
         "--epochs",
@@ -239,12 +258,16 @@ if __name__ == "__main__":
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     config = RunConfig(
-        env_name=args.env, epochs=args.epochs, batch_size=1028, max_scramble_length=30
+        env_name=args.env,
+        worker_kind=args.worker_kind,
+        pdb_store_path=args.pdb_store if args.worker_kind == "pdb" else "",
+        epochs=args.epochs,
+        batch_size=1028,
+        max_scramble_length=30,
     )
 
     # Initialize complex objects outside of the configuration
     env = make_env(args.env, batch_size=config.batch_size, device=device)
-    model_worker = load_model(args.model, device)
     manager_config = ManagerModelConfig(
         env_name=args.env,
         state_dim=env.state_dim,
@@ -261,13 +284,32 @@ if __name__ == "__main__":
     ).to(device)
     agent_manager = ManagerAgent(model=model_manager)
 
-    worker_agent = WorkerAgent(
-        heuristic_model=model_worker,
-        env=env,
-        max_expansions=200,
-        weight=1.0,
-        batch_size=1028,
-    )
+    if args.worker_kind == "net":
+        if not args.model:
+            raise ValueError("--worker-kind net needs --model, the worker checkpoint")
+        worker_agent = WorkerAgent(
+            heuristic_model=load_model(args.model, device),
+            env=env,
+            max_expansions=200,
+            weight=1.0,
+            batch_size=1028,
+        )
+    else:
+        # load_pdb_heuristic refuses a store that is not exact, so from here
+        # the heuristic answers every subgoal with a true distance. Same
+        # settings as the evaluation harness's build_worker then apply:
+        # weighted A* at 100 with one node per iteration is a greedy descent
+        # that still returns optimal paths, and the learned worker's batching
+        # would pay 1028 expansions per iteration for a descent that only
+        # ever needs its best child -- every subgoal is walked straight down,
+        # with not a single backtracking step.
+        worker_agent = WorkerAgent(
+            env=env,
+            heuristic=load_pdb_heuristic(args.pdb_store, env),
+            max_expansions=200,
+            weight=100.0,
+            batch_size=1,
+        )
 
     print(f"Starting Unsupervised HRL Training on {device}...")
     try:

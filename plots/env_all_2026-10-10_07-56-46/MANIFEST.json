@@ -1,0 +1,84 @@
+{
+  "source": {
+    "path": "results/env_all_2026-10-10_07-56-46.json",
+    "sha256": "f565c74fc4f16f9c3686997bc35ecc6671cfaf6956f83bb35768281a4639ff4c",
+    "bytes": 6225468
+  },
+  "run": {
+    "env": "Cube2x2Batch",
+    "seed": null,
+    "num_cubes": 1400,
+    "scramble_length": null,
+    "workers": [
+      "net",
+      "pdb",
+      "split"
+    ],
+    "conditions": [
+      "manager",
+      "random",
+      "no_hrl",
+      "manager_backtrack",
+      "manager_hybrid",
+      "static_hybrid"
+    ],
+    "evaluated_utc": "2026-10-10T20:58:00.165015+00:00",
+    "evaluation_git_commit": "1abe9c2b8db21b27363dc4778a52028e0a3532d3"
+  },
+  "figures": {
+    "zeit_nach_laenge": {
+      "files": [
+        "zeit_nach_laenge.pdf",
+        "zeit_nach_laenge.svg"
+      ],
+      "module": "hrl_cube.scripts.evaluation.plots.time_by_length",
+      "generated_utc": "2026-10-12T08:27:33.071075+00:00",
+      "plotting_git_commit": "e80f4bd12af859b20b4ea0adca02c4bc0573e471",
+      "options": {
+        "worker": "pdb",
+        "condition": "manager",
+        "hide_n": true
+      }
+    },
+    "results/env_all_2026-10-10_07-56-46.json": {
+      "files": [
+        "env_all_2026-10-10_07-56-46.pdf",
+        "env_all_2026-10-10_07-56-46.svg"
+      ],
+      "module": "hrl_cube.scripts.evaluation.plots.time_by_length",
+      "generated_utc": "2026-10-12T08:28:35.353295+00:00",
+      "plotting_git_commit": "e80f4bd12af859b20b4ea0adca02c4bc0573e471",
+      "options": {
+        "worker": "pdb",
+        "condition": "manager",
+        "hide_n": true
+      }
+    },
+    "erfolgsquote_nach_laenge": {
+      "files": [
+        "erfolgsquote_nach_laenge.pdf",
+        "erfolgsquote_nach_laenge.svg"
+      ],
+      "module": "hrl_cube.scripts.evaluation.plots.success_rate_by_length",
+      "generated_utc": "2026-10-12T08:42:19.788429+00:00",
+      "plotting_git_commit": "e80f4bd12af859b20b4ea0adca02c4bc0573e471",
+      "options": {
+        "pieces": [
+          [
+            "net",
+            "manager"
+          ],
+          [
+            "pdb",
+            "manager"
+          ],
+          [
+            "split",
+            "manager"
+          ]
+        ],
+        "hide_n": false
+      }
+    }
+  }
+}
