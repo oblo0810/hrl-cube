@@ -16,6 +16,14 @@ cannot be averaged; but excluding failures alone would measure a length on
 the puzzles the worker personally found easy, which flatters exactly the
 lengths where it struggled. The ``n`` is what keeps that visible.
 
+With several pieces the flattery becomes a bug: a piece that solves fewer
+puzzles is measured on the short ones it found easy, and its mean drops for
+reasons that have nothing to do with speed. Each length's bars are therefore
+restricted to the puzzles *every* piece solved, and the ``n`` under the tick
+is that shared count -- the same for every bar at the length, by
+construction. ``--all-cases`` turns the restriction off and compares each
+piece on its own solved puzzles again.
+
 Run it::
 
     uv run python -m hrl_cube.scripts.evaluation.plots.moves_by_length \\\\
@@ -45,6 +53,7 @@ def plot_moves_by_length(
     run: load.Run,
     pieces: list[tuple[str, str]],
     show_n: bool = True,
+    shared_cases: bool = True,
 ):
     """Bars of mean move counts, one group per scramble length.
 
@@ -52,12 +61,15 @@ def plot_moves_by_length(
         run: The run to draw.
         pieces: One bar series per (worker, condition) pair, in the order
             given. The bars of one length stand side by side in that order.
-        show_n: Note each bar's solved count under its tick -- which only one
-            piece can have, because with several, every bar at a length has
-            its own ``n`` and a single number under a shared tick would name
-            none of them. It is the count the mean was taken over, and it
-            shrinks exactly where the worker struggles -- which is the length
-            a reader must not misread.
+        show_n: Note the solved count under each tick. With one piece it is
+            that piece's own count; with several it is the number of puzzles
+            every piece solved at that length -- the count the means were
+            taken over, and it shrinks exactly where some piece struggles,
+            which is the length a reader must not misread.
+        shared_cases: With several pieces, restrict each length to the
+            puzzles every piece solved. Turning this off compares the pieces
+            on different puzzles, and a piece that solves fewer of them gets
+            a shorter mean for reasons that are not speed.
 
     Returns:
         The ``Figure``, not yet saved.
@@ -80,6 +92,22 @@ def plot_moves_by_length(
             )
         binnings.append(load.by_scramble_length(run, rows))
 
+    # The shared puzzle set, taken over the whole run and intersected with each
+    # length's cases by the binning below. Solving is not length-dependent for
+    # a single piece, so with one piece this stays None and changes nothing.
+    shared = None
+    if shared_cases and len(pieces) > 1:
+        solved_sets = [
+            {r.case for r in load.select(run, worker=w, condition=c, success=True)}
+            for w, c in pieces
+        ]
+        shared = set.intersection(*solved_sets)
+        if not shared:
+            raise ValueError(
+                f"no puzzle was solved by all of {pieces}; there is nothing "
+                "left to compare on"
+            )
+
     fig, ax = plt.subplots(figsize=style.figure_size(aspect=0.52))
 
     # The group's bars fill 80% of its slot, so neighbouring lengths stay
@@ -91,7 +119,11 @@ def plot_moves_by_length(
         binnings, offsets, pieces, legend_labels(pieces)
     ):
         for position, length in enumerate(lengths):
-            solved = [r for r in bins[length] if r.success]
+            solved = [
+                r
+                for r in bins[length]
+                if r.success and (shared is None or r.case in shared)
+            ]
             if not solved:
                 continue
 
@@ -104,12 +136,20 @@ def plot_moves_by_length(
                 color=style.worker_color(worker),
             )
 
+    # The count under a tick is the same for every bar at that length: with
+    # several pieces it is the shared solved count the means were taken over,
+    # so it is read off any one binning.
     labels = []
     for length in lengths:
         label = str(length)
-        if show_n and len(pieces) == 1 and binnings[0][length]:
-            n_solved = sum(1 for r in binnings[0][length] if r.success)
-            label += f"\n(n = {n_solved})"
+        if show_n:
+            n_solved = sum(
+                1
+                for r in binnings[0][length]
+                if r.success and (shared is None or r.case in shared)
+            )
+            if n_solved:
+                label += f"\n(n = {n_solved})"
         labels.append(label)
 
     ax.set_xticks(range(len(lengths)))
@@ -172,6 +212,13 @@ def main() -> None:
         action="store_true",
         help="Drop the per-length solved counts under the ticks.",
     )
+    parser.add_argument(
+        "--all-cases",
+        action="store_true",
+        help="Compare each piece on its own solved puzzles instead of only "
+        "those every piece solved. A piece that solves fewer puzzles then "
+        "gets a shorter mean for reasons that are not speed.",
+    )
     args = parser.parse_args()
 
     pieces = pairs_from(args.worker, args.condition)
@@ -184,6 +231,7 @@ def main() -> None:
         run,
         pieces,
         show_n=not args.hide_n,
+        shared_cases=not args.all_cases,
     )
 
     files, manifest = output.save_figure(
@@ -196,6 +244,7 @@ def main() -> None:
         options={
             "pieces": [[worker, condition] for worker, condition in pieces],
             "hide_n": args.hide_n,
+            "shared_cases": not args.all_cases,
         },
         root=args.plots_root,
     )
