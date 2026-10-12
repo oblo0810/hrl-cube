@@ -316,7 +316,7 @@ CUBE2_RUN_CONFIG = RunConfig(
     env_name="Cube2x2Batch",
     worker_model_path="pretrained_models/cube2_worker/2026-06-19_20-16-19/model_final.pt",
     pdb_store_path="precomputed_pdbs/cube2",
-    epochs=10_000,
+    epochs=40_000,
     batch_size=2048,
     min_scramble_length=1,
     max_scramble_length=20,
@@ -452,8 +452,7 @@ if __name__ == "__main__":
         "--pdb-store",
         type=str,
         default=None,
-        help="PDB store directory for --worker-kind pdb, e.g. "
-        "precomputed_pdbs/cube2",
+        help="PDB store directory for --worker-kind pdb, e.g. precomputed_pdbs/cube2",
     )
     parser.add_argument(
         "--blind",
