@@ -93,8 +93,11 @@ def plot_expansions(
                 # Outliers are the expensive puzzles, so they are drawn small and
                 # semi-transparent rather than hidden.
                 flierprops={
-                    "marker": "o", "markersize": 1.8, "markerfacecolor": color,
-                    "markeredgecolor": "none", "alpha": 0.5,
+                    "marker": "o",
+                    "markersize": 1.8,
+                    "markerfacecolor": color,
+                    "markeredgecolor": "none",
+                    "alpha": 0.5,
                 },
             )
 
@@ -136,7 +139,8 @@ def plot_expansions(
         # full width, so anything right-aligned on that line lands on top of it.
         ax.set_xlabel(
             "nur Rätsel, die alle Worker gelöst haben",
-            fontsize=style.SMALL_SIZE_PT, color=style.NEUTRAL,
+            fontsize=style.SMALL_SIZE_PT,
+            color=style.NEUTRAL,
         )
 
     return fig
@@ -144,22 +148,35 @@ def plot_expansions(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--run", default="results/*.json",
-                        help="Results file, or a glob; the most recent match is used.")
-    parser.add_argument("--plots-root", default=str(output.PLOTS_ROOT),
-                        help="Root for figure output.")
-    parser.add_argument("--name", default="expansionen",
-                        help="Filename stem, without an extension.")
-    parser.add_argument("--conditions", default=None,
-                        help="Comma-separated subset, e.g. manager,random,no_hrl.")
-    parser.add_argument("--workers", default=None,
-                        help="Comma-separated subset, e.g. net,pdb.")
-    parser.add_argument("--all-cases", action="store_true",
-                        help="Use every solved puzzle per worker instead of only "
-                             "those all shown workers solved. Faster to read, but "
-                             "the workers are then measured on different puzzles.")
-    parser.add_argument("--full-labels", action="store_true",
-                        help="Use the long condition names.")
+    parser.add_argument(
+        "--run",
+        default="results/*.json",
+        help="Results file, or a glob; the most recent match is used.",
+    )
+    parser.add_argument(
+        "--plots-root", default=str(output.PLOTS_ROOT), help="Root for figure output."
+    )
+    parser.add_argument(
+        "--name", default="expansionen", help="Filename stem, without an extension."
+    )
+    parser.add_argument(
+        "--conditions",
+        default=None,
+        help="Comma-separated subset, e.g. manager,random,no_hrl.",
+    )
+    parser.add_argument(
+        "--workers", default=None, help="Comma-separated subset, e.g. net,pdb."
+    )
+    parser.add_argument(
+        "--all-cases",
+        action="store_true",
+        help="Use every solved puzzle per worker instead of only "
+        "those all shown workers solved. Faster to read, but "
+        "the workers are then measured on different puzzles.",
+    )
+    parser.add_argument(
+        "--full-labels", action="store_true", help="Use the long condition names."
+    )
     args = parser.parse_args()
 
     run = load.latest_run(args.run)
@@ -175,7 +192,10 @@ def main() -> None:
     )
 
     files, manifest = output.save_figure(
-        fig, run, args.name, module=MODULE,
+        fig,
+        run,
+        args.name,
+        module=MODULE,
         options={
             "conditions": args.conditions,
             "workers": args.workers,

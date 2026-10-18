@@ -1,0 +1,52 @@
+{
+  "source": {
+    "path": "results/env_all_2026-10-13_08-21-59.json",
+    "sha256": "0b5be929f0a008f272d17c1937152de5ee101891078ae8bb37f7020ba56a1496",
+    "bytes": 6173280
+  },
+  "run": {
+    "env": "Cube2x2Batch",
+    "seed": null,
+    "num_cubes": 1400,
+    "scramble_length": null,
+    "workers": [
+      "net",
+      "pdb",
+      "split"
+    ],
+    "conditions": [
+      "manager",
+      "random",
+      "no_hrl",
+      "manager_backtrack",
+      "manager_hybrid",
+      "static_hybrid"
+    ],
+    "evaluated_utc": "2026-10-13T16:14:25.710593+00:00",
+    "evaluation_git_commit": "4c503224ee7b9e57e9b95fc645d1864b8c61553a"
+  },
+  "figures": {
+    "results/env_all_2026-10-13_08-21-59.json": {
+      "files": [
+        "env_all_2026-10-13_08-21-59.pdf",
+        "env_all_2026-10-13_08-21-59.svg"
+      ],
+      "module": "hrl_cube.scripts.evaluation.plots.success_rate_by_length",
+      "generated_utc": "2026-10-14T07:01:18.279429+00:00",
+      "plotting_git_commit": "4c503224ee7b9e57e9b95fc645d1864b8c61553a",
+      "options": {
+        "pieces": [
+          [
+            "net",
+            "manager"
+          ],
+          [
+            "pdb",
+            "manager"
+          ]
+        ],
+        "hide_n": true
+      }
+    }
+  }
+}
