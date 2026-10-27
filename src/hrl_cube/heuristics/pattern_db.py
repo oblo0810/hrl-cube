@@ -54,6 +54,14 @@ PDB_FINGERPRINT_SEED = 0x5CA1AB1E
 # changes so a stale store is refused rather than half-read.
 PDB_STORE_VERSION = 1
 
+# Peak memory the fallback precompute may spend on one broadcast, in bytes.
+# Its subset test materialises ``[rows, parts, mask_dim]`` int64, which for the
+# fifteen puzzle is 63k x 1820 x 16 x 8 B = 13.7 GiB in one piece -- more than
+# the GPU the tables already occupy. Blocking the rows keeps the intermediate
+# inside this budget on any puzzle; each row's test is independent, so the
+# result is the same either way.
+FALLBACK_BLOCK_BYTES = 512 << 20
+
 
 UNBUILT = 0
 BUILDING = 1
@@ -786,6 +794,12 @@ class PdbHeuristic(MaskedHeuristic):
         Keyed on what the database actually covers rather than on
         ``max_mask_size``, so attaching a table removes that subgoal from the
         fallback entirely.
+
+        The subset test runs in row blocks bounded by ``FALLBACK_BLOCK_BYTES``:
+        in one pass it materialises an ``[R, S, mask_dim]`` int64 intermediate,
+        which for the fifteen puzzle is 13.7 GiB -- more than the GPU the
+        tables themselves already occupy. Rows are independent, so blocking
+        changes only the peak, not the result.
         """
         covered = self.pdb.covered_indices()
 
@@ -816,23 +830,32 @@ class PdbHeuristic(MaskedHeuristic):
             [closed not in covered for closed in closed_indeces], device=self.device
         )
         masks_not_in_pdb = all_masks[uncovered]  # [R, mask_dim]
-        masks_not_in_pdb_indeces = get_index_from_mask(masks_not_in_pdb)  # [R]
+        masks_not_in_pdb_indeces = get_index_from_mask(masks_not_in_pdb).tolist()
 
-        submasks_in_pdb_indeces = (
-            masks_not_in_pdb.unsqueeze(1) & max_pdb_masks.unsqueeze(0)
-            == max_pdb_masks.unsqueeze(0)
-        ).all(-1)  # [R, S]
+        # One row-block at a time. The subset test broadcasts to
+        # ``[rows, parts, mask_dim]`` int64, sized by FALLBACK_BLOCK_BYTES --
+        # see the constant for why the whole thing cannot go at once.
+        part_bytes = max(1, max_pdb_masks.shape[0] * self.env.mask_dim * 8)
+        block_rows = max(1, FALLBACK_BLOCK_BYTES // part_bytes)
 
         submask_indeces = {}
-        for i, mask_idx in enumerate(masks_not_in_pdb_indeces.tolist()):
-            parts = max_pdb_masks[submasks_in_pdb_indeces[i]]
-            if parts.shape[0] == 0:
-                raise ValueError(
-                    f"subgoal {mask_idx} has neither a table nor any covered "
-                    f"sub-subgoal of size {self.max_mask_size}; the database is "
-                    "too sparse to answer it even as a bound"
-                )
-            submask_indeces[mask_idx] = parts
+        for start in range(0, masks_not_in_pdb.shape[0], block_rows):
+            rows = masks_not_in_pdb[start : start + block_rows]
+            submasks_in_pdb_indeces = (
+                rows.unsqueeze(1) & max_pdb_masks.unsqueeze(0)
+                == max_pdb_masks.unsqueeze(0)
+            ).all(-1)  # [rows, S]
+
+            for i in range(rows.shape[0]):
+                mask_idx = masks_not_in_pdb_indeces[start + i]
+                parts = max_pdb_masks[submasks_in_pdb_indeces[i]]
+                if parts.shape[0] == 0:
+                    raise ValueError(
+                        f"subgoal {mask_idx} has neither a table nor any covered "
+                        f"sub-subgoal of size {self.max_mask_size}; the database is "
+                        "too sparse to answer it even as a bound"
+                    )
+                submask_indeces[mask_idx] = parts
 
         return submask_indeces
 
