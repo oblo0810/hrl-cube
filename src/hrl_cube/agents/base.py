@@ -135,7 +135,9 @@ class SearchAgent:
             children = self._expand(parent_states)  # [B, num_actions, state_dim]
 
             # --- Goal check (batched) ---
-            flat_children = children.reshape(-1, self.env.state_dim)  # [B*num_actions, state_dim]
+            flat_children = children.reshape(
+                -1, self.env.state_dim
+            )  # [B*num_actions, state_dim]
             solved_flat = self.env.check_if_solved(flat_children, piece_mask)
             solved_matrix = solved_flat.view(len(batch_nodes), self.num_actions)
 
@@ -254,7 +256,9 @@ class SearchAgent:
 
             # Evaluate heuristic for all children
             expanded_masks = (
-                active_piece_masks.unsqueeze(1).expand(-1, self.num_actions, -1).reshape(-1, self.env.mask_dim)
+                active_piece_masks.unsqueeze(1)
+                .expand(-1, self.num_actions, -1)
+                .reshape(-1, self.env.mask_dim)
             )
             costs = self._heuristic(flat_children, expanded_masks).view(
                 len(active_indices), self.num_actions

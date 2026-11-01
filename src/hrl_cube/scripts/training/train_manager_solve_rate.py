@@ -33,6 +33,7 @@ equivalent sweep has been run on the cube.
 Usage:
     python -m hrl_cube.scripts.training.train_manager_solve_rate --env FifteenPuzzleBatchBlind
     python -m hrl_cube.scripts.training.train_manager_solve_rate --env Cube2x2BatchBlind
+    python -m hrl_cube.scripts.training.train_manager_solve_rate --env Cube2x2Batch
 """
 
 import argparse
@@ -124,6 +125,22 @@ CUBE2_BLIND_MANAGER_MODEL_CONFIG = ManagerModelConfig(
     blind=True,
 )
 
+CUBE2_RUN_CONFIG = RunConfig(**_CUBE2)
+
+# The sighted counterpart, matching the managers in
+# pretrained_models/cube2_manager so a solve-rate run is directly comparable to
+# them: same state encoding and the same 1024x3 trunk. The blind config above is
+# deliberately small because blindness leaves it only the 8-bit mask; this one
+# sees the cube and needs the capacity.
+CUBE2_MANAGER_MODEL_CONFIG = ManagerModelConfig(
+    env_name="Cube2x2Batch",
+    state_dim=24,
+    one_hot_depth=6,
+    mask_dim=8,
+    hidden_dim=1024,
+    num_resnet_blocks=3,
+)
+
 
 CONFIGS = {
     "FifteenPuzzleBatchBlind": (
@@ -135,6 +152,7 @@ CONFIGS = {
         CUBE2_BLIND_RUN_CONFIG,
         CUBE2_BLIND_MANAGER_MODEL_CONFIG,
     ),
+    "Cube2x2Batch": (CUBE2_RUN_CONFIG, CUBE2_MANAGER_MODEL_CONFIG),
 }
 
 

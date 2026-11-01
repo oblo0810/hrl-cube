@@ -1,0 +1,10 @@
+{
+    "env_name": "Cube2x2Batch",
+    "state_dim": 24,
+    "one_hot_depth": 6,
+    "mask_dim": 8,
+    "hidden_dim": 1024,
+    "num_resnet_blocks": 3,
+    "is_hybrid": false,
+    "blind": false
+}
