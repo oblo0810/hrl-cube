@@ -213,6 +213,48 @@ class FifteenPuzzleBatch(Environment):
         """
         return piece_masks
 
+    def goal_states(self, piece_mask: torch.Tensor) -> torch.Tensor:
+        """The blank on every cell it can occupy while the subgoal holds.
+
+        The blank is always visible but never part of a subgoal, so each cell
+        not reserved for a masked tile is a separate masked goal state. Seeding
+        a table with the solved state alone measures distance to "subgoal met
+        *and* blank home", which is 1 rather than 0 one move away from solved.
+
+        Each state is the solved board with the blank swapped onto its cell.
+        That swap is one transposition, so the board is reachable exactly when
+        the blank ends an odd number of steps from home (permutation parity
+        equals blank displacement parity). At even distance a second swap
+        between two hidden tiles restores the parity without changing the
+        masked state; with fewer than two hidden tiles there is nothing to
+        swap, and that cell is genuinely unreachable.
+        """
+        reserved = (
+            piece_mask.to(self.device).bool().flatten()[self._solved_state]
+            & self._goal_not_blank
+        )
+        blank_home = PUZZLE_SIZE - 1
+        free = [cell for cell in range(PUZZLE_SIZE) if not reserved[cell]]
+
+        states = []
+        for cell in free:
+            state = self._solved_state.clone()
+            if cell != blank_home:
+                state[blank_home], state[cell] = state[cell].clone(), 0
+
+                row, col = divmod(cell, GRID_SIZE)
+                if (abs(row - (GRID_SIZE - 1)) + abs(col - (GRID_SIZE - 1))) % 2 == 0:
+                    # Hidden tiles are those on free cells other than the
+                    # blank's -- the one moved to the blank's home included.
+                    hidden = [c for c in free if c != cell]
+                    if len(hidden) < 2:
+                        continue
+                    a, b = hidden[:2]
+                    state[a], state[b] = state[b].clone(), state[a].clone()
+            states.append(state)
+
+        return torch.stack(states)
+
     def visible_elements(
         self, states: torch.Tensor, piece_masks: torch.Tensor
     ) -> torch.Tensor:

@@ -674,8 +674,11 @@ class PDB:
         """Fill the tables by breadth-first search outward from the solved state.
 
         Every move has its inverse in the move set, so a search that starts *at*
-        the goal yields distances *to* the goal -- no goal set has to be
-        enumerated. The frontier carries concrete states while the bookkeeping
+        the goal yields distances *to* the goal. It starts from every masked
+        goal state at once (``Environment.goal_states``) -- one on the cube and
+        the pancakes, one per free blank cell on the 15-puzzle, whose blank is
+        visible without being part of the subgoal. The frontier carries concrete
+        states while the bookkeeping
         happens on abstract keys: the abstraction is homomorphic, so whichever
         state happens to carry a key produces the right successor keys, and the
         table doubles as the visited set.
@@ -693,8 +696,6 @@ class PDB:
         Raises:
             RuntimeError: if a subgoal does not finish within ``max_depth``.
         """
-        solved = self.env.reset()
-
         # Enumerate the subgoals that will actually be built rather than walking
         # all 2**mask_dim and discarding most: at mask_dim=16 that is 65,536
         # iterations to produce 17 tables, and it only gets worse for the 3x3.
@@ -706,15 +707,18 @@ class PDB:
 
             self.change_status(mask_idx, BUILDING)
 
-            # Every subgoal is its own search, so the frontier restarts from the
-            # solved state. Carrying it over still enumerates the whole abstract
+            # Every subgoal is its own search, so the frontier restarts from its
+            # goal states. Carrying it over still enumerates the whole abstract
             # space -- the entry count looks right -- while measuring every
-            # distance from the wrong origin.
-            frontier_states = solved
+            # distance from the wrong origin. So does seeding the solved state
+            # alone where the goal is several keys: on the 15-puzzle that stored
+            # 1 for a board one blank move from solved that already met the
+            # subgoal.
+            frontier_states = self.env.goal_states(mask)
 
             # Seed the goal itself at depth 0. Moves that touch no subgoal piece
-            # regenerate this key at depth 1, so without the seed it is stored as
-            # 1 and ``h == 0`` stops meaning "solved".
+            # regenerate these keys at depth 1, so without the seed they are
+            # stored as 1 and ``h == 0`` stops meaning "solved".
             self.add(
                 frontier_states,
                 mask,

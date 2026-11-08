@@ -216,13 +216,15 @@ class FingerprintTable:
         python object per state.
 
         Every move has its inverse in the move set, so searching outward from
-        the solved state yields distances *to* it. The frontier carries concrete
+        the goal yields distances *to* it. The search starts from every masked
+        goal state at once (``Environment.goal_states``): on the 15-puzzle the
+        blank stays visible, so the goal is not one key. The frontier carries concrete
         states because a fingerprint cannot be inverted; the abstraction is
         homomorphic, so whichever state happens to carry a key produces the
         right successor keys.
 
         Args:
-            env: Supplies the solved state and ``expand``.
+            env: Supplies the goal states and ``expand``.
             piece_mask: ``[mask_dim]`` subgoal to build the table for.
             multiplier: Fingerprint weights, from ``keys.make_multiplier``.
             chunk_size: Frontier states expanded at once. The children tensor is
@@ -244,7 +246,9 @@ class FingerprintTable:
 
         device = env.device
         piece_mask = piece_mask.to(device)
-        solved = env.reset()
+        seeds = env.goal_states(piece_mask)
+        if not bool(env.check_if_solved(seeds, piece_mask.expand(seeds.shape[0], -1)).all()):
+            raise ValueError("goal_states returned a state that misses the subgoal")
 
         # The visited set is kept as one sorted block per depth rather than a
         # single merged array. Merging would cost a fresh sort -- and a second
@@ -269,14 +273,8 @@ class FingerprintTable:
             # Cheap proof that the shortcut agrees with the general path, rather
             # than trusting every environment to mask nothing on a full mask.
             assert torch.equal(
-                key_of(solved), fingerprints(env, solved, piece_mask, multiplier)
+                key_of(seeds), fingerprints(env, seeds, piece_mask, multiplier)
             ), "visible_elements is not all-True for a full mask"
-
-        blocks = [key_of(solved)]
-
-        # Held narrow because this is the array that grows: at the peak level of
-        # the 2x2 it is tens of millions of states.
-        frontier = solved.to(torch.uint8)
 
         def collapse(keys: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
             """Distinct keys, plus one source row per key.
@@ -291,6 +289,15 @@ class FingerprintTable:
             )
             witness.scatter_(0, inverse, torch.arange(keys.numel(), device=keys.device))
             return unique_keys, witness
+
+        # Depth 0 is every goal key, sorted like every later block so the
+        # membership test can binary-search it.
+        goal_keys, witness = collapse(key_of(seeds))
+        blocks = [goal_keys]
+
+        # Held narrow because this is the array that grows: at the peak level of
+        # the 2x2 it is tens of millions of states.
+        frontier = seeds[witness].to(torch.uint8)
 
         bar = tqdm(total=None, disable=not progress, unit=" states")
         for depth in range(1, max_depth + 1):

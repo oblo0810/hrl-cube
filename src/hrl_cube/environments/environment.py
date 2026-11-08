@@ -187,6 +187,30 @@ class Environment(ABC):
         """
         return piece_masks
 
+    def goal_states(self, piece_mask: torch.Tensor) -> torch.Tensor:
+        """One reachable state for every masked goal state of a subgoal.
+
+        A pattern database measures distance from these by breadth-first
+        search, so every key that satisfies the subgoal has to be among them --
+        one that is missing is stored at a positive depth and the table
+        overestimates. Which states those are depends on what
+        ``visible_elements`` shows beyond the subgoal's own pieces, so it is
+        domain knowledge and belongs here alongside ``closed_piece_mask``.
+
+        The default is the solved state alone. That is exact whenever the
+        subgoal fixes every visible entry -- true on the cube and the pancakes,
+        where only the masked pieces are visible -- and wrong as soon as
+        something else stays visible, which is why the 15-puzzle overrides it.
+
+        Args:
+            piece_mask (torch.Tensor): ``[mask_dim]`` identity-indexed mask.
+
+        Returns:
+            torch.Tensor: ``[M, state_dim]`` states, each satisfying the
+            subgoal, with pairwise distinct masked states.
+        """
+        return self._solved_state.unsqueeze(0)
+
     @abstractmethod
     def visible_elements(
         self, states: torch.Tensor, piece_masks: torch.Tensor
