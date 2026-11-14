@@ -105,11 +105,7 @@ def train_heuristic_hrl_rloo(
 
             env.reset()
             env.scramble(max_len=scramble_len)
-            # Take num_groups distinct scrambles and attempt each group_size times.
-            # repeat_interleave lays them out as [g0, g0, ..., g1, g1, ...] so a later
-            # .view(T, num_groups, group_size) lines the groups up on the last axis.
-            # It also copies, so `state` no longer aliases env.state and the in-place
-            # update below cannot reach back into the environment.
+
             state = env.state[:num_groups].repeat_interleave(group_size, dim=0)
 
             current_mask = torch.zeros(batch_size, env.mask_dim, device=device)
@@ -126,7 +122,6 @@ def train_heuristic_hrl_rloo(
                     break
 
                 valid_masks.append(active_mask.clone())
-
                 if run_config.hybrid and step == h_steps:
                     # Final shot: No Manager, just set next_mask to full ones
                     next_mask = torch.ones(batch_size, env.mask_dim, device=device)

@@ -442,8 +442,7 @@ if __name__ == "__main__":
         "--pdb-store",
         type=str,
         default=None,
-        help="PDB store directory for --worker-kind pdb, e.g. "
-        "precomputed_pdbs/cube2",
+        help="PDB store directory for --worker-kind pdb, e.g. precomputed_pdbs/cube2",
     )
     args = parser.parse_args()
 

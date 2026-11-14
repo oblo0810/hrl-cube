@@ -47,6 +47,7 @@ from hrl_cube.scripts.training.train_manager_heuristic_rloo import (
 
 FIFTEEN_WORKER = "pretrained_models/fifteen_worker/2026-08-17_20-38-29/model_final.pt"
 CUBE2_WORKER = "pretrained_models/cube2_worker/2026-06-19_20-16-19/model_final.pt"
+PANCAKE_WORKER = "pretrained_models/pancake_worker/2026-07-24_17-54-07/model_final.pt"
 
 # The parts of the objective that are not about a particular puzzle: finishing is
 # what is being optimised and moves only break ties between orderings that both
@@ -85,6 +86,15 @@ _CUBE2 = dict(
     env_name="Cube2x2Batch",
     worker_model_path=CUBE2_WORKER,
     pdb_store_path="precomputed_pdbs/cube2",
+    min_scramble_length=20,
+    max_scramble_length=20,
+    worker_max_steps=20,
+)
+
+_PANCAKE = dict(
+    **_SOLVE_RATE,
+    env_name="PancakePuzzleBatch",
+    worker_model_path=PANCAKE_WORKER,
     min_scramble_length=20,
     max_scramble_length=20,
     worker_max_steps=20,
@@ -141,6 +151,16 @@ CUBE2_MANAGER_MODEL_CONFIG = ManagerModelConfig(
     num_resnet_blocks=3,
 )
 
+PANCAKE_RUN_CONFIG = RunConfig(**_PANCAKE)
+
+PANCAKE_PUZZLE_MANAGER_MODEL_CONFIG = ManagerModelConfig(
+    env_name="PancakePuzzleBatch",
+    state_dim=16,
+    one_hot_depth=16,
+    mask_dim=16,
+    hidden_dim=1024,
+    num_resnet_blocks=3,
+)
 
 CONFIGS = {
     "FifteenPuzzleBatchBlind": (
@@ -153,6 +173,7 @@ CONFIGS = {
         CUBE2_BLIND_MANAGER_MODEL_CONFIG,
     ),
     "Cube2x2Batch": (CUBE2_RUN_CONFIG, CUBE2_MANAGER_MODEL_CONFIG),
+    "PancakePuzzleBatch": (PANCAKE_RUN_CONFIG, PANCAKE_PUZZLE_MANAGER_MODEL_CONFIG),
 }
 
 
@@ -184,8 +205,7 @@ if __name__ == "__main__":
         "--pdb-store",
         type=str,
         default=None,
-        help="PDB store directory for --worker-kind pdb, e.g. "
-        "precomputed_pdbs/cube2",
+        help="PDB store directory for --worker-kind pdb, e.g. precomputed_pdbs/cube2",
     )
     parser.add_argument(
         "--blind",
