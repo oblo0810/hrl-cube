@@ -139,6 +139,10 @@ class Solver:
     ) -> dict:
         """
         Solves a single scrambled cube using DFS backtracking on Manager subgoals.
+
+        ``total_expansions`` covers every try, the abandoned branches included,
+        so it is the real cost of the solve and comparable to ``solve``. The
+        successful path alone is in ``path_expansions``.
         """
         current_state = initial_state.clone().to(self.device)
         current_mask = torch.zeros(self.env.mask_dim, device=self.device)
@@ -193,11 +197,12 @@ class Solver:
 
                 if next_mask.sum().item() == self.env.mask_dim:
                     total_moves = sum(s["num_moves"] for s in new_steps)
-                    total_expansions = sum(s["num_expansions"] for s in new_steps)
+                    path_expansions = sum(s["num_expansions"] for s in new_steps)
                     return {
                         "success": True,
                         "total_moves": total_moves,
-                        "total_expansions": total_expansions,
+                        "total_expansions": expansions_spent,
+                        "path_expansions": path_expansions,
                         "steps": new_steps,
                         "tries": tries,
                     }
