@@ -98,6 +98,7 @@ WORKER_COLORS = {
 # Baselines are the same shape of thing in every figure, so they get one look.
 CONDITION_STYLES = {
     "manager": {"linestyle": "-", "marker": "o"},
+    "static": {"linestyle": "--", "marker": "X"},
     "random": {"linestyle": "--", "marker": "s"},
     "no_hrl": {"linestyle": ":", "marker": "^"},
     "manager_backtrack": {"linestyle": "-.", "marker": "D"},
@@ -118,6 +119,7 @@ WORKER_LABELS = {
 
 CONDITION_LABELS = {
     "manager": "Manager",
+    "static": "Statisch (menschlich)",
     "random": "Zufällige Reihenfolge",
     "no_hrl": "Ohne HRL",
     "manager_backtrack": "Manager mit Backtracking",
@@ -128,11 +130,12 @@ CONDITION_LABELS = {
 # Shorter forms, for an axis where the full name would not fit.
 CONDITION_LABELS_SHORT = {
     "manager": "Manager",
+    "static": "Statisch",
     "random": "Zufall",
     "no_hrl": "Ohne HRL",
     "manager_backtrack": "Backtracking",
     "manager_hybrid": "Hybrid",
-    "static_hybrid": "Statisch",
+    "static_hybrid": "Stat. hybrid",
 }
 
 

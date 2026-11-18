@@ -15,13 +15,14 @@ from __future__ import annotations
 import glob
 import json
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 # Report order, matching ``evaluate.CONDITIONS``. Duplicated rather than imported
 # so that reading a results file never pulls in torch.
 CONDITIONS = (
     "manager",
+    "static",
     "random",
     "no_hrl",
     "manager_backtrack",
@@ -46,6 +47,9 @@ class Record:
     time: float = 0.0
     reason: str = ""
     tries: int | None = None
+    # Per-subgoal entries (see ``evaluate.make_step``); empty in results
+    # written before they were recorded.
+    steps: tuple = field(default=(), compare=False)
 
 
 @dataclass(frozen=True)
@@ -116,7 +120,10 @@ def load_run(path: str | Path) -> Run:
         path=path,
         metadata=payload["metadata"],
         cases=[Case(**c) for c in payload["cases"]],
-        records=[Record(**r) for r in payload["records"]],
+        records=[
+            Record(**{**r, "steps": tuple(r.get("steps", ()))})
+            for r in payload["records"]
+        ],
         summary=payload["summary"],
     )
 

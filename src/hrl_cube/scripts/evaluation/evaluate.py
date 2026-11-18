@@ -16,7 +16,7 @@ import json
 import random
 import subprocess
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -24,6 +24,7 @@ import torch
 from tqdm import tqdm
 
 from hrl_cube.agents import WorkerAgent
+from hrl_cube.environments import Cube2x2Batch, FifteenPuzzleBatch, PancakePuzzleBatch
 from hrl_cube.environments.environment import Environment
 from hrl_cube.heuristics.base import MaskedHeuristic
 from hrl_cube.heuristics.learned import LearnedHeuristic
@@ -39,6 +40,7 @@ WORKER_KINDS = ("net", "pdb", "split")
 # table and the saved summary keep one row order whatever flags a run was given.
 CONDITIONS = (
     "manager",
+    "static",
     "random",
     "no_hrl",
     "manager_backtrack",
@@ -63,6 +65,12 @@ class SolveRecord:
     solves separately. The searches end in host-synced results (move counts,
     expansion counts), so a queued-but-unfinished GPU step is not measured as
     finished work.
+
+    ``steps`` holds one entry per subgoal the attempt reached, in order (see
+    ``make_step``). The totals answer how well a schedule did; the interpretability
+    criteria ask what it looked like -- which order, how many moves per subgoal,
+    which move sequences -- and only the steps can say. A failed attempt keeps
+    the steps it completed; the subgoal it gave up on is named in ``reason``.
     """
 
     worker: str
@@ -74,6 +82,53 @@ class SolveRecord:
     time: float = 0.0  # seconds; 0.0 only in records written before timing
     reason: str = ""  # which subgoal the solve gave up on, when it did
     tries: int | None = None  # backtracking only
+    steps: list[dict] = field(default_factory=list)
+
+
+def make_step(
+    pieces: list[int],
+    moves: int,
+    expansions: int,
+    move_path: list[int] | None,
+    move_names: list[str],
+) -> dict:
+    """One reached subgoal: the pieces it added and how the worker got there.
+
+    The path is written in the puzzle's own move notation, space-separated, so
+    two subgoals solved by the same sequence compare equal as strings -- which
+    is what the macro statistics count -- and a results file can be read
+    without the environment that wrote it.
+    """
+    return {
+        "pieces": [int(p) for p in pieces],
+        "moves": int(moves),
+        "expansions": int(expansions),
+        "path": " ".join(move_names[a] for a in (move_path or [])),
+    }
+
+
+def solver_steps(res: dict, move_names: list[str]) -> list[dict]:
+    """Translate the steps ``Solver`` reports into ``make_step`` entries.
+
+    The pieces a step added are read off the change in its mask rather than its
+    ``piece_solved`` label, which a hybrid solve sets to a string for its final
+    one-shot step.
+    """
+    steps = []
+    placed: set[int] = set()
+    for s in res.get("steps", []):
+        now = {i for i, v in enumerate(s["mask_so_far"]) if v}
+        steps.append(
+            make_step(
+                sorted(now - placed),
+                s["num_moves"],
+                s["num_expansions"],
+                s["move_path"],
+                move_names,
+            )
+        )
+        placed = now
+    return steps
 
 # An exact heuristic makes search unnecessary. With ``f = g + w * h`` and
 # ``w > 1``, an optimal path's nodes get cheaper the deeper they are
@@ -246,58 +301,103 @@ def build_worker(
     return agent
 
 
-def evaluate_ordering(
+def evaluate_schedule(
     worker: WorkerAgent,
     initial_state: torch.Tensor,
-    ordering: list[int],
-    one_shot_rest: bool = False,
+    schedule: list[list[int]],
 ) -> dict:
-    """Evaluates a specific ordering of pieces."""
+    """Reach a fixed sequence of subgoals, each adding a group of pieces.
+
+    A group of one is the usual one-piece-per-subgoal step; a larger group is a
+    step that places several pieces at once, like the last layer of a human
+    cube method or the one-shot rest of a hybrid schedule.
+    """
+    env = worker.env
     current_state = initial_state.clone()
-    current_mask = torch.zeros(worker.env.mask_dim, device=initial_state.device)
+    current_mask = torch.zeros(env.mask_dim, device=initial_state.device)
     total_moves = 0
     total_expansions = 0
+    steps: list[dict] = []
 
     # Failures report the search they spent and the subgoal they stopped on, the
     # same way Solver.solve does -- a baseline whose failures cannot be located
     # is one that cannot be compared against the manager it is there to judge.
-    for step_idx, piece in enumerate(ordering):
-        current_mask[piece] = 1.0
-        result = worker.search(current_state, current_mask)
+    for step_idx, group in enumerate(schedule):
+        current_mask[group] = 1.0
+        result = worker.search(current_state, current_mask, track_path=True)
 
         if not result.solved:
+            what = f"piece {group[0]}" if len(group) == 1 else f"pieces {group}"
             return {
                 "success": False,
                 "total_moves": -1,
                 "total_expansions": total_expansions + result.num_expansions,
-                "reason": f"Worker failed to solve piece {piece} at step {step_idx + 1}",
+                "steps": steps,
+                "reason": f"Worker failed to solve {what} at step {step_idx + 1}",
             }
 
         total_moves += result.num_moves
         total_expansions += result.num_expansions
-        current_state = result.solved_state
-
-    if one_shot_rest and current_mask.sum().item() < worker.env.mask_dim:
-        current_mask = torch.ones(worker.env.mask_dim, device=initial_state.device)
-        result = worker.search(current_state, current_mask)
-
-        if not result.solved:
-            return {
-                "success": False,
-                "total_moves": -1,
-                "total_expansions": total_expansions + result.num_expansions,
-                "reason": "Worker failed to solve the remaining pieces.",
-            }
-
-        total_moves += result.num_moves
-        total_expansions += result.num_expansions
+        steps.append(
+            make_step(
+                group,
+                result.num_moves,
+                result.num_expansions,
+                result.move_path,
+                env.move_names,
+            )
+        )
         current_state = result.solved_state
 
     return {
         "success": True,
         "total_moves": total_moves,
         "total_expansions": total_expansions,
+        "steps": steps,
     }
+
+
+def evaluate_ordering(
+    worker: WorkerAgent,
+    initial_state: torch.Tensor,
+    ordering: list[int],
+    one_shot_rest: bool = False,
+) -> dict:
+    """Evaluates a specific ordering of pieces, one piece per subgoal.
+
+    With ``one_shot_rest`` every piece the ordering leaves out is placed in one
+    final subgoal.
+    """
+    schedule = [[piece] for piece in ordering]
+    rest = [p for p in range(worker.env.mask_dim) if p not in ordering]
+    if one_shot_rest and rest:
+        schedule.append(rest)
+    return evaluate_schedule(worker, initial_state, schedule)
+
+
+def human_schedule(env: Environment) -> list[list[int]]:
+    """The fixed, human-style subgoal sequence of the static baseline.
+
+    Domain knowledge on purpose: the baseline stands for how people solve the
+    puzzle, so it may know what the manager must not. Piece indices are the
+    environments' own: mask bit ``k`` follows piece ``k`` wherever it sits.
+
+    2x2x2     The four corners of the U layer one at a time, then the other
+              layer in a single subgoal -- the two phases of CLL. Pieces 0-3
+              are the U-layer corners.
+    15-puzzle Tiles 1 to 15 in order. The blank (piece 0) is always visible,
+              so it rides along with the last tile instead of costing a step.
+    Pancake   Largest to smallest. Position 0 is the top of the stack and
+              pancake ``k`` belongs at position ``k``, so the largest is 15.
+    """
+    n = env.mask_dim
+    if isinstance(env, Cube2x2Batch):
+        return [[0], [1], [2], [3], [4, 5, 6, 7]]
+    if isinstance(env, FifteenPuzzleBatch):
+        return [[tile] for tile in range(1, n - 1)] + [[n - 1, 0]]
+    if isinstance(env, PancakePuzzleBatch):
+        return [[pancake] for pancake in range(n - 1, -1, -1)]
+    raise ValueError(f"no human schedule for {type(env).__name__}")
 
 
 @dataclass
@@ -428,6 +528,7 @@ def evaluate_worker(
         res: dict,
         tries: int | None = None,
         solve_time: float = 0.0,
+        steps: list[dict] | None = None,
     ):
         success = bool(res.get("success"))
         records.append(
@@ -441,6 +542,7 @@ def evaluate_worker(
                 time=solve_time,
                 reason=str(res.get("reason", "")),
                 tries=tries,
+                steps=res["steps"] if steps is None else steps,
             )
         )
 
@@ -450,29 +552,45 @@ def evaluate_worker(
         # 1. Manager
         start = time.perf_counter()
         res = solver.solve(state)
-        record("manager", case_idx, res, solve_time=time.perf_counter() - start)
+        elapsed = time.perf_counter() - start
+        record(
+            "manager",
+            case_idx,
+            res,
+            solve_time=elapsed,
+            steps=solver_steps(res, env.move_names),
+        )
+
+        # 1a. The human-style schedule -- fixed, and the same for every puzzle
+        start = time.perf_counter()
+        res = evaluate_schedule(worker, state, human_schedule(env))
+        record("static", case_idx, res, solve_time=time.perf_counter() - start)
 
         # 1b. Manager with backtracking
         if backtrack:
             start = time.perf_counter()
             res = solver.solve_backtracking(state, max_tries=100)
+            elapsed = time.perf_counter() - start
             record(
                 "manager_backtrack",
                 case_idx,
                 res,
                 tries=int(res.get("tries", 0)),
-                solve_time=time.perf_counter() - start,
+                solve_time=elapsed,
+                steps=solver_steps(res, env.move_names),
             )
 
         # 1c. Manager, then one full shot for whatever is left
         if hybrid:
             start = time.perf_counter()
             res = solver.solve_hybrid(state, hrl_steps=env.mask_dim // 2)
+            elapsed = time.perf_counter() - start
             record(
                 "manager_hybrid",
                 case_idx,
                 res,
-                solve_time=time.perf_counter() - start,
+                solve_time=elapsed,
+                steps=solver_steps(res, env.move_names),
             )
 
         # 1d. The same shape of schedule, but fixed rather than chosen
@@ -494,9 +612,12 @@ def evaluate_worker(
         record("random", case_idx, res, solve_time=time.perf_counter() - start)
 
         # 3. No HRL at all
+        # Recorded as a single subgoal holding every piece, so the step-based
+        # criteria see the whole solve as the one stretch it is.
         full_mask = torch.ones(env.mask_dim, device=device)
         start = time.perf_counter()
-        res = worker.search(state, full_mask)
+        res = worker.search(state, full_mask, track_path=True)
+        elapsed = time.perf_counter() - start
         record(
             "no_hrl",
             case_idx,
@@ -505,7 +626,20 @@ def evaluate_worker(
                 "total_moves": res.num_moves,
                 "total_expansions": res.num_expansions,
             },
-            solve_time=time.perf_counter() - start,
+            solve_time=elapsed,
+            steps=(
+                [
+                    make_step(
+                        list(range(env.mask_dim)),
+                        res.num_moves,
+                        res.num_expansions,
+                        res.move_path,
+                        env.move_names,
+                    )
+                ]
+                if res.solved
+                else []
+            ),
         )
 
     return records
@@ -764,6 +898,12 @@ def run_evaluation(
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "git_commit": git_commit(),
             "env": type(env).__name__,
+            # What the per-step records need to be read without the
+            # environment: how many pieces a schedule covers, and the
+            # notation the step paths are written in.
+            "mask_dim": env.mask_dim,
+            "move_names": list(env.move_names),
+            "static_schedule": human_schedule(env),
             "device": str(device),
             "num_cubes": num_cubes,
             # Both are properties of the loaded set rather than of this run,

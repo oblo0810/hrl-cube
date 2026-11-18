@@ -293,7 +293,10 @@ class Solver:
                     "total_moves": -1,
                     "total_expansions": total_expansions + result.num_expansions,
                     "steps": steps,
-                    "reason": "Worker failed to solve the remaining pieces.",
+                    "reason": (
+                        "Worker failed to solve the remaining pieces "
+                        f"at step {hrl_steps + 1}"
+                    ),
                 }
 
             total_moves += result.num_moves
