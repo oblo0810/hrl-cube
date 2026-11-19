@@ -239,12 +239,24 @@ def build_worker(
     solver: Solver,
     pdb: PDB | None,
     max_expansions: int,
+    search_lambda: float = 1.0,
+    search_batch_size: int = 100,
 ) -> WorkerAgent:
     """Assemble the agent that performs every subgoal solve in a run.
 
     Takes an already-loaded ``pdb`` so that a multi-worker run shares one set of
     tables rather than rebuilding them per worker.
+
+    ``search_lambda`` and ``search_batch_size`` are DeepCubeA's BWAS parameters
+    lambda and N. DeepCubeA orders OPEN by ``lambda * g + h``; ``WorkerAgent``
+    orders it by ``g + w * h``. Dividing the latter by ``w`` gives the former
+    with ``lambda = 1 / w``, so the two produce the same search. Neither applies
+    to an exact database, which keeps its greedy descent.
     """
+    if not 0.0 < search_lambda <= 1.0:
+        raise ValueError(f"search_lambda must be in (0, 1], got {search_lambda}")
+    if search_batch_size < 1:
+        raise ValueError(f"search_batch_size must be >= 1, got {search_batch_size}")
     if kind not in WORKER_KINDS:
         raise ValueError(f"worker must be one of {WORKER_KINDS}, got {kind!r}")
 
@@ -288,15 +300,17 @@ def build_worker(
         env=env,
         heuristic=heuristic,
         max_expansions=max_expansions,
-        weight=GREEDY_WEIGHT if greedy else 1.0,
+        weight=GREEDY_WEIGHT if greedy else 1.0 / search_lambda,
         # One node per iteration. The search loop expands ``batch_size`` nodes
         # per iteration and counts every one, so batching a descent that only
         # ever needs its best child pays that factor in both expansions and
         # heuristic evaluations for nothing.
-        batch_size=1 if greedy else 100,
+        batch_size=1 if greedy else search_batch_size,
     )
     agent.description = (
-        f"{description}; greedy descent, exact heuristic" if greedy else description
+        f"{description}; greedy descent, exact heuristic"
+        if greedy
+        else f"{description}; BWAS lambda={search_lambda:g} N={search_batch_size}"
     )
     return agent
 
@@ -806,6 +820,8 @@ def run_evaluation(
     pdb_store_path: str | None = None,
     pdb_max_mask_size: int = 4,
     max_expansions: int = 10_000,
+    search_lambda: float = 1.0,
+    search_batch_size: int = 100,
     seed: int | None = None,
     test_set: str | None = None,
     run_all: bool = False,
@@ -879,7 +895,9 @@ def run_evaluation(
         # Every solve in a run -- the manager's, the baselines', and the direct
         # one -- goes through this single agent, so the comparison between rows
         # is not confounded by which worker each happened to use.
-        solver.worker = build_worker(kind, solver, pdb, max_expansions)
+        solver.worker = build_worker(
+            kind, solver, pdb, max_expansions, search_lambda, search_batch_size
+        )
         descriptions[kind] = solver.worker.description
         print(f"\nWorker [{kind}]: {solver.worker.description}")
 
@@ -913,6 +931,10 @@ def run_evaluation(
             "seed": seed,
             "test_set": test_set,
             "max_expansions": max_expansions,
+            # BWAS parameters in DeepCubeA's notation. An exact database ignores
+            # both (greedy descent, see build_worker); its description says so.
+            "search_lambda": search_lambda,
+            "search_batch_size": search_batch_size,
             "worker_kinds": worker_kinds,
             "worker_descriptions": descriptions,
             "conditions": {
@@ -1029,6 +1051,23 @@ if __name__ == "__main__":
         help="Search budget per subgoal before a solve counts as failed.",
     )
     parser.add_argument(
+        "--lambda",
+        dest="search_lambda",
+        type=float,
+        default=1.0,
+        help="BWAS path-cost weight lambda in (0, 1], DeepCubeA's notation: OPEN "
+        "is ordered by lambda * g + h. 1 is plain A*; DeepCubeA used 0.6 (Rubik's "
+        "cube) and 0.8 (15-puzzle). Not applied to an exact pattern database.",
+    )
+    parser.add_argument(
+        "--search-batch-size",
+        type=int,
+        default=100,
+        help="BWAS batch size N: nodes expanded per search iteration. DeepCubeA "
+        "used 10,000 (Rubik's cube) and 20,000 (15-puzzle). Not applied to an "
+        "exact pattern database.",
+    )
+    parser.add_argument(
         "--save-file",
         type=str,
         default=None,
@@ -1068,6 +1107,8 @@ if __name__ == "__main__":
         pdb_store_path=args.pdb_store,
         pdb_max_mask_size=args.pdb_max_mask_size,
         max_expansions=args.max_expansions,
+        search_lambda=args.search_lambda,
+        search_batch_size=args.search_batch_size,
         seed=args.seed,
         test_set=args.test_set,
         run_all=args.all,

@@ -1,0 +1,6 @@
+Device: cuda
+
+Loaded 28 frozen test cases from test_sets/cube2x2_TEST
+
+
+Worker [net]: learned network; BWAS lambda=1 N=100

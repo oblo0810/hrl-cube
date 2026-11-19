@@ -1,0 +1,49 @@
+Device: cuda
+
+Loaded 28 frozen test cases from test_sets/cube2x2_TEST
+
+
+Worker [net]: learned network; BWAS lambda=0.6 N=100
+
+============================================================
+  EVALUATION RESULTS
+  worker=net  env=Cube2x2Batch  cubes=28  test_set=test_sets/cube2x2_TEST
+============================================================
+
+[MANAGER]
+  Solve Rate: 64.3% (18/28)
+  Avg Moves: 7.1
+  Avg A* Expansions: 253.4
+
+[STATIC]
+  Solve Rate: 64.3% (18/28)
+  Avg Moves: 10.9
+  Avg A* Expansions: 589.7
+
+[RANDOM]
+  Solve Rate: 46.4% (13/28)
+  Avg Moves: 7.5
+  Avg A* Expansions: 303.8
+
+[NO_HRL]
+  Solve Rate: 100.0% (28/28)
+  Avg Moves: 5.4
+  Avg A* Expansions: 358.1
+
+[MANAGER_BACKTRACK]
+  Solve Rate: 96.4% (27/28)
+  Avg Moves: 12.4
+  Avg A* Expansions: 7824.8
+  Avg Backtrack Tries: 17.3
+
+[MANAGER_HYBRID]
+  Solve Rate: 85.7% (24/28)
+  Avg Moves: 10.8
+  Avg A* Expansions: 505.8
+
+[STATIC_HYBRID]
+  Solve Rate: 64.3% (18/28)
+  Avg Moves: 10.9
+  Avg A* Expansions: 589.7
+
+Wrote 196 records to results/lambda_sweep/Cube2x2Batch_net_2026-11-18_16-53-44.json
