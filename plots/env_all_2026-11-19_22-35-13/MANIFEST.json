@@ -1,0 +1,117 @@
+{
+  "source": {
+    "path": "results/env_all_2026-11-19_22-35-13.json",
+    "sha256": "d3e286145d4c367fb2e809bbf0399ea373641afdbe72df54a5a4cbc8e76def05",
+    "bytes": 32934223
+  },
+  "run": {
+    "env": "Cube2x2Batch",
+    "seed": null,
+    "num_cubes": 1400,
+    "scramble_length": null,
+    "workers": [
+      "net",
+      "pdb",
+      "split"
+    ],
+    "conditions": [
+      "manager",
+      "static",
+      "random",
+      "no_hrl",
+      "manager_backtrack",
+      "manager_hybrid",
+      "static_hybrid"
+    ],
+    "evaluated_utc": "2026-11-20T03:53:55.755192+00:00",
+    "evaluation_git_commit": "089f7591c7da15672d1424850c5a08a9c6313047"
+  },
+  "figures": {
+    "cube2_solve_rate_scramble_length": {
+      "files": [
+        "cube2_solve_rate_scramble_length.pdf",
+        "cube2_solve_rate_scramble_length.svg"
+      ],
+      "module": "hrl_cube.scripts.evaluation.plots.success_rate_by_length",
+      "generated_utc": "2026-11-21T13:11:26.443880+00:00",
+      "plotting_git_commit": "089f7591c7da15672d1424850c5a08a9c6313047",
+      "options": {
+        "pieces": [
+          [
+            "net",
+            "manager"
+          ],
+          [
+            "net",
+            "manager_backtrack"
+          ]
+        ],
+        "hide_n": true
+      }
+    },
+    "cube2_expansions_scramble_length": {
+      "files": [
+        "cube2_expansions_scramble_length.pdf",
+        "cube2_expansions_scramble_length.svg"
+      ],
+      "module": "hrl_cube.scripts.evaluation.plots.expansions_by_length",
+      "generated_utc": "2026-11-21T15:20:03.357914+00:00",
+      "plotting_git_commit": "089f7591c7da15672d1424850c5a08a9c6313047",
+      "options": {
+        "pieces": [
+          [
+            "net",
+            "random"
+          ],
+          [
+            "net",
+            "manager"
+          ],
+          [
+            "net",
+            "manager_backtrack"
+          ]
+        ],
+        "reference": [
+          "net",
+          "no_hrl"
+        ],
+        "reference_label": null,
+        "hide_n": false,
+        "shared_cases": true
+      }
+    },
+    "cube2_moves_scramble_length": {
+      "files": [
+        "cube2_moves_scramble_length.pdf",
+        "cube2_moves_scramble_length.svg"
+      ],
+      "module": "hrl_cube.scripts.evaluation.plots.moves_by_length",
+      "generated_utc": "2026-11-21T15:20:04.427742+00:00",
+      "plotting_git_commit": "089f7591c7da15672d1424850c5a08a9c6313047",
+      "options": {
+        "pieces": [
+          [
+            "net",
+            "random"
+          ],
+          [
+            "net",
+            "manager"
+          ],
+          [
+            "net",
+            "manager_backtrack"
+          ]
+        ],
+        "reference": [
+          "pdb",
+          "no_hrl"
+        ],
+        "reference_label": "Optimal",
+        "hide_n": false,
+        "shared_cases": true
+      }
+    }
+  }
+}

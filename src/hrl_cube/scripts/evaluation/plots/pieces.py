@@ -50,17 +50,88 @@ def pairs_from(workers: list[str], conditions: list[str]) -> list[Piece]:
 
 
 def legend_labels(pieces: list[Piece]) -> list[str]:
-    """One legend entry per piece: the worker, plus the condition when it varies.
+    """One legend entry per piece, naming only what separates the pieces.
 
-    A condition that is the same for every piece belongs in the Typst caption;
-    repeating it on every entry would bury the one thing that separates the
-    bars, which is the worker.
+    Whatever is the same for every piece -- the worker, the condition -- belongs
+    in the Typst caption; repeating it on every entry would bury the one thing
+    that separates the bars.
     """
+    workers = {w for w, _ in pieces}
     conditions = {c for _, c in pieces}
+    if len(conditions) == 1:
+        return [style.worker_label(worker) for worker, _ in pieces]
+    if len(workers) == 1:
+        return [style.condition_label(condition) for _, condition in pieces]
     return [
-        style.worker_label(worker)
-        if len(conditions) == 1
-        else f"{style.worker_label(worker)} "
-             f"({style.condition_label(condition, short=True)})"
+        f"{style.worker_label(worker)} "
+        f"({style.condition_label(condition, short=True)})"
         for worker, condition in pieces
     ]
+
+
+def piece_colors(pieces: list[Piece]) -> list[str]:
+    """One bar colour per piece, taken from whichever side tells the pieces apart.
+
+    Workers keep their thesis-wide colour when they are what varies; a single
+    worker under several conditions is coloured by condition instead, since
+    one worker colour would paint every series alike. When both vary, the
+    workers keep their colours if no two pieces share a worker, and the
+    conditions carry the colour otherwise.
+    """
+    workers = [w for w, _ in pieces]
+    conditions = [c for _, c in pieces]
+    if len(set(workers)) == 1 and len(set(conditions)) > 1:
+        return [style.condition_color(c) for c in conditions]
+    if len(set(workers)) == len(workers):
+        return [style.worker_color(w) for w in workers]
+    return [style.condition_color(c) for c in conditions]
+
+
+def parse_reference(value: str, pieces: list[Piece]) -> Piece | None:
+    """Argparse value for ``--reference`` into the reference piece, or None.
+
+    ``worker:condition`` names it outright; a bare condition takes the worker
+    of the pieces, which must then be a single one -- a reference drawn for
+    one of several workers would be read as the reference for all of them.
+    ``none`` drops the line.
+    """
+    if value.strip().lower() == "none":
+        return None
+    if ":" in value:
+        worker, condition = (part.strip() for part in value.split(":", 1))
+        return worker, condition
+    workers = {w for w, _ in pieces}
+    if len(workers) != 1:
+        raise ValueError(
+            f"reference {value!r} names no worker and the pieces have several "
+            f"({sorted(workers)}); pass it as worker:condition"
+        )
+    return workers.pop(), value.strip()
+
+
+def reference_label(reference: Piece, pieces: list[Piece]) -> str:
+    """Default legend entry for a reference line: what produced it.
+
+    The worker is named only when it is not the one every piece shares --
+    the same rule the piece labels follow.
+    """
+    worker, condition = reference
+    if {w for w, _ in pieces} == {worker}:
+        return style.condition_label(condition)
+    return f"{style.condition_label(condition)} ({style.worker_label(worker)})"
+
+
+def draw_reference(ax, positions: list[int], heights: list[float], label: str):
+    """One flat stroke across each length's bar group, at the reference value.
+
+    A stroke per group rather than a line through the groups: the lengths are
+    categories with bars between them, and a line joining them would invent
+    values between scramble lengths that do not exist. Drawn in ink, not a
+    condition colour, so it reads as a yardstick rather than a further series.
+    """
+    xs, ys = [], []
+    for position, height in zip(positions, heights):
+        # NaN breaks the line between groups, so it stays one legend entry.
+        xs += [position - 0.45, position + 0.45, float("nan")]
+        ys += [height, height, float("nan")]
+    ax.plot(xs, ys, color=style.INK, linewidth=1.4, zorder=3, label=label)

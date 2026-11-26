@@ -24,6 +24,13 @@ is that shared count -- the same for every bar at the length, by
 construction. ``--all-cases`` turns the restriction off and compares each
 piece on its own solved puzzles again.
 
+A stroke across each group marks a reference: by default the pattern database
+searching the full puzzle without the hierarchy, which on the 2x2x2 is exact
+and so gives the optimal move count (``--reference-label Optimal`` names it
+so). It is averaged over the same puzzles as the bars, so a bar's height above
+the stroke is the detour the hierarchy costs. The reference joins the shared
+restriction like a piece; ``--reference none`` drops it.
+
 Run it::
 
     uv run python -m hrl_cube.scripts.evaluation.plots.moves_by_length \\\\
@@ -31,7 +38,9 @@ Run it::
         --worker net,pdb --condition manager
 
 Equal-length ``--worker`` and ``--condition`` lists zip into pieces; a single
-value on either side applies to every entry of the other.
+value on either side applies to every entry of the other. ``--reference``
+takes ``worker:condition``, a bare condition for the pieces' one worker, or
+``none``.
 
 The figure lands in ``plots/<results file stem>/`` beside a manifest naming the
 data it was drawn from.
@@ -40,11 +49,20 @@ data it was drawn from.
 from __future__ import annotations
 
 import argparse
+import math
 
 import matplotlib.pyplot as plt
 
 from hrl_cube.scripts.evaluation.plots import load, output, style
-from hrl_cube.scripts.evaluation.plots.pieces import legend_labels, pairs_from, split_list
+from hrl_cube.scripts.evaluation.plots.pieces import (
+    draw_reference,
+    legend_labels,
+    pairs_from,
+    parse_reference,
+    piece_colors,
+    reference_label,
+    split_list,
+)
 
 MODULE = "hrl_cube.scripts.evaluation.plots.moves_by_length"
 
@@ -52,6 +70,8 @@ MODULE = "hrl_cube.scripts.evaluation.plots.moves_by_length"
 def plot_moves_by_length(
     run: load.Run,
     pieces: list[tuple[str, str]],
+    reference: tuple[str, str] | None = None,
+    reference_name: str | None = None,
     show_n: bool = True,
     shared_cases: bool = True,
 ):
@@ -61,6 +81,10 @@ def plot_moves_by_length(
         run: The run to draw.
         pieces: One bar series per (worker, condition) pair, in the order
             given. The bars of one length stand side by side in that order.
+        reference: The (worker, condition) pair drawn as a stroke across each
+            group, or None for no stroke.
+        reference_name: Legend entry for the stroke; defaults to naming the
+            pair.
         show_n: Note the solved count under each tick. With one piece it is
             that piece's own count; with several it is the number of puzzles
             every piece solved at that length -- the count the means were
@@ -82,8 +106,12 @@ def plot_moves_by_length(
     # lengths that went well.
     lengths = sorted(set(load.scramble_lengths(run).values()))
 
+    # The reference is binned and restricted like any piece; it is only drawn
+    # differently.
+    series = pieces + ([reference] if reference else [])
+
     binnings = []
-    for worker, condition in pieces:
+    for worker, condition in series:
         rows = load.select(run, worker=worker, condition=condition)
         if not rows:
             raise ValueError(
@@ -96,15 +124,15 @@ def plot_moves_by_length(
     # length's cases by the binning below. Solving is not length-dependent for
     # a single piece, so with one piece this stays None and changes nothing.
     shared = None
-    if shared_cases and len(pieces) > 1:
+    if shared_cases and len(series) > 1:
         solved_sets = [
             {r.case for r in load.select(run, worker=w, condition=c, success=True)}
-            for w, c in pieces
+            for w, c in series
         ]
         shared = set.intersection(*solved_sets)
         if not shared:
             raise ValueError(
-                f"no puzzle was solved by all of {pieces}; there is nothing "
+                f"no puzzle was solved by all of {series}; there is nothing "
                 "left to compare on"
             )
 
@@ -115,8 +143,8 @@ def plot_moves_by_length(
     width = 0.8 / len(pieces)
     offsets = [(i - (len(pieces) - 1) / 2) * width for i in range(len(pieces))]
 
-    for bins, offset, (worker, _condition), label in zip(
-        binnings, offsets, pieces, legend_labels(pieces)
+    for bins, offset, color, label in zip(
+        binnings, offsets, piece_colors(pieces), legend_labels(pieces)
     ):
         for position, length in enumerate(lengths):
             solved = [
@@ -133,8 +161,25 @@ def plot_moves_by_length(
                 mean_moves,
                 width=width,
                 label=label if position == 0 else None,
-                color=style.worker_color(worker),
+                color=color,
+                edgecolor="white",
+                linewidth=0.8,
             )
+
+    if reference:
+        positions, heights = [], []
+        for position, length in enumerate(lengths):
+            solved = [
+                r
+                for r in binnings[-1][length]
+                if r.success and (shared is None or r.case in shared)
+            ]
+            if solved:
+                positions.append(position)
+                heights.append(sum(r.moves for r in solved) / len(solved))
+        draw_reference(
+            ax, positions, heights, reference_name or reference_label(reference, pieces)
+        )
 
     # The count under a tick is the same for every bar at that length: with
     # several pieces it is the shared solved count the means were taken over,
@@ -149,25 +194,30 @@ def plot_moves_by_length(
                 if r.success and (shared is None or r.case in shared)
             )
             if n_solved:
-                label += f"\n(n = {n_solved})"
+                label += f"\n{n_solved}"
         labels.append(label)
 
     ax.set_xticks(range(len(lengths)))
     ax.set_xticklabels(labels)
-    ax.set_xlabel("Scramble-Länge")
+    ax.set_xlabel(
+        "Scramble-Länge (darunter: Anzahl gelöster Rätsel n)"
+        if any("\n" in label for label in labels)
+        else "Scramble-Länge"
+    )
     ax.set_ylabel("Mittlere Zugzahl je gelöstem Rätsel")
     ax.grid(axis="x", visible=False)
     # 11pt labels with the German decimal separator, matching the prose the
     # figure will sit in.
     style.decimal_comma(ax, axis="y", places=0)
 
-    if len(pieces) > 1:
+    entries = len(pieces) + (1 if reference else 0)
+    if entries > 1:
         # Legend above the axes: inside it would sit on top of the tallest
         # bar, which is exactly the hard lengths this figure is about.
         ax.legend(
             loc="lower left",
             bbox_to_anchor=(0.0, 1.01),
-            ncols=min(len(pieces), 3),
+            ncols=entries if entries <= 3 else math.ceil(entries / 2),
             borderaxespad=0.0,
         )
 
@@ -208,6 +258,19 @@ def main() -> None:
         "lists zip into pieces, a single value applies to every worker.",
     )
     parser.add_argument(
+        "--reference",
+        default="pdb:no_hrl",
+        help="Series drawn as a stroke across each length: worker:condition, "
+        "a bare condition for the pieces' single worker, or none. Defaults to "
+        "the pattern database without the hierarchy, the optimal move count "
+        "where its table is exact.",
+    )
+    parser.add_argument(
+        "--reference-label",
+        default=None,
+        help="Legend entry for the reference stroke, e.g. Optimal.",
+    )
+    parser.add_argument(
         "--hide-n",
         action="store_true",
         help="Drop the per-length solved counts under the ticks.",
@@ -222,6 +285,7 @@ def main() -> None:
     args = parser.parse_args()
 
     pieces = pairs_from(args.worker, args.condition)
+    reference = parse_reference(args.reference, pieces)
 
     run = load.latest_run(args.run)
     print(f"Drawing {run}")
@@ -230,6 +294,8 @@ def main() -> None:
     fig = plot_moves_by_length(
         run,
         pieces,
+        reference=reference,
+        reference_name=args.reference_label,
         show_n=not args.hide_n,
         shared_cases=not args.all_cases,
     )
@@ -243,6 +309,8 @@ def main() -> None:
         # one drawn from another set of pairs.
         options={
             "pieces": [[worker, condition] for worker, condition in pieces],
+            "reference": list(reference) if reference else None,
+            "reference_label": args.reference_label,
             "hide_n": args.hide_n,
             "shared_cases": not args.all_cases,
         },

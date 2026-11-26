@@ -27,11 +27,17 @@ data it was drawn from.
 from __future__ import annotations
 
 import argparse
+import math
 
 import matplotlib.pyplot as plt
 
 from hrl_cube.scripts.evaluation.plots import load, output, style
-from hrl_cube.scripts.evaluation.plots.pieces import legend_labels, pairs_from, split_list
+from hrl_cube.scripts.evaluation.plots.pieces import (
+    legend_labels,
+    pairs_from,
+    piece_colors,
+    split_list,
+)
 
 MODULE = "hrl_cube.scripts.evaluation.plots.success_rate_by_length"
 
@@ -84,8 +90,8 @@ def plot_success_rate_by_length(
     width = 0.8 / len(pieces)
     offsets = [(i - (len(pieces) - 1) / 2) * width for i in range(len(pieces))]
 
-    for bins, offset, (worker, _condition), label in zip(
-        binnings, offsets, pieces, legend_labels(pieces)
+    for bins, offset, color, label in zip(
+        binnings, offsets, piece_colors(pieces), legend_labels(pieces)
     ):
         centers, heights, lows, highs = [], [], [], []
         for position, length in enumerate(lengths):
@@ -109,7 +115,9 @@ def plot_success_rate_by_length(
             heights,
             width=width,
             label=label,
-            color=style.worker_color(worker),
+            color=color,
+            edgecolor="white",
+            linewidth=0.8,
             yerr=[lows, highs],
             # Asymmetric near 0 and 1, which is exactly where these bars live.
             error_kw={
@@ -143,7 +151,7 @@ def plot_success_rate_by_length(
         ax.legend(
             loc="lower left",
             bbox_to_anchor=(0.0, 1.01),
-            ncols=min(len(pieces), 3),
+            ncols=len(pieces) if len(pieces) <= 3 else math.ceil(len(pieces) / 2),
             borderaxespad=0.0,
         )
 

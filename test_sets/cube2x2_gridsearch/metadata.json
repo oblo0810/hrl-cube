@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-11-19T07:53:38.999232+00:00",
+  "git_commit": "089f7591c7da15672d1424850c5a08a9c6313047",
+  "env": "Cube2x2Batch",
+  "per_length": 5,
+  "lengths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "seed": 1000,
+  "seed_note": "length L uses seed + L",
+  "num_cases": 70,
+  "scramble_exact": true
+}

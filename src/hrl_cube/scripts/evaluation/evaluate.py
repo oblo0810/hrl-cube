@@ -521,8 +521,13 @@ def evaluate_worker(
     hybrid: bool,
     static: bool,
     label: str,
+    baselines: bool = True,
 ) -> list[SolveRecord]:
     """Run every selected evaluation for whichever worker ``solver`` is holding.
+
+    ``baselines=False`` skips the static, random and direct solves: they do
+    not depend on the manager, so a second manager on the same test set can
+    reuse them from the first run instead of paying for them again.
 
     Returns one record per (condition, puzzle), failures included. Aggregating
     here instead would throw away the two things the records are for: the
@@ -576,9 +581,10 @@ def evaluate_worker(
         )
 
         # 1a. The human-style schedule -- fixed, and the same for every puzzle
-        start = time.perf_counter()
-        res = evaluate_schedule(worker, state, human_schedule(env))
-        record("static", case_idx, res, solve_time=time.perf_counter() - start)
+        if baselines:
+            start = time.perf_counter()
+            res = evaluate_schedule(worker, state, human_schedule(env))
+            record("static", case_idx, res, solve_time=time.perf_counter() - start)
 
         # 1b. Manager with backtracking
         if backtrack:
@@ -619,6 +625,9 @@ def evaluate_worker(
                 res,
                 solve_time=time.perf_counter() - start,
             )
+
+        if not baselines:
+            continue
 
         # 2. A random ordering -- the same one for every worker
         start = time.perf_counter()
@@ -825,6 +834,7 @@ def run_evaluation(
     seed: int | None = None,
     test_set: str | None = None,
     run_all: bool = False,
+    manager_only: bool = False,
     save_file: str | None = None,
 ):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -837,7 +847,8 @@ def run_evaluation(
             save_file,
             # --all ignores --worker, so naming the file after it would label a
             # three-worker run after whichever default was never used.
-            f"{env_name or 'env'}_{'all' if run_all else worker_kind}",
+            f"{env_name or 'env'}_{'all' if run_all else worker_kind}"
+            + ("_manager" if manager_only else ""),
         )
         if save_file
         else None
@@ -849,6 +860,8 @@ def run_evaluation(
         backtrack = hybrid = static = True
     else:
         worker_kinds = [worker_kind]
+    if manager_only:
+        backtrack = hybrid = static = False
 
     solver = Solver(worker_path, manager_path, device, env_name=env_name)
     env = solver.env
@@ -902,7 +915,13 @@ def run_evaluation(
         print(f"\nWorker [{kind}]: {solver.worker.description}")
 
         worker_records = evaluate_worker(
-            solver, cases, backtrack, hybrid, static, kind
+            solver,
+            cases,
+            backtrack,
+            hybrid,
+            static,
+            kind,
+            baselines=not manager_only,
         )
         records.extend(worker_records)
         by_worker[kind] = summarize(worker_records, num_cubes)
@@ -941,6 +960,9 @@ def run_evaluation(
                 "backtrack": backtrack,
                 "hybrid": hybrid,
                 "static": static,
+                # False for a --manager-only run: static, random and no_hrl
+                # were left out and live in the run made with the first manager.
+                "baselines": not manager_only,
             },
             "worker_model": worker_path,
             "manager_model": manager_path,
@@ -989,6 +1011,12 @@ if __name__ == "__main__":
         help="Run every evaluation this harness offers for the environment: all "
         "three workers against the same puzzles, with backtracking, hybrid and "
         "static schedules enabled. Overrides --worker and the three flags below.",
+    )
+    parser.add_argument(
+        "--manager-only",
+        action="store_true",
+        help="Evaluate only the plain manager condition: no backtracking, hybrid, "
+        "static, random or direct solves. With --all, still on all three workers.",
     )
     parser.add_argument(
         "--backtrack",
@@ -1112,5 +1140,6 @@ if __name__ == "__main__":
         seed=args.seed,
         test_set=args.test_set,
         run_all=args.all,
+        manager_only=args.manager_only,
         save_file=args.save_file,
     )

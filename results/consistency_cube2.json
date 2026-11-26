@@ -1,0 +1,6340 @@
+[
+  {
+    "case": 1000,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      1,
+      5,
+      4,
+      7,
+      2,
+      6,
+      0,
+      3
+    ],
+    "total_moves": 21,
+    "reason": ""
+  },
+  {
+    "case": 1001,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      2,
+      6,
+      0,
+      7,
+      3,
+      4
+    ],
+    "total_moves": 9,
+    "reason": ""
+  },
+  {
+    "case": 1002,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      2,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1003,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      1,
+      5,
+      4,
+      6,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1004,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1005,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      1,
+      2,
+      4,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1006,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      4,
+      7,
+      5,
+      1,
+      6,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 33,
+    "reason": ""
+  },
+  {
+    "case": 1007,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      1,
+      5,
+      4,
+      6,
+      7,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1008,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      4,
+      7,
+      0,
+      1,
+      5,
+      2,
+      6,
+      3
+    ],
+    "total_moves": 7,
+    "reason": ""
+  },
+  {
+    "case": 1009,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      6,
+      7,
+      4,
+      5,
+      1,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 17,
+    "reason": ""
+  },
+  {
+    "case": 1010,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1011,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1012,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      4,
+      7,
+      0,
+      5,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 1 at step 7"
+  },
+  {
+    "case": 1013,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      3,
+      7,
+      2,
+      0
+    ],
+    "total_moves": 25,
+    "reason": ""
+  },
+  {
+    "case": 1014,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      2,
+      5,
+      4,
+      6,
+      1,
+      7,
+      0,
+      3
+    ],
+    "total_moves": 17,
+    "reason": ""
+  },
+  {
+    "case": 1015,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      7,
+      6,
+      1,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 25,
+    "reason": ""
+  },
+  {
+    "case": 1016,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      6,
+      7,
+      5,
+      1,
+      4,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1017,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      1,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1018,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      0,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1019,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1020,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      2,
+      5,
+      1,
+      4,
+      6,
+      0,
+      7,
+      3
+    ],
+    "total_moves": 17,
+    "reason": ""
+  },
+  {
+    "case": 1021,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      0,
+      7,
+      2,
+      3
+    ],
+    "total_moves": 19,
+    "reason": ""
+  },
+  {
+    "case": 1022,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1023,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      1,
+      6,
+      7,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1024,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      1,
+      4,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1025,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      2,
+      0,
+      4,
+      7,
+      6,
+      1,
+      3,
+      5
+    ],
+    "total_moves": 3,
+    "reason": ""
+  },
+  {
+    "case": 1026,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      7,
+      6,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 11,
+    "reason": ""
+  },
+  {
+    "case": 1027,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      7,
+      6,
+      3,
+      1,
+      2,
+      0
+    ],
+    "total_moves": 13,
+    "reason": ""
+  },
+  {
+    "case": 1028,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      1,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1029,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      2,
+      6,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1030,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      7,
+      5,
+      1,
+      4
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1031,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      2,
+      1,
+      4,
+      0,
+      7,
+      3
+    ],
+    "total_moves": 15,
+    "reason": ""
+  },
+  {
+    "case": 1032,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      0,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1033,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 35,
+    "reason": ""
+  },
+  {
+    "case": 1034,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      1,
+      5,
+      4,
+      6,
+      2,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1035,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1036,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      1,
+      4,
+      2,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1037,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      1,
+      5,
+      4,
+      7,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1038,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      0,
+      1,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1039,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      2,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 15,
+    "reason": ""
+  },
+  {
+    "case": 1040,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      1,
+      5,
+      4,
+      7,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1041,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      7,
+      0,
+      2,
+      6,
+      3
+    ],
+    "total_moves": 5,
+    "reason": ""
+  },
+  {
+    "case": 1042,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 31,
+    "reason": ""
+  },
+  {
+    "case": 1043,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1044,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      0,
+      6
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1045,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 33,
+    "reason": ""
+  },
+  {
+    "case": 1046,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      5,
+      1,
+      4,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1047,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      4,
+      0,
+      5,
+      1,
+      6,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1048,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 19,
+    "reason": ""
+  },
+  {
+    "case": 1049,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      5,
+      4,
+      1,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1050,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      1,
+      4,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1051,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1052,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1053,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      3,
+      7,
+      0,
+      2
+    ],
+    "total_moves": 41,
+    "reason": ""
+  },
+  {
+    "case": 1054,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      7,
+      6,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1055,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      7,
+      1,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 25,
+    "reason": ""
+  },
+  {
+    "case": 1056,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      1,
+      4,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1057,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1058,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1059,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 33,
+    "reason": ""
+  },
+  {
+    "case": 1060,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      1,
+      7,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1061,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      2,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 21,
+    "reason": ""
+  },
+  {
+    "case": 1062,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      4,
+      0,
+      7,
+      5,
+      1,
+      3,
+      2,
+      6
+    ],
+    "total_moves": 17,
+    "reason": ""
+  },
+  {
+    "case": 1063,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1064,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      2,
+      6,
+      1,
+      7,
+      5,
+      4,
+      0,
+      3
+    ],
+    "total_moves": 15,
+    "reason": ""
+  },
+  {
+    "case": 1065,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 31,
+    "reason": ""
+  },
+  {
+    "case": 1066,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1067,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1068,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      1,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1069,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      2,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1070,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      1,
+      2,
+      7,
+      0,
+      3,
+      4
+    ],
+    "total_moves": 7,
+    "reason": ""
+  },
+  {
+    "case": 1071,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      4,
+      7,
+      5,
+      6,
+      1,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 37,
+    "reason": ""
+  },
+  {
+    "case": 1072,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      6,
+      2,
+      7,
+      4,
+      0,
+      5,
+      1,
+      3
+    ],
+    "total_moves": 25,
+    "reason": ""
+  },
+  {
+    "case": 1073,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      2,
+      6,
+      5,
+      4,
+      1,
+      7,
+      0,
+      3
+    ],
+    "total_moves": 21,
+    "reason": ""
+  },
+  {
+    "case": 1074,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1075,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      2,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1076,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1077,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      4,
+      0,
+      5,
+      1,
+      2,
+      7,
+      6,
+      3
+    ],
+    "total_moves": 7,
+    "reason": ""
+  },
+  {
+    "case": 1078,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1079,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      4,
+      7,
+      5,
+      1,
+      6,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 13,
+    "reason": ""
+  },
+  {
+    "case": 1080,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      1,
+      2,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1081,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      2,
+      0,
+      4,
+      1,
+      5,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 6 at step 7"
+  },
+  {
+    "case": 1082,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      1,
+      2,
+      0,
+      5,
+      6,
+      7,
+      3,
+      4
+    ],
+    "total_moves": 11,
+    "reason": ""
+  },
+  {
+    "case": 1083,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1084,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1085,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1086,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      4,
+      0,
+      7,
+      5,
+      1,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1087,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      7,
+      3,
+      2,
+      0,
+      1
+    ],
+    "total_moves": 11,
+    "reason": ""
+  },
+  {
+    "case": 1088,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      6,
+      2,
+      7,
+      3,
+      1,
+      4,
+      0,
+      5
+    ],
+    "total_moves": 19,
+    "reason": ""
+  },
+  {
+    "case": 1089,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      2,
+      0,
+      7,
+      6,
+      3,
+      4
+    ],
+    "total_moves": 5,
+    "reason": ""
+  },
+  {
+    "case": 1090,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      2,
+      1,
+      5,
+      4,
+      7,
+      6
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1091,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1092,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 37,
+    "reason": ""
+  },
+  {
+    "case": 1093,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1094,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      0,
+      1,
+      6,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1095,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 23,
+    "reason": ""
+  },
+  {
+    "case": 1096,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      2,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1097,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      7,
+      1,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 29,
+    "reason": ""
+  },
+  {
+    "case": 1098,
+    "scramble_length": 11,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1099,
+    "scramble_length": 11,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      7,
+      1,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 13,
+    "reason": ""
+  },
+  {
+    "case": 1100,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      3,
+      7,
+      0,
+      2
+    ],
+    "total_moves": 38,
+    "reason": ""
+  },
+  {
+    "case": 1101,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      7,
+      5,
+      1,
+      4
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1102,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      7,
+      1,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 12,
+    "reason": ""
+  },
+  {
+    "case": 1103,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      5,
+      4,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1104,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      4,
+      7,
+      0,
+      5,
+      1,
+      6
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1105,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      2,
+      4,
+      1,
+      7,
+      0,
+      3
+    ],
+    "total_moves": 6,
+    "reason": ""
+  },
+  {
+    "case": 1106,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      3,
+      7,
+      2,
+      0
+    ],
+    "total_moves": 22,
+    "reason": ""
+  },
+  {
+    "case": 1107,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      0,
+      7,
+      2,
+      6,
+      3
+    ],
+    "total_moves": 6,
+    "reason": ""
+  },
+  {
+    "case": 1108,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1109,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      6,
+      7,
+      1,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1110,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      2,
+      1,
+      6,
+      5,
+      7,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 4 at step 7"
+  },
+  {
+    "case": 1111,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1112,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      6,
+      0,
+      2,
+      7,
+      1,
+      3
+    ],
+    "total_moves": 6,
+    "reason": ""
+  },
+  {
+    "case": 1113,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      2,
+      1,
+      5,
+      6,
+      7,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 4 at step 7"
+  },
+  {
+    "case": 1114,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      6,
+      2,
+      7,
+      3,
+      0,
+      4
+    ],
+    "total_moves": 16,
+    "reason": ""
+  },
+  {
+    "case": 1115,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      1,
+      6,
+      3,
+      7,
+      2,
+      0
+    ],
+    "total_moves": 22,
+    "reason": ""
+  },
+  {
+    "case": 1116,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1117,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      2,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1118,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      0,
+      2,
+      6,
+      7,
+      3
+    ],
+    "total_moves": 16,
+    "reason": ""
+  },
+  {
+    "case": 1119,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      2,
+      7,
+      1,
+      3,
+      0,
+      4
+    ],
+    "total_moves": 16,
+    "reason": ""
+  },
+  {
+    "case": 1120,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1121,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1122,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      7,
+      6,
+      2,
+      0,
+      1,
+      3
+    ],
+    "total_moves": 8,
+    "reason": ""
+  },
+  {
+    "case": 1123,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      0,
+      4,
+      7,
+      2,
+      6,
+      3
+    ],
+    "total_moves": 8,
+    "reason": ""
+  },
+  {
+    "case": 1124,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1125,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      7,
+      1,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1126,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      7,
+      5,
+      4,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 1 at step 7"
+  },
+  {
+    "case": 1127,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      6,
+      1,
+      7,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 20,
+    "reason": ""
+  },
+  {
+    "case": 1128,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      1,
+      6,
+      3,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1129,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 30,
+    "reason": ""
+  },
+  {
+    "case": 1130,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1131,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      4,
+      0,
+      5,
+      1,
+      6,
+      2,
+      7,
+      3
+    ],
+    "total_moves": 14,
+    "reason": ""
+  },
+  {
+    "case": 1132,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      0,
+      1,
+      7,
+      2,
+      6,
+      3
+    ],
+    "total_moves": 6,
+    "reason": ""
+  },
+  {
+    "case": 1133,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      6,
+      7,
+      1,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 32,
+    "reason": ""
+  },
+  {
+    "case": 1134,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      7,
+      6,
+      5,
+      1,
+      2,
+      4
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1135,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      7,
+      1,
+      2,
+      0,
+      3,
+      4
+    ],
+    "total_moves": 10,
+    "reason": ""
+  },
+  {
+    "case": 1136,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1137,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      2,
+      1,
+      5,
+      6,
+      3,
+      4
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1138,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      1,
+      2,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 4 at step 7"
+  },
+  {
+    "case": 1139,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      7,
+      2,
+      1
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1140,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      2,
+      1,
+      5,
+      6,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 4 at step 7"
+  },
+  {
+    "case": 1141,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      0,
+      2,
+      6,
+      3
+    ],
+    "total_moves": 4,
+    "reason": ""
+  },
+  {
+    "case": 1142,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1143,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      2,
+      5,
+      6,
+      4,
+      1,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1144,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      1,
+      5,
+      6,
+      2,
+      7,
+      3,
+      0,
+      4
+    ],
+    "total_moves": 16,
+    "reason": ""
+  },
+  {
+    "case": 1145,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      2,
+      4,
+      7,
+      6
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1146,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      7,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 12,
+    "reason": ""
+  },
+  {
+    "case": 1147,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      1,
+      5,
+      4,
+      2,
+      6,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 14,
+    "reason": ""
+  },
+  {
+    "case": 1148,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1149,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      2,
+      6,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 10,
+    "reason": ""
+  },
+  {
+    "case": 1150,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      7,
+      6,
+      1,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 20,
+    "reason": ""
+  },
+  {
+    "case": 1151,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 14,
+    "reason": ""
+  },
+  {
+    "case": 1152,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 18,
+    "reason": ""
+  },
+  {
+    "case": 1153,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      5,
+      4,
+      1,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1154,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      6,
+      7,
+      5,
+      1,
+      2,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1155,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1156,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      2,
+      1,
+      5,
+      4,
+      0,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 6 at step 7"
+  },
+  {
+    "case": 1157,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      6,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1158,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      4,
+      2,
+      1,
+      7,
+      0,
+      3
+    ],
+    "total_moves": 6,
+    "reason": ""
+  },
+  {
+    "case": 1159,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      1,
+      2,
+      6,
+      5,
+      4,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1160,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 24,
+    "reason": ""
+  },
+  {
+    "case": 1161,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      0,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1162,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      5,
+      4,
+      1,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1163,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 10,
+    "reason": ""
+  },
+  {
+    "case": 1164,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1165,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      0,
+      7,
+      1,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 6 at step 7"
+  },
+  {
+    "case": 1166,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      2,
+      7,
+      0,
+      3
+    ],
+    "total_moves": 12,
+    "reason": ""
+  },
+  {
+    "case": 1167,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      1,
+      4,
+      0,
+      2,
+      7,
+      3
+    ],
+    "total_moves": 18,
+    "reason": ""
+  },
+  {
+    "case": 1168,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      1,
+      0,
+      4,
+      7,
+      5,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 6 at step 7"
+  },
+  {
+    "case": 1169,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      2,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1170,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      4,
+      0,
+      5,
+      1,
+      7,
+      6
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1171,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      7,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 10,
+    "reason": ""
+  },
+  {
+    "case": 1172,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1173,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1174,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      0,
+      1,
+      6,
+      2,
+      7,
+      3
+    ],
+    "total_moves": 18,
+    "reason": ""
+  },
+  {
+    "case": 1175,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      1,
+      2,
+      5,
+      0,
+      6,
+      4,
+      7,
+      3
+    ],
+    "total_moves": 20,
+    "reason": ""
+  },
+  {
+    "case": 1176,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      6,
+      2,
+      5,
+      7,
+      1,
+      3,
+      0,
+      4
+    ],
+    "total_moves": 16,
+    "reason": ""
+  },
+  {
+    "case": 1177,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      7,
+      6,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 8,
+    "reason": ""
+  },
+  {
+    "case": 1178,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1179,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1180,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      7,
+      1,
+      5,
+      4
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1181,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 34,
+    "reason": ""
+  },
+  {
+    "case": 1182,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      0,
+      2,
+      6,
+      3
+    ],
+    "total_moves": 12,
+    "reason": ""
+  },
+  {
+    "case": 1183,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      6,
+      2,
+      7,
+      1,
+      5,
+      3,
+      0,
+      4
+    ],
+    "total_moves": 18,
+    "reason": ""
+  },
+  {
+    "case": 1184,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      0,
+      2,
+      6,
+      7,
+      3,
+      4
+    ],
+    "total_moves": 8,
+    "reason": ""
+  },
+  {
+    "case": 1185,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 32,
+    "reason": ""
+  },
+  {
+    "case": 1186,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      1,
+      2,
+      6,
+      0,
+      7,
+      3,
+      5,
+      4
+    ],
+    "total_moves": 4,
+    "reason": ""
+  },
+  {
+    "case": 1187,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      7,
+      1,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 18,
+    "reason": ""
+  },
+  {
+    "case": 1188,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      1,
+      4,
+      7,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 18,
+    "reason": ""
+  },
+  {
+    "case": 1189,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      2,
+      0,
+      7,
+      6,
+      3,
+      4
+    ],
+    "total_moves": 4,
+    "reason": ""
+  },
+  {
+    "case": 1190,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      7,
+      6,
+      4,
+      2,
+      5,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 1 at step 7"
+  },
+  {
+    "case": 1191,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      1,
+      2,
+      5,
+      6,
+      4,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 16,
+    "reason": ""
+  },
+  {
+    "case": 1192,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      1,
+      5,
+      4,
+      6,
+      2,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1193,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      7,
+      1,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 16,
+    "reason": ""
+  },
+  {
+    "case": 1194,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      7,
+      1,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 4,
+    "reason": ""
+  },
+  {
+    "case": 1195,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      4,
+      7,
+      5,
+      1,
+      2,
+      6,
+      0,
+      3
+    ],
+    "total_moves": 20,
+    "reason": ""
+  },
+  {
+    "case": 1196,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      2,
+      6,
+      5,
+      7,
+      1,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 4 at step 7"
+  },
+  {
+    "case": 1197,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      7,
+      1,
+      6,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 30,
+    "reason": ""
+  },
+  {
+    "case": 1198,
+    "scramble_length": 12,
+    "success": true,
+    "ordering": [
+      2,
+      1,
+      0,
+      4,
+      5,
+      7,
+      6,
+      3
+    ],
+    "total_moves": 18,
+    "reason": ""
+  },
+  {
+    "case": 1199,
+    "scramble_length": 12,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1200,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      2,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1201,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1202,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      7,
+      6,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 25,
+    "reason": ""
+  },
+  {
+    "case": 1203,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      1,
+      5,
+      6,
+      4,
+      2,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 17,
+    "reason": ""
+  },
+  {
+    "case": 1204,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      7,
+      0,
+      2,
+      6,
+      3
+    ],
+    "total_moves": 3,
+    "reason": ""
+  },
+  {
+    "case": 1205,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      1,
+      5,
+      4,
+      7,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1206,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      6,
+      2,
+      1,
+      5,
+      4,
+      7,
+      0,
+      3
+    ],
+    "total_moves": 13,
+    "reason": ""
+  },
+  {
+    "case": 1207,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      7,
+      0,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 6 at step 7"
+  },
+  {
+    "case": 1208,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      6,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 29,
+    "reason": ""
+  },
+  {
+    "case": 1209,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      1,
+      2,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1210,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1211,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      1,
+      5,
+      4,
+      6,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1212,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1213,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1214,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      2,
+      7,
+      6,
+      1,
+      5,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1215,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      2,
+      6,
+      7,
+      4,
+      5,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 1 at step 7"
+  },
+  {
+    "case": 1216,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      7,
+      1,
+      5,
+      4
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1217,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      3,
+      7,
+      0,
+      2
+    ],
+    "total_moves": 35,
+    "reason": ""
+  },
+  {
+    "case": 1218,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 35,
+    "reason": ""
+  },
+  {
+    "case": 1219,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1220,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      6,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 19,
+    "reason": ""
+  },
+  {
+    "case": 1221,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1222,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      0,
+      4,
+      5,
+      7,
+      2,
+      6,
+      1,
+      3
+    ],
+    "total_moves": 3,
+    "reason": ""
+  },
+  {
+    "case": 1223,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      6,
+      1,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1224,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1225,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      3,
+      2,
+      0,
+      7,
+      1,
+      4
+    ],
+    "total_moves": 3,
+    "reason": ""
+  },
+  {
+    "case": 1226,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      1,
+      0,
+      2,
+      4,
+      7,
+      6,
+      3,
+      5
+    ],
+    "total_moves": 7,
+    "reason": ""
+  },
+  {
+    "case": 1227,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      1,
+      2,
+      7,
+      3,
+      0,
+      4
+    ],
+    "total_moves": 23,
+    "reason": ""
+  },
+  {
+    "case": 1228,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      5,
+      4,
+      1,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1229,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      6,
+      1,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1230,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      5,
+      4,
+      1,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1231,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      7,
+      3,
+      2,
+      0,
+      1
+    ],
+    "total_moves": 9,
+    "reason": ""
+  },
+  {
+    "case": 1232,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 17,
+    "reason": ""
+  },
+  {
+    "case": 1233,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      7,
+      4,
+      0,
+      2,
+      6,
+      1,
+      3,
+      5
+    ],
+    "total_moves": 5,
+    "reason": ""
+  },
+  {
+    "case": 1234,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1235,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      7,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 15,
+    "reason": ""
+  },
+  {
+    "case": 1236,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      1,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1237,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1238,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      2,
+      5,
+      1,
+      4,
+      0,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 6 at step 7"
+  },
+  {
+    "case": 1239,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      2,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1240,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1241,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      2,
+      1,
+      6,
+      7,
+      5,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 4 at step 7"
+  },
+  {
+    "case": 1242,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      7,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 13,
+    "reason": ""
+  },
+  {
+    "case": 1243,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1244,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1245,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      2,
+      6,
+      7,
+      1,
+      3,
+      5
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1246,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      1,
+      5,
+      2,
+      6,
+      7,
+      3,
+      0,
+      4
+    ],
+    "total_moves": 11,
+    "reason": ""
+  },
+  {
+    "case": 1247,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      6
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1248,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1249,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      5,
+      4,
+      7,
+      1
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1250,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      1,
+      6,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1251,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      1,
+      5,
+      6,
+      4,
+      2,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 21,
+    "reason": ""
+  },
+  {
+    "case": 1252,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      1,
+      2,
+      0,
+      4,
+      7,
+      6,
+      3,
+      5
+    ],
+    "total_moves": 5,
+    "reason": ""
+  },
+  {
+    "case": 1253,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1254,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      4,
+      7,
+      3,
+      1,
+      0,
+      2
+    ],
+    "total_moves": 37,
+    "reason": ""
+  },
+  {
+    "case": 1255,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1256,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      1,
+      4,
+      7,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 21,
+    "reason": ""
+  },
+  {
+    "case": 1257,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      2,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1258,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      7,
+      4,
+      5,
+      1,
+      6,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 9,
+    "reason": ""
+  },
+  {
+    "case": 1259,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 29,
+    "reason": ""
+  },
+  {
+    "case": 1260,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      2,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1261,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      6,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 21,
+    "reason": ""
+  },
+  {
+    "case": 1262,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1263,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      7,
+      6,
+      1,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 39,
+    "reason": ""
+  },
+  {
+    "case": 1264,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 27,
+    "reason": ""
+  },
+  {
+    "case": 1265,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 23,
+    "reason": ""
+  },
+  {
+    "case": 1266,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1267,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1268,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      0,
+      7,
+      6
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1269,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      6,
+      4,
+      5,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1270,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      7,
+      0,
+      3,
+      2,
+      6,
+      1
+    ],
+    "total_moves": 11,
+    "reason": ""
+  },
+  {
+    "case": 1271,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      0,
+      7,
+      2,
+      6,
+      3
+    ],
+    "total_moves": 15,
+    "reason": ""
+  },
+  {
+    "case": 1272,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      7,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 13,
+    "reason": ""
+  },
+  {
+    "case": 1273,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      2,
+      6,
+      5,
+      1,
+      4,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 19,
+    "reason": ""
+  },
+  {
+    "case": 1274,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      7,
+      2,
+      1
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1275,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1276,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      1,
+      2,
+      4,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1277,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      2,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 11,
+    "reason": ""
+  },
+  {
+    "case": 1278,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      7,
+      4,
+      5,
+      1,
+      6,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 35,
+    "reason": ""
+  },
+  {
+    "case": 1279,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      1,
+      0,
+      7,
+      2,
+      6,
+      3
+    ],
+    "total_moves": 7,
+    "reason": ""
+  },
+  {
+    "case": 1280,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      4,
+      0,
+      7,
+      5,
+      6,
+      3,
+      2,
+      1
+    ],
+    "total_moves": 19,
+    "reason": ""
+  },
+  {
+    "case": 1281,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      7,
+      6,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 27,
+    "reason": ""
+  },
+  {
+    "case": 1282,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      0,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1283,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1284,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      6,
+      7,
+      2,
+      5,
+      1,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 4 at step 7"
+  },
+  {
+    "case": 1285,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      1,
+      2,
+      5,
+      0,
+      4,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 6 at step 7"
+  },
+  {
+    "case": 1286,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 15,
+    "reason": ""
+  },
+  {
+    "case": 1287,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1288,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      4,
+      0,
+      1,
+      5,
+      6,
+      7,
+      2,
+      3
+    ],
+    "total_moves": 15,
+    "reason": ""
+  },
+  {
+    "case": 1289,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      7,
+      6,
+      3,
+      2,
+      0,
+      1
+    ],
+    "total_moves": 7,
+    "reason": ""
+  },
+  {
+    "case": 1290,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      0,
+      7,
+      1
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1291,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      1,
+      6,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 35,
+    "reason": ""
+  },
+  {
+    "case": 1292,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      1,
+      5,
+      2,
+      0,
+      7,
+      6,
+      3,
+      4
+    ],
+    "total_moves": 5,
+    "reason": ""
+  },
+  {
+    "case": 1293,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      7,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1294,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1295,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      2,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1296,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      7,
+      1,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1297,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      1,
+      2,
+      0,
+      4,
+      7,
+      6,
+      3,
+      5
+    ],
+    "total_moves": 13,
+    "reason": ""
+  },
+  {
+    "case": 1298,
+    "scramble_length": 13,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1299,
+    "scramble_length": 13,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      7,
+      6,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 23,
+    "reason": ""
+  },
+  {
+    "case": 1300,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 38,
+    "reason": ""
+  },
+  {
+    "case": 1301,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1302,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      1,
+      4,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1303,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1304,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      4,
+      7,
+      5,
+      1,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1305,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      2,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 18,
+    "reason": ""
+  },
+  {
+    "case": 1306,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      0,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1307,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      2,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1308,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      0,
+      1,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1309,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      2,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1310,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      2,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 4 at step 7"
+  },
+  {
+    "case": 1311,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      6,
+      2,
+      5,
+      4,
+      1,
+      7,
+      0,
+      3
+    ],
+    "total_moves": 8,
+    "reason": ""
+  },
+  {
+    "case": 1312,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      4,
+      7,
+      6,
+      2,
+      0,
+      1,
+      3,
+      5
+    ],
+    "total_moves": 4,
+    "reason": ""
+  },
+  {
+    "case": 1313,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 34,
+    "reason": ""
+  },
+  {
+    "case": 1314,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      6,
+      7,
+      1,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 20,
+    "reason": ""
+  },
+  {
+    "case": 1315,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      0,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 6 at step 7"
+  },
+  {
+    "case": 1316,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      3,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1317,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      2,
+      6,
+      7,
+      5,
+      1,
+      4
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1318,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      4,
+      7,
+      5,
+      6,
+      3,
+      2,
+      0,
+      1
+    ],
+    "total_moves": 4,
+    "reason": ""
+  },
+  {
+    "case": 1319,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      6,
+      1,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1320,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      2,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1321,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      7,
+      0,
+      3,
+      2,
+      6,
+      1
+    ],
+    "total_moves": 10,
+    "reason": ""
+  },
+  {
+    "case": 1322,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      7,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1323,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      2,
+      6
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1324,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      0,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1325,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      4,
+      0,
+      1,
+      7,
+      2,
+      3
+    ],
+    "total_moves": 20,
+    "reason": ""
+  },
+  {
+    "case": 1326,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      2,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 20,
+    "reason": ""
+  },
+  {
+    "case": 1327,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      0,
+      1,
+      4,
+      7,
+      2,
+      6,
+      3,
+      5
+    ],
+    "total_moves": 2,
+    "reason": ""
+  },
+  {
+    "case": 1328,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      6,
+      1,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1329,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      1,
+      4,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1330,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      1,
+      4,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1331,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 20,
+    "reason": ""
+  },
+  {
+    "case": 1332,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      3,
+      0,
+      2
+    ],
+    "total_moves": 32,
+    "reason": ""
+  },
+  {
+    "case": 1333,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      7,
+      1,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1334,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1335,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      1,
+      4,
+      7,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 16,
+    "reason": ""
+  },
+  {
+    "case": 1336,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      2,
+      6,
+      5,
+      4,
+      1,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1337,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      1,
+      4,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1338,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      6,
+      7,
+      1,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1339,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      2,
+      1,
+      5,
+      4,
+      6,
+      3,
+      7,
+      0
+    ],
+    "total_moves": 24,
+    "reason": ""
+  },
+  {
+    "case": 1340,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1341,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      7,
+      0,
+      6
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1342,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      7,
+      1,
+      6,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 26,
+    "reason": ""
+  },
+  {
+    "case": 1343,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      4,
+      0,
+      5,
+      1,
+      7,
+      6
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1344,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      1,
+      0,
+      2,
+      7,
+      6,
+      3
+    ],
+    "total_moves": 12,
+    "reason": ""
+  },
+  {
+    "case": 1345,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1346,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      7,
+      1,
+      2,
+      6,
+      0,
+      3
+    ],
+    "total_moves": 18,
+    "reason": ""
+  },
+  {
+    "case": 1347,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      7,
+      5,
+      1,
+      4
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1348,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1349,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      0,
+      6,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1350,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1351,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      1,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1352,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      4,
+      7,
+      5,
+      6,
+      1,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1353,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      1,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1354,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1355,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      7,
+      1,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1356,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      1,
+      2,
+      7,
+      0,
+      3,
+      4
+    ],
+    "total_moves": 6,
+    "reason": ""
+  },
+  {
+    "case": 1357,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      2,
+      0,
+      3
+    ],
+    "total_moves": 22,
+    "reason": ""
+  },
+  {
+    "case": 1358,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      6,
+      5,
+      1,
+      4,
+      0,
+      2,
+      7,
+      3
+    ],
+    "total_moves": 10,
+    "reason": ""
+  },
+  {
+    "case": 1359,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1360,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      2,
+      1,
+      5,
+      4,
+      0,
+      7,
+      6,
+      3
+    ],
+    "total_moves": 10,
+    "reason": ""
+  },
+  {
+    "case": 1361,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1362,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      0,
+      4,
+      6,
+      7,
+      2,
+      3
+    ],
+    "total_moves": 14,
+    "reason": ""
+  },
+  {
+    "case": 1363,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1364,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1365,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      0,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1366,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      1,
+      4,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1367,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1368,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      1,
+      2,
+      0,
+      4,
+      7,
+      5,
+      6,
+      3
+    ],
+    "total_moves": 24,
+    "reason": ""
+  },
+  {
+    "case": 1369,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      1,
+      6,
+      7,
+      3,
+      2,
+      0
+    ],
+    "total_moves": 20,
+    "reason": ""
+  },
+  {
+    "case": 1370,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      7,
+      6,
+      3,
+      2,
+      0,
+      1
+    ],
+    "total_moves": 6,
+    "reason": ""
+  },
+  {
+    "case": 1371,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      4,
+      7,
+      5,
+      1,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1372,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      4,
+      7,
+      5,
+      1,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1373,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      4,
+      2,
+      0,
+      3,
+      7,
+      6
+    ],
+    "total_moves": 14,
+    "reason": ""
+  },
+  {
+    "case": 1374,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      7,
+      1,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1375,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      1,
+      6,
+      2,
+      7,
+      0,
+      3,
+      4
+    ],
+    "total_moves": 8,
+    "reason": ""
+  },
+  {
+    "case": 1376,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      3,
+      7
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 0 at step 7"
+  },
+  {
+    "case": 1377,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      1,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1378,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      7,
+      3,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 1 at step 7"
+  },
+  {
+    "case": 1379,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      6,
+      4,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1380,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      0,
+      1,
+      6
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1381,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      1,
+      4,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1382,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      6,
+      7,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1383,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      1,
+      2,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1384,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      4,
+      5,
+      6,
+      1,
+      7,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1385,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      4,
+      5,
+      6,
+      1,
+      2,
+      7,
+      0,
+      3
+    ],
+    "total_moves": 20,
+    "reason": ""
+  },
+  {
+    "case": 1386,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      2,
+      3,
+      0,
+      7,
+      1,
+      4
+    ],
+    "total_moves": 4,
+    "reason": ""
+  },
+  {
+    "case": 1387,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      2,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 6 at step 7"
+  },
+  {
+    "case": 1388,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      1,
+      5,
+      4,
+      6,
+      2,
+      7,
+      0,
+      3
+    ],
+    "total_moves": 6,
+    "reason": ""
+  },
+  {
+    "case": 1389,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      4,
+      7,
+      6,
+      2,
+      0,
+      1,
+      3
+    ],
+    "total_moves": 10,
+    "reason": ""
+  },
+  {
+    "case": 1390,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      5,
+      4,
+      7,
+      1
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1391,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      7,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 2 at step 7"
+  },
+  {
+    "case": 1392,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      4,
+      7,
+      1,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1393,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      7,
+      6,
+      2
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1394,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      5,
+      4,
+      7,
+      1
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1395,
+    "scramble_length": 14,
+    "success": true,
+    "ordering": [
+      5,
+      6,
+      7,
+      2,
+      1,
+      3,
+      0,
+      4
+    ],
+    "total_moves": 10,
+    "reason": ""
+  },
+  {
+    "case": 1396,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      6,
+      5,
+      4,
+      1,
+      2,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  },
+  {
+    "case": 1397,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      6,
+      4,
+      1,
+      7,
+      0
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 3 at step 7"
+  },
+  {
+    "case": 1398,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      6,
+      2,
+      5,
+      7,
+      4,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 1 at step 7"
+  },
+  {
+    "case": 1399,
+    "scramble_length": 14,
+    "success": false,
+    "ordering": [
+      5,
+      1,
+      4,
+      0,
+      6,
+      3
+    ],
+    "total_moves": -1,
+    "reason": "Worker failed to solve piece 7 at step 7"
+  }
+]

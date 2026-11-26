@@ -95,6 +95,25 @@ WORKER_COLORS = {
     "split": "#2e7d5b",  # the hybrid
 }
 
+# One colour per condition, for figures that compare conditions under a single
+# worker. Held fixed per condition like the worker colours, never assigned by
+# position. The hues are a validated colourblind-safe categorical set; the
+# assignment keeps the comparisons the thesis actually draws apart under every
+# colour-vision type (checked all-pairs on a white page): the manager variants
+# (blue/orange/aqua), the manager against the baselines (blue/yellow/green/pink)
+# and each hybrid against its static or manager twin. All seven at once cannot
+# be separated -- violet sits close to blue and green to orange -- so a figure
+# that needs every condition should be split, not squeezed.
+CONDITION_COLORS = {
+    "manager": "#2a78d6",
+    "manager_backtrack": "#eb6834",
+    "manager_hybrid": "#1baf7a",
+    "static": "#eda100",
+    "random": "#008300",
+    "no_hrl": "#e87ba4",
+    "static_hybrid": "#6250d6",
+}
+
 # Baselines are the same shape of thing in every figure, so they get one look.
 CONDITION_STYLES = {
     "manager": {"linestyle": "-", "marker": "o"},
@@ -373,6 +392,11 @@ def decimal_comma(ax, axis: str = "both", places: int = 1) -> None:
 def worker_color(worker: str) -> str:
     """Colour for a worker kind, falling back to neutral grey."""
     return WORKER_COLORS.get(worker, NEUTRAL)
+
+
+def condition_color(condition: str) -> str:
+    """Colour for an evaluation condition, falling back to neutral grey."""
+    return CONDITION_COLORS.get(condition, NEUTRAL)
 
 
 def condition_style(condition: str) -> dict:

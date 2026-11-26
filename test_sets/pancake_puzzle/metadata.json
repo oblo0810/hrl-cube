@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-11-20T13:36:35.518266+00:00",
+  "git_commit": "089f7591c7da15672d1424850c5a08a9c6313047",
+  "env": "PancakePuzzleBatch",
+  "per_length": 100,
+  "lengths": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "seed": 42,
+  "seed_note": "length L uses seed + L",
+  "num_cases": 1000,
+  "scramble_exact": true
+}
