@@ -18,7 +18,10 @@ Run it::
         --worker net,pdb --condition manager
 
 Equal-length ``--worker`` and ``--condition`` lists zip into pieces; a single
-value on either side applies to every entry of the other.
+value on either side applies to every entry of the other. ``--reference``
+adds a stroke across each length at the rate of one further series -- the
+worker searching without the hierarchy, say -- in the style of
+``expansions_by_length``.
 
 The figure lands in ``plots/<results file stem>/`` beside a manifest naming the
 data it was drawn from.
@@ -33,9 +36,12 @@ import matplotlib.pyplot as plt
 
 from hrl_cube.scripts.evaluation.plots import load, output, style
 from hrl_cube.scripts.evaluation.plots.pieces import (
+    draw_reference,
     legend_labels,
     pairs_from,
+    parse_reference,
     piece_colors,
+    reference_label,
     split_list,
 )
 
@@ -46,6 +52,8 @@ def plot_success_rate_by_length(
     run: load.Run,
     pieces: list[tuple[str, str]],
     show_n: bool = True,
+    reference: tuple[str, str] | None = None,
+    reference_name: str | None = None,
 ):
     """Bars with Wilson intervals, one group per scramble length.
 
@@ -59,6 +67,10 @@ def plot_success_rate_by_length(
             none of them. A rate measured on a slice of the set is not
             interpretable without its ``n``, and the slices differ once a
             worker skips or fails out of a length.
+        reference: The (worker, condition) pair drawn as a stroke across each
+            length's bars at its solve rate, or None for no stroke.
+        reference_name: Legend entry for the stroke; defaults to naming the
+            reference's condition.
 
     Returns:
         The ``Figure``, not yet saved.
@@ -128,6 +140,24 @@ def plot_success_rate_by_length(
             },
         )
 
+    if reference:
+        worker, condition = reference
+        rows = load.select(run, worker=worker, condition=condition)
+        if not rows:
+            raise ValueError(
+                f"{run.path} holds no records for the reference {worker!r} "
+                f"under condition {condition!r}"
+            )
+        bins = load.by_scramble_length(run, rows)
+        positions, heights = [], []
+        for position, length in enumerate(lengths):
+            if bins[length]:
+                positions.append(position)
+                heights.append(100 * sum(r.success for r in bins[length]) / len(bins[length]))
+        draw_reference(
+            ax, positions, heights, reference_name or reference_label(reference, pieces)
+        )
+
     labels = []
     for length in lengths:
         label = str(length)
@@ -145,13 +175,14 @@ def plot_success_rate_by_length(
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.grid(axis="x", visible=False)  # vertical gridlines add nothing to bars
 
-    if len(pieces) > 1:
+    entries = len(pieces) + (1 if reference else 0)
+    if entries > 1:
         # Legend above the axes: inside it would sit on top of a 100% bar,
         # which is exactly the case this evaluation produces most often.
         ax.legend(
             loc="lower left",
             bbox_to_anchor=(0.0, 1.01),
-            ncols=len(pieces) if len(pieces) <= 3 else math.ceil(len(pieces) / 2),
+            ncols=entries if entries <= 3 else math.ceil(entries / 2),
             borderaxespad=0.0,
         )
 
@@ -192,6 +223,18 @@ def main() -> None:
         "lists zip into pieces, a single value applies to every worker.",
     )
     parser.add_argument(
+        "--reference",
+        default="none",
+        help="Series drawn as a stroke across each length: worker:condition, "
+        "a bare condition for the pieces' single worker, e.g. no_hrl, or none "
+        "(the default).",
+    )
+    parser.add_argument(
+        "--reference-label",
+        default=None,
+        help="Legend entry for the reference stroke.",
+    )
+    parser.add_argument(
         "--hide-n",
         action="store_true",
         help="Drop the per-length attempt counts under the ticks.",
@@ -199,6 +242,7 @@ def main() -> None:
     args = parser.parse_args()
 
     pieces = pairs_from(args.worker, args.condition)
+    reference = parse_reference(args.reference, pieces)
 
     run = load.latest_run(args.run)
     print(f"Drawing {run}")
@@ -208,6 +252,8 @@ def main() -> None:
         run,
         pieces,
         show_n=not args.hide_n,
+        reference=reference,
+        reference_name=args.reference_label,
     )
 
     files, manifest = output.save_figure(
@@ -219,6 +265,8 @@ def main() -> None:
         # one drawn from another set of pairs.
         options={
             "pieces": [[worker, condition] for worker, condition in pieces],
+            "reference": list(reference) if reference else None,
+            "reference_label": args.reference_label,
             "hide_n": args.hide_n,
         },
         root=args.plots_root,

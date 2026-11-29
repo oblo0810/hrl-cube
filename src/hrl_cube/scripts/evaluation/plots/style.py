@@ -306,6 +306,9 @@ def apply(serif: str | None = None) -> None:
         "mathtext.rm": family,
         "mathtext.it": f"{family}:italic",
         "mathtext.bf": f"{family}:bold",
+        # The custom fontset loads every slot, and the default calligraphic
+        # one asks for a "cursive" family no Linux install has.
+        "mathtext.cal": f"{family}:italic",
 
         # The template draws rules at 0.5pt; anything heavier reads as a frame.
         "axes.linewidth": 0.6,
