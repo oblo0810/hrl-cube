@@ -96,6 +96,12 @@ TABLE_LABELS = {
     "SPDB-trainierter Manager": '#gls("spdb")-trainierter _Manager_',
 }
 
+# Labels that differ for one puzzle, keyed by (approach, puzzle). On the cube
+# the static manager solves the last layer in one subgoal, like CLL.
+LABEL_OVERRIDES = {
+    ("Statisch", "2x2x2 Rubik's Cube"): "Statischer _Manager_ (CLL-artig)",
+}
+
 
 def _decimal(value: float, places: int) -> str:
     """German number format: comma decimals."""
@@ -144,9 +150,8 @@ def build_table(table: list[dict], sources: list[str]) -> str:
                         _decimal(float(r["mean_moves"]), 1),
                         _decimal(float(r["share_over_limit"]) * 100, 1) + " %",
                     ]
-            lines.append(
-                f"  [{TABLE_LABELS[manager]}], " + ", ".join(f"[{c}]" for c in cells) + ","
-            )
+            label = LABEL_OVERRIDES.get((manager, puzzle), TABLE_LABELS[manager])
+            lines.append(f"  [{label}], " + ", ".join(f"[{c}]" for c in cells) + ",")
     lines += ["  table.hline(stroke: 0.8pt),", "))", ""]
     return "\n".join(lines)
 

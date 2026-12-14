@@ -25,8 +25,8 @@ MODULE = "hrl_cube.scripts.evaluation.plots.pdb_trained_table"
 
 # Worker groups, in the thesis' order (@sec:worker).
 WORKERS = {
-    "net": '#gls("dnn")-Worker',
-    "pdb": '#gls("spdb")-Worker',
+    "net": '#gls("dnn")-_Worker_',
+    "pdb": '#gls("spdb")-_Worker_',
 }
 
 # (source, label); both rows use the "manager" condition of their run.
@@ -56,7 +56,7 @@ def build_table(runs: dict[str, load.Run]) -> str:
     for i, (worker, name) in enumerate(WORKERS.items()):
         if i:
             lines.append("  table.hline(stroke: 0.5pt),")
-        lines.append(f"  table.cell(colspan: 6)[_{name}_],")
+        lines.append(f"  table.cell(colspan: 6)[{name}],")
         for source, label in ROWS:
             cells = row_values(runs[source], worker, "manager")
             if cells is None:

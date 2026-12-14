@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-12-14T12:05:30.150722+00:00",
+  "git_commit": "9ebf661afc57a74d9837f4c2888010e40b6e4dbc",
+  "env": "Cube2x2Batch",
+  "per_length": 50,
+  "lengths": [
+    1000,
+    1001
+  ],
+  "seed": 100,
+  "seed_note": "length L uses seed + L",
+  "num_cases": 100,
+  "scramble_exact": true
+}

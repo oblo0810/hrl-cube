@@ -58,6 +58,12 @@ ROWS = (
     ("blind", "manager", "Blinder _Manager_", None),
 )
 
+# Labels that differ for one puzzle, keyed by (condition, environment). On the
+# cube the static manager solves the last layer in one subgoal, like CLL.
+LABEL_OVERRIDES = {
+    ("static", "Cube2x2Batch"): "Statischer _Manager_ (CLL-artig)",
+}
+
 
 def _decimal(value: float, places: int) -> str:
     """German number format: comma decimals, dot thousands separators."""
@@ -135,6 +141,7 @@ def build_table(runs: dict[str, load.Run], blind: dict[str, load.Run], worker: s
             cells = row_values(run, worker, condition)
             if cells is None:
                 continue
+            label = LABEL_OVERRIDES.get((condition, env), label)
             lines.append(
                 f"  [{label}], " + ", ".join(f"[{c}]" for c in cells) + ","
             )

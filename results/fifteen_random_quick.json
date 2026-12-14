@@ -1,0 +1,9594 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-14T12:03:05.870783+00:00",
+    "git_commit": "9ebf661afc57a74d9837f4c2888010e40b6e4dbc",
+    "env": "FifteenPuzzleBatch",
+    "mask_dim": 16,
+    "move_names": [
+      "U",
+      "D",
+      "L",
+      "R"
+    ],
+    "static_schedule": [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ],
+      [
+        15,
+        0
+      ]
+    ],
+    "device": "cuda",
+    "num_cubes": 20,
+    "scramble_length": null,
+    "seed": null,
+    "test_set": "test_sets/fifteen_puzzle_random_quick",
+    "max_expansions": 10000,
+    "search_lambda": 0.8,
+    "search_batch_size": 100,
+    "worker_kinds": [
+      "net"
+    ],
+    "worker_descriptions": {
+      "net": "learned network; BWAS lambda=0.8 N=100"
+    },
+    "conditions": {
+      "backtrack": false,
+      "hybrid": false,
+      "static": false,
+      "baselines": true
+    },
+    "worker_model": "pretrained_models/fifteen_worker/2026-08-17_20-38-29/model_final.pt",
+    "manager_model": "pretrained_models/fifteen_manager/2026-08-18_18-27-47/model_final.pt",
+    "manager_blind": false,
+    "blind_ordering": null,
+    "pdb": {
+      "store": null,
+      "file": null,
+      "full_table": null,
+      "max_mask_size": 4
+    }
+  },
+  "cases": [
+    {
+      "case": 0,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        11,
+        2,
+        14,
+        0,
+        7,
+        4,
+        13,
+        6,
+        9,
+        3,
+        12,
+        15,
+        8,
+        10,
+        5
+      ]
+    },
+    {
+      "case": 1,
+      "scramble_length": 1000,
+      "ordering": [
+        10,
+        4,
+        2,
+        11,
+        8,
+        9,
+        13,
+        14,
+        7,
+        1,
+        12,
+        15,
+        3,
+        5,
+        6,
+        0
+      ]
+    },
+    {
+      "case": 2,
+      "scramble_length": 1000,
+      "ordering": [
+        10,
+        6,
+        13,
+        3,
+        5,
+        2,
+        14,
+        1,
+        9,
+        11,
+        12,
+        7,
+        4,
+        15,
+        0,
+        8
+      ]
+    },
+    {
+      "case": 3,
+      "scramble_length": 1000,
+      "ordering": [
+        0,
+        10,
+        12,
+        7,
+        2,
+        8,
+        11,
+        6,
+        5,
+        15,
+        14,
+        4,
+        3,
+        9,
+        13,
+        1
+      ]
+    },
+    {
+      "case": 4,
+      "scramble_length": 1000,
+      "ordering": [
+        10,
+        6,
+        3,
+        4,
+        5,
+        12,
+        1,
+        0,
+        9,
+        2,
+        15,
+        11,
+        14,
+        8,
+        13,
+        7
+      ]
+    },
+    {
+      "case": 5,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        8,
+        5,
+        13,
+        0,
+        14,
+        3,
+        4,
+        12,
+        10,
+        11,
+        15,
+        1,
+        2,
+        6,
+        9
+      ]
+    },
+    {
+      "case": 6,
+      "scramble_length": 1000,
+      "ordering": [
+        15,
+        12,
+        9,
+        6,
+        1,
+        14,
+        2,
+        7,
+        8,
+        10,
+        3,
+        0,
+        5,
+        13,
+        4,
+        11
+      ]
+    },
+    {
+      "case": 7,
+      "scramble_length": 1000,
+      "ordering": [
+        11,
+        6,
+        8,
+        3,
+        13,
+        0,
+        4,
+        1,
+        9,
+        7,
+        5,
+        10,
+        15,
+        12,
+        14,
+        2
+      ]
+    },
+    {
+      "case": 8,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        6,
+        13,
+        12,
+        14,
+        2,
+        1,
+        5,
+        10,
+        4,
+        15,
+        3,
+        9,
+        8,
+        0,
+        11
+      ]
+    },
+    {
+      "case": 9,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        10,
+        9,
+        1,
+        4,
+        5,
+        11,
+        7,
+        0,
+        14,
+        15,
+        12,
+        6,
+        8,
+        13,
+        2
+      ]
+    },
+    {
+      "case": 10,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        13,
+        5,
+        10,
+        8,
+        9,
+        3,
+        4,
+        12,
+        6,
+        7,
+        2,
+        11,
+        0,
+        15,
+        14
+      ]
+    },
+    {
+      "case": 11,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        4,
+        5,
+        0,
+        14,
+        9,
+        11,
+        2,
+        7,
+        13,
+        15,
+        8,
+        12,
+        6,
+        3,
+        10
+      ]
+    },
+    {
+      "case": 12,
+      "scramble_length": 1001,
+      "ordering": [
+        9,
+        2,
+        4,
+        10,
+        11,
+        3,
+        0,
+        14,
+        1,
+        15,
+        7,
+        5,
+        12,
+        8,
+        6,
+        13
+      ]
+    },
+    {
+      "case": 13,
+      "scramble_length": 1001,
+      "ordering": [
+        0,
+        4,
+        3,
+        12,
+        9,
+        11,
+        1,
+        13,
+        6,
+        7,
+        14,
+        15,
+        8,
+        2,
+        10,
+        5
+      ]
+    },
+    {
+      "case": 14,
+      "scramble_length": 1001,
+      "ordering": [
+        9,
+        2,
+        5,
+        14,
+        12,
+        6,
+        4,
+        8,
+        15,
+        10,
+        13,
+        7,
+        0,
+        11,
+        3,
+        1
+      ]
+    },
+    {
+      "case": 15,
+      "scramble_length": 1001,
+      "ordering": [
+        14,
+        10,
+        4,
+        11,
+        3,
+        6,
+        0,
+        12,
+        7,
+        2,
+        5,
+        1,
+        9,
+        13,
+        8,
+        15
+      ]
+    },
+    {
+      "case": 16,
+      "scramble_length": 1001,
+      "ordering": [
+        9,
+        15,
+        2,
+        11,
+        5,
+        6,
+        14,
+        8,
+        13,
+        1,
+        12,
+        3,
+        4,
+        10,
+        0,
+        7
+      ]
+    },
+    {
+      "case": 17,
+      "scramble_length": 1001,
+      "ordering": [
+        12,
+        9,
+        10,
+        1,
+        7,
+        6,
+        8,
+        15,
+        14,
+        0,
+        3,
+        13,
+        11,
+        2,
+        5,
+        4
+      ]
+    },
+    {
+      "case": 18,
+      "scramble_length": 1001,
+      "ordering": [
+        3,
+        0,
+        6,
+        9,
+        8,
+        5,
+        1,
+        12,
+        7,
+        14,
+        2,
+        11,
+        13,
+        15,
+        10,
+        4
+      ]
+    },
+    {
+      "case": 19,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        8,
+        13,
+        11,
+        10,
+        15,
+        7,
+        12,
+        3,
+        4,
+        0,
+        2,
+        14,
+        1,
+        6,
+        9
+      ]
+    }
+  ],
+  "records": [
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 0,
+      "success": true,
+      "moves": 96,
+      "expansions": 4490,
+      "time": 3.08290794200002,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "R R U U L D R D L U L D R D L U"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "R U L D R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "U U L D R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "R R U L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "R U L L D R U R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 9,
+          "expansions": 395,
+          "path": "L D R D L U U R D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 19,
+          "expansions": 1422,
+          "path": "L D L U R U L D D L U U R R D L L D R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "R D L U R U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R D R U U L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "D R U L D L U R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "R D L U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 0,
+      "success": true,
+      "moves": 124,
+      "expansions": 6634,
+      "time": 4.487988276998294,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 10,
+          "path": "U U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "D R U L D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "R R U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "R U L D R D L U U R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "L D L U R D L L U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D R D L U R U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "L D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "R R R U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "L D L L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R R D L L U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "R D L U R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 20,
+          "expansions": 1522,
+          "path": "L D L L U R D R R U L L L D R R R U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 17,
+          "expansions": 1222,
+          "path": "L L U R D R R U L L L D R R U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 0,
+      "success": true,
+      "moves": 188,
+      "expansions": 12420,
+      "time": 8.630272619000607,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 10,
+          "path": "U U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "D L D R U R D L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "R U U L D R D L"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 18,
+          "expansions": 1353,
+          "path": "U R R U L D R D L U L D R D L U R R"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "L D L L U R D R U L U R D R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "L U U R D L D R"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "D L L U L D R R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "L L U U R D L D R R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "U U L L D R U R D D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "U U U L D D R U R D L L U U R D D D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 22,
+          "expansions": 1722,
+          "path": "L L U R U L D D R R R U U L L D R U R D L L"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "R R U L D R D L U U R D L L"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 26,
+          "expansions": 2153,
+          "path": "R R D L L L U U R R D R U L D L L D R R R U U L L L"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 21,
+          "expansions": 1622,
+          "path": "D R D R R U L D L U R U L D L U R R D R D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 0,
+      "success": true,
+      "moves": 48,
+      "expansions": 4322,
+      "time": 3.0437175700008083,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 48,
+          "expansions": 4322,
+          "path": "U U R R R D D L L D L U U R U R D D L U U R R D L D R U L D D L U L D R U U R D D L U U R D D R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 1,
+      "success": true,
+      "moves": 104,
+      "expansions": 5834,
+      "time": 3.99695212000006,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "R R R D L U L D R U L L D R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 3,
+          "expansions": 10,
+          "path": "U L U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "R U L D R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "R U L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "R D D D L U U R D L U R U L D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "D L U R R U L L D D R U U R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 16,
+          "expansions": 1153,
+          "path": "U L D D R U L U R D D R U U L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "R D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "L U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "L U R D R U L L"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D R R U L L D R U R D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 1,
+      "success": true,
+      "moves": 110,
+      "expansions": 6358,
+      "time": 4.386755691000872,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "R D L U R U L D R U U L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "R R D L U R U L D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D L D R R U U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "L D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "D R R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "D L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "D L U R D R U L L D R U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "D L L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "L U R D R R U L L L D R R U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 1,
+      "success": true,
+      "moves": 144,
+      "expansions": 16486,
+      "time": 11.744208038000579,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "D R R U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "R U U R U L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "D D L D L U U R D R U U L D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "R R D L U"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L D R R U L D L U"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 17,
+          "expansions": 1253,
+          "path": "R D R D L L U R U L L D R D L U U"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "R R D D L U R R D L U U L D D R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "R U L U R D L D R U U L D R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "U U L L D L U R R R D D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "U L L D R U R D L D R U L L U"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 30,
+          "expansions": 9753,
+          "path": "L U R D R U L L D D R D R R U L D L U U R D L L U R R D R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 1,
+      "success": true,
+      "moves": 50,
+      "expansions": 4522,
+      "time": 3.324105588000748,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 50,
+          "expansions": 4522,
+          "path": "U R D R R U L L U L D R D D L U U R D D R U R U U L L D L U R D D D R R U L U R D L U L L D D R R R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 2,
+      "success": true,
+      "moves": 94,
+      "expansions": 4639,
+      "time": 3.1779864849995647,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 222,
+          "path": "U R U L U R D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "D L L U U R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "D R D L U R U L D L U R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "R U R D D L L U U L D R U R D L L U R D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "L D D R U L U R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "R R U L D R D L U U R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "D L L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R D D L L U R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "U R D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 2,
+          "expansions": 4,
+          "path": "L D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 2,
+      "success": true,
+      "moves": 100,
+      "expansions": 5873,
+      "time": 4.12989840299997,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "U U U R R D L L U R D L L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "D R D L U R U L D L U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "R D R U L D L U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L D R D L U U R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "L U L L D D R U L U R R D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 20,
+          "expansions": 1522,
+          "path": "L D L L U R D R R U L L L D R R R U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 2,
+      "success": true,
+      "moves": 126,
+      "expansions": 7896,
+      "time": 5.353273224000077,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 4,
+          "expansions": 24,
+          "path": "L U R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "U R R U L L D R U L D D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "U L U R R D L U L D R D L U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "U U R R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "D D L U R U L D L U R R D L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "U U U R D L D D R U U U L L"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 18,
+          "expansions": 1295,
+          "path": "D D R R U R D D L L U R D L U L U U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 17,
+          "expansions": 1195,
+          "path": "D R U R R D L L U R D L L U R R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 6,
+          "expansions": 153,
+          "path": "D D R U L U"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "D R D L L U U U R R D D L U U L D D D R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 2,
+      "success": true,
+      "moves": 48,
+      "expansions": 4322,
+      "time": 3.038206398001421,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 48,
+          "expansions": 4322,
+          "path": "U R R U L U R D L L L D R U U R D D L D R U L D L U U U R D D L U R R R D D L U U R D L L D R R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 3,
+      "success": true,
+      "moves": 72,
+      "expansions": 3911,
+      "time": 2.6719653899999685,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "L U R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "D R U L D R D L U L D R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "R U R U L D L U R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "D D L U R D R U L U R D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 17,
+          "expansions": 1222,
+          "path": "L D L D R U U U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D R R U L L D R U R D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "L D L U R R"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 3,
+      "success": true,
+      "moves": 60,
+      "expansions": 2581,
+      "time": 1.6700949189998937,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "R D R U L D L U R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "L D D D R U U L D R U L U R D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D L U U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "R R U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R D R U U L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 6,
+          "expansions": 153,
+          "path": "R D L L U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 3,
+      "success": true,
+      "moves": 136,
+      "expansions": 8640,
+      "time": 5.9809103080006025,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "R D L U"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "R D R D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 4,
+          "expansions": 17,
+          "path": "L U U L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "R R U L D L U R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "L L D R R U L D R U R D L U L D R U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "R D D L D R U U U"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 195,
+          "path": "L L L D R U R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "D L L U R D R U L L D D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 22,
+          "expansions": 1722,
+          "path": "D R R U R U U L D R D L U L D R D L U U R U"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "D R D D L U U R D L U U R D D L D R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 30,
+          "expansions": 2495,
+          "path": "L L L U U R R U L D D D R U U L D R U L U R D L L D R R D R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 3,
+      "success": true,
+      "moves": 42,
+      "expansions": 3753,
+      "time": 2.759817114998441,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 42,
+          "expansions": 3753,
+          "path": "D D R U U L U L D R U R R D L L U R R D L D L U U L D D R U R D D L U U U R D D R D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 4,
+      "success": true,
+      "moves": 90,
+      "expansions": 4978,
+      "time": 3.319777835000423,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 10,
+          "path": "L U L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 222,
+          "path": "D D L U U R D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "R R D L U L D R D L U L D R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "U R U R D L U L D R U L L D R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "U L U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 19,
+          "expansions": 1395,
+          "path": "D R D R R U L D L U R U L D L U R R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R D D L L U R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "R U L L D R D L U U R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "R D D L U R U L D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 4,
+      "success": true,
+      "moves": 134,
+      "expansions": 7693,
+      "time": 4.934470231000887,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L L U R D L L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 222,
+          "path": "D D R U U L D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R D R U U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "R R D L L U R D L L U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "L D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "R R R U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "D L L U R D L L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 18,
+          "expansions": 1295,
+          "path": "U R D R U R D L U L L D R R R U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 17,
+          "expansions": 1222,
+          "path": "L L U R D R R U L L L D R R U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 4,
+      "success": false,
+      "moves": -1,
+      "expansions": 18513,
+      "time": 13.34181258100034,
+      "reason": "Worker failed to solve piece 8 at step 14",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 4,
+          "expansions": 24,
+          "path": "L L D L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "D R U L U R D D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "R U U U L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "D L D R R U L D L U R U"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 21,
+          "expansions": 1622,
+          "path": "L D R U R D L D R U R D L L U R U L D L U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 18,
+          "expansions": 1295,
+          "path": "R D D R U L D L U R R D L U U L D D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 20,
+          "expansions": 1522,
+          "path": "U R R R U L L D R D L U L D R R U U R D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "D D L U R U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "L D R D L U R U L D D R U L U"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 22,
+          "expansions": 1753,
+          "path": "R D L U L D R D L U U R R D D L U U R D L U"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 4,
+      "success": true,
+      "moves": 56,
+      "expansions": 5122,
+      "time": 3.708427943998686,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 56,
+          "expansions": 5122,
+          "path": "D L L U R D D L L U R U U R D L L U R R D L L D R R D R U U L L D R R U L L D D R R U U L L D R D L L U R D R R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 5,
+      "success": true,
+      "moves": 102,
+      "expansions": 5333,
+      "time": 3.6454127420001896,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R D R U U L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "L L U R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "D D L U R U L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "U R R D L U L D R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 26,
+          "expansions": 2153,
+          "path": "R D R U L D L U R U L D L U R R U L L D D R U U R D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "L D R U L L D R D L U U R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "R R U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L D L U R D R U L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "D L U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "R D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 3,
+          "expansions": 7,
+          "path": "L U L"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 5,
+      "success": true,
+      "moves": 114,
+      "expansions": 6441,
+      "time": 4.253969692001192,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 19,
+          "expansions": 1453,
+          "path": "R D D R U L D L U R U L D L U R U L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "R U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R D R U U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "L L D R R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "D R D L U R U L D L U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R R D L L U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "R U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "L L D L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "D L U R D R U L L D R U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 5,
+      "success": true,
+      "moves": 164,
+      "expansions": 10655,
+      "time": 7.260450097001012,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "U L D R U R D L"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 10,
+          "expansions": 553,
+          "path": "D R U L U R R D L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "L D L U R U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "R R R D L L U R D L U L D R"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "U R U U L D D R U L D R D L U R U L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "D R U L U R D D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "U U R D L L U R D R U L D D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 18,
+          "expansions": 1353,
+          "path": "R U L L U R D L D R U U L D R R D L"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "L L"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "R U R R D D L U R U L L D L"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 22,
+          "expansions": 1722,
+          "path": "R R D L U U U R D L D R U U L D D D R U L L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "U R U L D D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 22,
+          "expansions": 1722,
+          "path": "D R R R U L L U R D D L L U R R U L D R R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 5,
+      "success": true,
+      "moves": 56,
+      "expansions": 5153,
+      "time": 3.7661647499990067,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 56,
+          "expansions": 5153,
+          "path": "R U L L D R D R R U U L D L D R D R U U L D D L L U R R D L L U R R R D L U U U L D L D R U R U L L D D R D R R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 6,
+      "success": true,
+      "moves": 92,
+      "expansions": 5237,
+      "time": 3.5337220809997234,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 4,
+          "expansions": 24,
+          "path": "U L D R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 222,
+          "path": "R U U L U R D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "D L L U U R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "U L D R R R U L D L U R R D L L L U R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 17,
+          "expansions": 1253,
+          "path": "D L D R R R U L D L U R D L L U R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 17,
+          "expansions": 1253,
+          "path": "D R U L U R R U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "L L D R U U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "R R D L U L D R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 6,
+      "success": true,
+      "moves": 116,
+      "expansions": 6288,
+      "time": 4.006923130000359,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "R U U R U L L D R U L D L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "D R U L D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "D R R U U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 19,
+          "expansions": 1453,
+          "path": "D L D L U U R D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "R U R R D L L U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D L D R R U U L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "D R U L D L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "R D L U R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "D L L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "L U R D R R U L L L D R R U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 6,
+      "success": true,
+      "moves": 156,
+      "expansions": 10109,
+      "time": 6.806040245999611,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "R U U R D D L U"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "D L L U R D R U L U R R D L"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "U R U L L D R D L U L D R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 6,
+          "expansions": 153,
+          "path": "U L U R D D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "D L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 10,
+          "expansions": 495,
+          "path": "R U U U R D L D D L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 14,
+          "expansions": 895,
+          "path": "R U U U R R D L U L D D D L"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 12,
+          "expansions": 695,
+          "path": "R U U R R U L D L D D L"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 18,
+          "expansions": 1295,
+          "path": "R R U L D R R U L D L U R R D L L L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 24,
+          "expansions": 1895,
+          "path": "R R U R D L L U U R U R D D L U R U L D L D D L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 11,
+          "expansions": 595,
+          "path": "U R R D L U L D R R U"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 24,
+          "expansions": 1953,
+          "path": "R U U L D D R D L U U R D L D R U L U U R D D D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 6,
+      "success": true,
+      "moves": 46,
+      "expansions": 4122,
+      "time": 3.050233459000083,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 46,
+          "expansions": 4122,
+          "path": "L U R R D R U U L D R U U L D L D D R R U U U L D D L D L U R U R U L D L U R R D R D L D R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 7,
+      "success": true,
+      "moves": 100,
+      "expansions": 6270,
+      "time": 4.404023852001046,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 11,
+          "expansions": 595,
+          "path": "U U L L L D R D L U U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 8,
+          "expansions": 295,
+          "path": "D R R U L D L U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 14,
+          "expansions": 895,
+          "path": "R R D D R U L D L U R U L D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 26,
+          "expansions": 2153,
+          "path": "L U R D L D R D R R U L D L U R U L D L U R U L D R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "D R D R U L D L U R U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "R D R U U U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "R U L D L U R R D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 7,
+      "success": true,
+      "moves": 142,
+      "expansions": 8650,
+      "time": 5.807187570999304,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 15,
+          "expansions": 995,
+          "path": "L U R U L D L U R U L D L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "R D D R U L D L U R U L D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "D L D R U L U R D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "R R R U L D L U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D L D R R U U L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "R U L D R D L U U R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "L D L L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D R R U L D L U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D L L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 18,
+          "expansions": 1295,
+          "path": "U R D R U R D L U L L D R R R U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 17,
+          "expansions": 1222,
+          "path": "R U L D L L U R R R D L L U L D R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 7,
+      "success": true,
+      "moves": 136,
+      "expansions": 8763,
+      "time": 5.981437033000475,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 5,
+          "expansions": 41,
+          "path": "L L U R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 24,
+          "path": "L U U R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "R U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 3,
+          "path": "L L"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "L D D R D R U L L D R U R D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 24,
+          "expansions": 1922,
+          "path": "L U L U R D R U U R D L L U R D R U L D D L U L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 20,
+          "expansions": 1522,
+          "path": "U R D R D R D L L U R U L D L U R U L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 2,
+          "expansions": 4,
+          "path": "D R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "U R D L U L D R R U L D L U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "R D D L U R U L D D R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "R U R D L L U R R D L U R"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 24,
+          "expansions": 1922,
+          "path": "L L D L U U R U R D L D R U U L D L D D R R U R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 7,
+      "success": true,
+      "moves": 52,
+      "expansions": 4695,
+      "time": 3.3218230999991647,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 52,
+          "expansions": 4695,
+          "path": "L U R D L L U U L D D R U L U R D R U U L D D R U U L D R R U L D L L U R R D L D D R U R D L L U R D R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 8,
+      "success": true,
+      "moves": 96,
+      "expansions": 5288,
+      "time": 3.6392985029997362,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 8,
+          "expansions": 295,
+          "path": "U U L L U L D R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 10,
+          "expansions": 553,
+          "path": "U L D R R U L D L U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 3,
+          "path": "R D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 22,
+          "expansions": 1753,
+          "path": "U L D R U R D D R U L D L U R U L D L U R D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 18,
+          "expansions": 1353,
+          "path": "R R D L U L D R U L L D R D L U U R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "U R R D L U L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "D D R U U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "R D L U"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "U R D D R U U L L D R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "R D L U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 8,
+      "success": true,
+      "moves": 96,
+      "expansions": 5084,
+      "time": 3.327627205999306,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 15,
+          "expansions": 995,
+          "path": "U L U R U L L D R U L D L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "D L D R R U U L D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "D L U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "L D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "R D L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "D R U L D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "U R R D L U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "L U R D R R U L L L D R R U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 8,
+      "success": true,
+      "moves": 158,
+      "expansions": 10267,
+      "time": 6.949101927999436,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 10,
+          "expansions": 495,
+          "path": "L L U R D R U U L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L L D R U L U R D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R D L U L D R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 4,
+          "expansions": 24,
+          "path": "R U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 19,
+          "expansions": 1395,
+          "path": "U U U L D R D L U U R D D D L U L D R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "U L U U L D R D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "U R R U L L D R U L D L U R D R U L D D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "R U U L D R D L L U R U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "R D D L L D R R U L D L U R R U"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "L L D L D R U R D L L U R U R R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "L U R D L D R U U L D R D L"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 22,
+          "expansions": 1753,
+          "path": "L L D R R R U L D L U R R D L L L U R R D R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 8,
+      "success": true,
+      "moves": 46,
+      "expansions": 4095,
+      "time": 2.9697510940004577,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 46,
+          "expansions": 4095,
+          "path": "U U U L D L D R R U L L L D R R R U L L D D L U U R U L D R D D R U R U U L D L D D R U R D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 9,
+      "success": true,
+      "moves": 84,
+      "expansions": 4617,
+      "time": 3.0376038679987687,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "R R R U L D L U R D L L U R"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 16,
+          "expansions": 1153,
+          "path": "R U L D R D L U R D D L U L D R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "R R U L L L D R R U L D L U R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R R U L U R D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "L U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "L D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "D R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 10,
+          "path": "U U R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "D L L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 9,
+      "success": true,
+      "moves": 100,
+      "expansions": 5520,
+      "time": 3.700872003999393,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "R R U L D R U U L D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 17,
+          "expansions": 1253,
+          "path": "D D L U R D R U L U R D R U U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 21,
+          "expansions": 1653,
+          "path": "D L L D R U L U R D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "D R U L D L U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "R U R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "L L D R U L D L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R R D L L U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "R D L U R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 9,
+      "success": true,
+      "moves": 206,
+      "expansions": 14651,
+      "time": 10.179963761998806,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "D R U L U R D R U L U R D"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "L D R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "D R U L D L U R U L L D R D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 20,
+          "expansions": 1522,
+          "path": "U R D R U U U L D D R U L U R D L D L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "R U U L D D L U R U L D D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 4,
+          "expansions": 17,
+          "path": "R R U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "L U L D D R U L U R D R"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "L L U L D D R U L U R D R R"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 22,
+          "expansions": 1722,
+          "path": "L L D L U R U R D D L U R U L D L D R U R R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 26,
+          "expansions": 2122,
+          "path": "D L L L U R D R U L U R D R U L D D R U U L L D L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 18,
+          "expansions": 1295,
+          "path": "R R U U R U L L D R U R D L D D L L"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 26,
+          "expansions": 2095,
+          "path": "R U R U R U L L D R U R D L D L U L D R D L U U R U"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 21,
+          "expansions": 1622,
+          "path": "R D R D D L U R U L D L U R U L D D R D R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 9,
+      "success": true,
+      "moves": 58,
+      "expansions": 5322,
+      "time": 3.902209032999963,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 58,
+          "expansions": 5322,
+          "path": "R R R U L U L D D R U U L D D L U R D R D L U L D R U L U U R D D R R D L U R U U L L D D R R U U L L L D D R R R D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 10,
+      "success": true,
+      "moves": 127,
+      "expansions": 7584,
+      "time": 5.168727182999646,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 10,
+          "expansions": 553,
+          "path": "R R U L D R U U L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L L D R U L U R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "U R R D L U L D R D L L U R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "R R D L U L D R D L L U R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 19,
+          "expansions": 1453,
+          "path": "D L U R U L U R D L D D R U U U L D R"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 18,
+          "expansions": 1353,
+          "path": "D D R R U L D L L U R R D L U L D R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "R U L U R R U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "D L U R D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 10,
+          "path": "L U L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D R R U L L D R U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "D L U L D R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 10,
+      "success": true,
+      "moves": 133,
+      "expansions": 7515,
+      "time": 4.890145176999795,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "L D R U U L D R U U L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "R D D R U U L D R U U L D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "R R D L U R U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "D D R U U U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "D L L L U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "R D R U L D L U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D L D R R U U L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "R R D L L U R D L L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R R D L L U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "D L L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "R R U L D L L U R R R D L L U L D R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 10,
+      "success": true,
+      "moves": 169,
+      "expansions": 10954,
+      "time": 7.533483735998743,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "L D R U U L D R U U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "D D R R R U L L D R U L L D R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "U U L U R R D L U L D R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 6,
+          "expansions": 153,
+          "path": "U R D D L U"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "U R R D L"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "L U L D R R D L L U U R D D R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "R D L U U U R D D L U R U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 18,
+          "expansions": 1353,
+          "path": "R U L D D D R U L U R D L U U R D L"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D D L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "R R U L D L U R R D L U U L D D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "R U U L D R D L U U R D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "L D L U U R U R D L D R U U L D L D D R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "U R D R U L L D R U R D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 10,
+      "success": true,
+      "moves": 53,
+      "expansions": 4853,
+      "time": 3.4340857669994875,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 53,
+          "expansions": 4853,
+          "path": "U L D R U U R R D D L U U R D D L D R U L L D R U L U U L D D D R U U L D R U U L D D R U R U R D D L D R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 11,
+      "success": true,
+      "moves": 97,
+      "expansions": 5580,
+      "time": 3.9379056449997734,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "D L U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "R R R U L D L U U R D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "L L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "D R U U R D D L L U R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 26,
+          "expansions": 2153,
+          "path": "R D R U L D L U R U L D L U R R U L L D D R U U R D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "R U L D R D L U U R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "L D L U R R D L U L D R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "R D L U R U L D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "U L D R D L U U R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 11,
+      "success": true,
+      "moves": 101,
+      "expansions": 6124,
+      "time": 4.211182347000431,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 18,
+          "expansions": 1353,
+          "path": "R D R U L D L U R U L D L U R U L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 10,
+          "path": "R U R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "D D R D L U U R D L U R U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "D D R U L D L U R U L D L U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 17,
+          "expansions": 1253,
+          "path": "L D L U R D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "D R U L D L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D R R U L D L U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "D L L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 11,
+      "success": true,
+      "moves": 137,
+      "expansions": 8218,
+      "time": 5.759269006000977,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 18,
+          "expansions": 1353,
+          "path": "R D R U L D L U R U L D L U R U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 222,
+          "path": "R U R D R U L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "D D D L U R U L D L U R"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "R D R D L U L D R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "L U R D L L U R R D L U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 6,
+          "expansions": 153,
+          "path": "R R D L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 10,
+          "path": "U L U"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "D D L D L U R R D L U L D R U R U U"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "D D R D L U U U"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "D L D R U R D L L U R U"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "R D D L U R U L D D R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 20,
+          "expansions": 1495,
+          "path": "L U U U L D D R U L U R D D L U R D D R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 11,
+      "success": true,
+      "moves": 53,
+      "expansions": 4853,
+      "time": 3.6179257859985228,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 53,
+          "expansions": 4853,
+          "path": "D L U R D R U R U L L U R D D R D L U R U U L D L D R R U L L D L U R D R D R U U L U L L D R U R D D D R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 12,
+      "success": true,
+      "moves": 107,
+      "expansions": 6075,
+      "time": 4.1100207890012825,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "D L U R D R U L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 6,
+          "expansions": 153,
+          "path": "R D L L U R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "R R D L L U R U L D L U R R D D L L U R"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "D D R R U L L D R U L L D R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 17,
+          "expansions": 1222,
+          "path": "U L U R R R D L L U R D L U L D R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 10,
+          "expansions": 553,
+          "path": "U U R R D L U L D D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "D R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "U L U R D R U L L D R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "R U L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "R U L D R D L U U R D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 12,
+      "success": true,
+      "moves": 99,
+      "expansions": 5439,
+      "time": 3.7618479809989367,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "D R R U L L D R U L D L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "D L D R R U U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "L D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 6,
+          "expansions": 153,
+          "path": "R D L L U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D L D R R U U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "D R R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "D L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "R R U L D L L U R R R D L L U L D R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 12,
+      "success": true,
+      "moves": 161,
+      "expansions": 10640,
+      "time": 7.374242280000544,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "D D R R U L L D R D L L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "U R R U L D L U R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "D D L U R D R U L U R D"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 4,
+          "expansions": 24,
+          "path": "L D L U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "R D R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "U L L L U R D R U L L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 11,
+          "expansions": 595,
+          "path": "D D D R U L U R D D R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "R U U L U L L D R U R D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 18,
+          "expansions": 1353,
+          "path": "L L D R R D L U U R D L D R U L L U"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "D D R U U R D L L U R D R U L D D L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 24,
+          "expansions": 1895,
+          "path": "R R U U R D L U L D R R U L D D L L U R U L D D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 25,
+          "expansions": 1995,
+          "path": "U R U R D R D L L U U R R D L L U R D L L D R R R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 12,
+      "success": true,
+      "moves": 55,
+      "expansions": 5022,
+      "time": 3.6451923919994442,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 55,
+          "expansions": 5022,
+          "path": "R D R U L D D R U L L D L D R R U L D R R U L U L D L D R R R U L L L D R U U L U R R R D L L L U R R D D D R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 13,
+      "success": true,
+      "moves": 107,
+      "expansions": 6744,
+      "time": 4.47636514900114,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 20,
+          "expansions": 1522,
+          "path": "U U L D R D L U L D R D L L U R R U U R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 15,
+          "expansions": 995,
+          "path": "L D D D R U L U R D L U U R D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "L U L D D L U U R R D L L D R"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 17,
+          "expansions": 1253,
+          "path": "D R R U L D L L U R R D L U L D R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "U R U R D L L U R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D L U R R D L U L D R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "D R U L U R D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "L U R D L D R U U L D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 13,
+      "success": true,
+      "moves": 133,
+      "expansions": 7705,
+      "time": 5.092230412999925,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "U L L D L U R U L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 222,
+          "path": "D R R U U L D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "D R R U U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 19,
+          "expansions": 1453,
+          "path": "D L D L U U R D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "R R R U L D L U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D L L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 17,
+          "expansions": 1222,
+          "path": "R D L U R D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "R R D L L U R D L L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D R R U L D L U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "R R U L D L L U R R R D L L U L D R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 13,
+      "success": true,
+      "moves": 135,
+      "expansions": 8470,
+      "time": 5.651205789999949,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "L L D R U L U R D R U L U R D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 222,
+          "path": "D L L U U R D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "D R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 11,
+          "expansions": 595,
+          "path": "L U L U U L D R D L U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "R U R D L D R U U L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 22,
+          "expansions": 1722,
+          "path": "R D R D D L L U R R U L D L U R U L D L U R"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 21,
+          "expansions": 1622,
+          "path": "D D D R R U L D L L U R R R D L L U L D R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 222,
+          "path": "R U U L D R D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "L U R U L D D R U L U R D L"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "R R U L D D R U L U R D L L"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D R R U L D L U R R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 13,
+      "success": true,
+      "moves": 51,
+      "expansions": 4622,
+      "time": 3.3180146729991975,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 51,
+          "expansions": 4622,
+          "path": "U L L D L U R D R R U U L L L D D R D R U L U U R D R D L L U R R D L L U R U R D D L D L L U R R R D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 14,
+      "success": true,
+      "moves": 85,
+      "expansions": 4777,
+      "time": 3.1370955839993258,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "L U R D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 10,
+          "expansions": 553,
+          "path": "U R D D L L U U R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "R D L L U R D L L U R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "R U R D D L L U U L D R U R D L L U R D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "R R U L D R D L U U R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L D D L U R U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "D R R U U L D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 10,
+          "expansions": 553,
+          "path": "L D R U R D L L U R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 14,
+      "success": true,
+      "moves": 95,
+      "expansions": 5087,
+      "time": 3.228353139000319,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "R U L L D R U L D L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "R D R U L D L U R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "D L D R R U U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "R U L D R D L U U R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "D L U R D L L U R D L L U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D R D L U R U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "D R R U U L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "L L D R R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 6,
+          "expansions": 153,
+          "path": "R D L L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 14,
+      "success": true,
+      "moves": 161,
+      "expansions": 13962,
+      "time": 9.78289500199935,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "D L L U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "U R R R D L L U R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "D D R U L L L D R R U L D L U R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "R D L U R R D L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D L U R U L D D R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "R U U L U R D D D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 14,
+          "expansions": 895,
+          "path": "U L L U R D R U L L D R R D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 22,
+          "expansions": 1695,
+          "path": "L L U L U U R D L D R U R D L D R U L U U L"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 8,
+          "expansions": 295,
+          "path": "R D D R U L U L"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 12,
+          "expansions": 695,
+          "path": "D R R U L D L U R R D D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 22,
+          "expansions": 1753,
+          "path": "R D L U U U R D L D R U L D D R U L U R U L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 28,
+          "expansions": 5822,
+          "path": "D R D D L U R U L D L U U L D R R U L D L U R D D R D R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 14,
+      "success": true,
+      "moves": 47,
+      "expansions": 4253,
+      "time": 3.112826506001511,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 47,
+          "expansions": 4253,
+          "path": "R D L D L U L U R R R U L L L D R R R U L L L D R R R U L D D R U U L L D R D L D R R U L D R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 15,
+      "success": true,
+      "moves": 97,
+      "expansions": 5499,
+      "time": 3.5811389979990054,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "L D R U L U R D L U U R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "D L U R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "R U L D L U R R D D L L U R"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "D D R U L L D R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 17,
+          "expansions": 1222,
+          "path": "U L U R R R D L L U R D L U L D R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "R D R U U U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L D D L U R U L D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D R R U L D L U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 6,
+          "expansions": 153,
+          "path": "D R U U L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 15,
+      "success": true,
+      "moves": 133,
+      "expansions": 7302,
+      "time": 4.7397099469999375,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "U R U L D L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 15,
+          "expansions": 1022,
+          "path": "L D D D R U U L D R U L U R D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "D R R U U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 19,
+          "expansions": 1453,
+          "path": "D L D L U U R D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "D L D R U U L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "R R R D L U R U L D L U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "R D L U R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "L D D L U R D R U L U R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "L D L L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "D R U L D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 3,
+          "expansions": 10,
+          "path": "R U R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "D L L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "R R U L D L L U R R R D L L U L D R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 15,
+      "success": true,
+      "moves": 155,
+      "expansions": 10122,
+      "time": 7.034841972999857,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "R D L U"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "U U R R D L U R D R U L"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "D R D L U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "L U R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "L D R R D L U R U L D L U R"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "R D D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 17,
+          "expansions": 1195,
+          "path": "L U L U R U L L D R U R D L D R D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "L L U R D R U U L D L U U R D R D D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "L L U U R D D L U R U L D D R R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 24,
+          "expansions": 1922,
+          "path": "L L U R D R U U L L U R D D L U R U L D R R D D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 27,
+          "expansions": 2222,
+          "path": "U R U L L D D R R U L D L L U R R D L U L D R U U R R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "L D D R U L U R D D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 15,
+      "success": true,
+      "moves": 49,
+      "expansions": 4453,
+      "time": 3.2828250999991724,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 49,
+          "expansions": 4453,
+          "path": "D R U L U U L D D D R R U R D L U L U R R U L L D R D R U L D L L U R D L U U R D R U R D L D R D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 16,
+      "success": true,
+      "moves": 87,
+      "expansions": 3908,
+      "time": 2.5382697290006035,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R D L U L D R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "U U U R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 10,
+          "expansions": 553,
+          "path": "D D L U R U L L D R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "U L U R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "R D L U R R D L L U R D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "D D R U U U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L L D D R U U L D"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R D L U U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "L U L D D R U L U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "R D L U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 16,
+      "success": true,
+      "moves": 121,
+      "expansions": 6587,
+      "time": 4.276214147999781,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "U U R D L L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 222,
+          "path": "R R D L L U R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "D L D R R U U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 17,
+          "expansions": 1253,
+          "path": "L D L U R D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "R R U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "R R D L U R U L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "L L D R R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "L D"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 11,
+          "expansions": 595,
+          "path": "U R D R U L L D R U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D L L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 9,
+          "expansions": 395,
+          "path": "R U R R D L U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "L U R D R R U L L L D R R U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 16,
+      "success": true,
+      "moves": 167,
+      "expansions": 11085,
+      "time": 7.6542737079998915,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "D L U R"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "D L U U R D L D R U R D L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "U U U R R D L L U R"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 3,
+          "expansions": 10,
+          "path": "D D L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "U L U"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 22,
+          "expansions": 1695,
+          "path": "R R R D L U L D D D R U U L D R D L U U U L"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 12,
+          "expansions": 695,
+          "path": "D D R R U R D L L L U U"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 21,
+          "expansions": 1595,
+          "path": "D D R U U R D D D L L U U U R D D D R U U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 24,
+          "expansions": 1953,
+          "path": "D R U L D L U U L D R R R D L U U L D L U R D D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "R U U R D D L U R U L D D L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 10,
+          "expansions": 553,
+          "path": "R R U L U R D D L L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "R R U L U R D D L U U L D R D L U U R D"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "R D D L U R U L D D R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 16,
+      "success": true,
+      "moves": 43,
+      "expansions": 3853,
+      "time": 2.73256392499934,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 43,
+          "expansions": 3853,
+          "path": "L U R R R D D L U U L D L D R R U L L D R R U R U L L U R R D L D L U L U R R R D D D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 17,
+      "success": true,
+      "moves": 91,
+      "expansions": 4625,
+      "time": 3.2615353439996397,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 16,
+          "expansions": 1095,
+          "path": "D L D L D R U L U R D R U U L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "L U L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 10,
+          "expansions": 495,
+          "path": "D R D D L U R U L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 20,
+          "expansions": 1495,
+          "path": "R U R U L D L U R R U L L D D R U U R D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L L D R D L U U R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "U R D R U L L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "D R U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "R U R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "D L L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "D R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 17,
+      "success": true,
+      "moves": 103,
+      "expansions": 5417,
+      "time": 3.665814792000674,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 16,
+          "expansions": 1095,
+          "path": "D D L U R U L L D R U L D L U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "D L D R R U U L D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "D D R U L U R D R U U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "L D D L U R U L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "R R U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "R U R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "L D L D R R U L U R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 10,
+          "expansions": 522,
+          "path": "D L L U R D L L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "D R U L D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 3,
+          "expansions": 10,
+          "path": "R U R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 18,
+          "expansions": 1295,
+          "path": "U L D L L U R D R U L L D R R U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 17,
+      "success": true,
+      "moves": 185,
+      "expansions": 12401,
+      "time": 8.562844426000083,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 3,
+          "expansions": 7,
+          "path": "D D D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 11,
+          "expansions": 595,
+          "path": "L U L U L D D R U L U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "R R R U L D L U R D L L U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "R R D L U"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "L D R D D L U R U L D D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 16,
+          "expansions": 1122,
+          "path": "U R R U L D D R U L U R D L L D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 17,
+          "expansions": 1222,
+          "path": "U U R U R D D L U L D D R U R U U"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 18,
+          "expansions": 1295,
+          "path": "D L L D R D L U U R R D D L U R U U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 22,
+          "expansions": 1695,
+          "path": "L L D L D D R U L U R D R U L U R D D L D L"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 11,
+          "expansions": 595,
+          "path": "U R R D L U L D R R U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "R U U L D R D L U U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 24,
+          "expansions": 1895,
+          "path": "L D L L D R R R U U L L D R R U L D R D L L L U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 21,
+          "expansions": 1622,
+          "path": "D R D R R U L D L U R U L D L U R R D R D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 17,
+      "success": true,
+      "moves": 49,
+      "expansions": 4395,
+      "time": 3.210374057000081,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 49,
+          "expansions": 4395,
+          "path": "D L L U R D D L U L D R D R U R U U L L D D R U U L D D D L U U R D R R U U L L L D R D D R U R D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 18,
+      "success": true,
+      "moves": 115,
+      "expansions": 6611,
+      "time": 4.4678329230009695,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 24,
+          "path": "U U U L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "R D L U R R D L L U R D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "D R U L D L U R D L L U R"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "D L D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 23,
+          "expansions": 1795,
+          "path": "R R U L D L U R U L U R D L D D R U U U L D R"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "U R R D L U L D R D L U L D R D L U U R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 753,
+          "path": "D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "D D R U U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 8,
+          "expansions": 353,
+          "path": "U R R D L U L D"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "R R D L L U R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 4,
+          "expansions": 35,
+          "path": "R D L U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 18,
+      "success": true,
+      "moves": 131,
+      "expansions": 7348,
+      "time": 4.978255889000138,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "L U R U L D L U R U L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "R U R R D L L U R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "L D L D R R U L U R D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 17,
+          "expansions": 1253,
+          "path": "L D L U R D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "D R R U L D L U R D L L U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D R D L U R U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D L U U R D R U L L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "R D L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "D R U L D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L U R R D L U L D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 9,
+          "expansions": 395,
+          "path": "R U R D R U L L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "R R U L D L L U R R R D L L U L D R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 18,
+      "success": true,
+      "moves": 157,
+      "expansions": 10696,
+      "time": 7.328010007999183,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 24,
+          "path": "U U U L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 8,
+          "expansions": 322,
+          "path": "D D D R U U L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 14,
+          "expansions": 895,
+          "path": "R U U U R D L D R R U L U L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 722,
+          "path": "L D D R R U L D L U R R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 18,
+          "expansions": 1353,
+          "path": "L L D D R U U L D R U U L D D R U R"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 9,
+          "expansions": 453,
+          "path": "D D L U R D R U L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 10,
+          "expansions": 553,
+          "path": "U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 3,
+          "expansions": 15,
+          "path": "D L U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "R U L U R D D L U U R R D L L U R D R U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 12,
+          "expansions": 695,
+          "path": "L D D R U L U R D D L L"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 20,
+          "expansions": 1553,
+          "path": "D R R U L D L L U R R R D L L U L D R U"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 25,
+          "expansions": 2553,
+          "path": "R D R U L L U R R U L D R D L U U R D L L D R R D"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 18,
+      "success": true,
+      "moves": 53,
+      "expansions": 4822,
+      "time": 3.4301925220006524,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 53,
+          "expansions": 4822,
+          "path": "L U R R U L L D L U R D R R U L U R D L L U R D L D R D L U R R U U L L L D R U R D L D L D R R U L D R R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 19,
+      "success": true,
+      "moves": 117,
+      "expansions": 6979,
+      "time": 4.766907089000597,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 6,
+          "expansions": 122,
+          "path": "D L L L U R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "U U L D R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "R R D D L U R U L D L U U R D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 10,
+          "expansions": 553,
+          "path": "U R D D L L U U R D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 26,
+          "expansions": 2153,
+          "path": "D D R U L D L U R U L D L U R R U L L D D R U U R D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 11,
+          "expansions": 653,
+          "path": "D L U L D R D L U U R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 19,
+          "expansions": 1453,
+          "path": "L D D R U L U R R U L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L L D R D L U U R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "R D L U R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L D D R U L U R D"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "static",
+      "case": 19,
+      "success": true,
+      "moves": 145,
+      "expansions": 8553,
+      "time": 5.76188723300038,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "L L D L U R U L D R U U L D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "R U R R D L L U R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 13,
+          "expansions": 822,
+          "path": "D D D R U U L D R U U L D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 21,
+          "expansions": 1653,
+          "path": "D L L D R U L U R D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 5,
+          "path": "L D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 5,
+          "expansions": 56,
+          "path": "R R U L D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 253,
+          "path": "D R R U U L D"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 17,
+          "expansions": 1253,
+          "path": "L D L U R D R U L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 14,
+          "expansions": 953,
+          "path": "R D R U L L D R U L D L U R"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 5,
+          "expansions": 73,
+          "path": "D R U L D"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 9,
+          "expansions": 422,
+          "path": "L U R D R U L L D"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 9,
+          "expansions": 395,
+          "path": "R U R R D L U L D"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 18,
+          "expansions": 1322,
+          "path": "R R U L D L L U R R R D L L U L D R"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            15,
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "random",
+      "case": 19,
+      "success": true,
+      "moves": 219,
+      "expansions": 15845,
+      "time": 10.963535158000013,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 222,
+          "path": "L U L U L D R"
+        },
+        {
+          "pieces": [
+            8
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "D D L U R D R U L U R D R U L"
+        },
+        {
+          "pieces": [
+            13
+          ],
+          "moves": 15,
+          "expansions": 1053,
+          "path": "L L U R R D D L L U R D D L U"
+        },
+        {
+          "pieces": [
+            11
+          ],
+          "moves": 7,
+          "expansions": 222,
+          "path": "R R D R U L D"
+        },
+        {
+          "pieces": [
+            10
+          ],
+          "moves": 11,
+          "expansions": 622,
+          "path": "L U L U U R D L D R U"
+        },
+        {
+          "pieces": [
+            15
+          ],
+          "moves": 17,
+          "expansions": 1253,
+          "path": "R R D L U U R D D L U R D D L U U"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 13,
+          "expansions": 853,
+          "path": "R U L L D D R R U L D L U"
+        },
+        {
+          "pieces": [
+            12
+          ],
+          "moves": 26,
+          "expansions": 2153,
+          "path": "U L D D R R R U L D L U U R D L D R U R D L L L U U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 18,
+          "expansions": 1295,
+          "path": "D D R U U R D L L U R D R U L D D L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 32,
+          "expansions": 2722,
+          "path": "R R D L U R R D L L U U R R U L D R D L U U R D L L D R D L U L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 20,
+          "expansions": 1522,
+          "path": "R D R U L U U R D D D L U U R U L D D L"
+        },
+        {
+          "pieces": [
+            14
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 14,
+          "expansions": 922,
+          "path": "R U L U R D D L U R U L D R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 24,
+          "expansions": 1953,
+          "path": "D L U R D D R R U L D L U R U L L D R U R D R D"
+        },
+        {
+          "pieces": [
+            9
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "no_hrl",
+      "case": 19,
+      "success": true,
+      "moves": 53,
+      "expansions": 4822,
+      "time": 3.3834921029992984,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "moves": 53,
+          "expansions": 4822,
+          "path": "U L L D L U R D D L U U U R D D R U U L D R R U L D R D L D L U U L U R R D D D R U L L U U R D R D L D R"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "net": {
+      "manager": {
+        "attempts": 20,
+        "successes": 20,
+        "solve_rate": 1.0,
+        "avg_moves": 98.0,
+        "avg_expansions": 5448.95,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "static": {
+        "attempts": 20,
+        "successes": 20,
+        "solve_rate": 1.0,
+        "avg_moves": 114.5,
+        "avg_expansions": 6409.95,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      },
+      "random": {
+        "attempts": 20,
+        "successes": 19,
+        "solve_rate": 0.95,
+        "avg_moves": 161.05263157894737,
+        "avg_expansions": 11172.631578947368,
+        "avg_expansions_failed": 18513.0,
+        "failed_cases": [
+          4
+        ]
+      },
+      "no_hrl": {
+        "attempts": 20,
+        "successes": 20,
+        "solve_rate": 1.0,
+        "avg_moves": 50.4,
+        "avg_expansions": 4568.8,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      }
+    }
+  }
+}
