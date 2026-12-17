@@ -8,7 +8,7 @@ A Manager-Net divides a Puzzle (2x2 Rubik's Cube, 15-Puzzle, Pancake-Puzzle) in 
 
 ## Setup
 
-Uses Pyhton ≥ 3.14 and [uv](https://docs.astral.sh/uv/).
+Uses Python ≥ 3.14 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync
@@ -22,4 +22,4 @@ uv run python -m hrl_cube.scripts.evaluation.evaluate \
     --manager-model pretrained_models/cube2_manager/2026-06-21_14-01-04/model_final.pt
 ```
 
-Pretrained models are in `pretrained_models/`, test sets in  `test_sets/`, the (slightly unorganized) results are in `results/`.
+Pretrained models are in `pretrained_models/`, test sets in `test_sets/`, the (slightly unorganized) results are in `results/`.
