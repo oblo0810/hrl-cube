@@ -21,6 +21,25 @@ Run it::
                 results/env_all_manager_2026-11-23_12-22-15.json \\
         --pdb-trained results/env_all_manager_2026-11-27_13-27-52.json
 
+The thesis table uses the hard test set (random states)::
+
+    uv run python -m hrl_cube.scripts.evaluation.plots.subgoal_moves \\
+        --run results/cube2_random_net_2026-12-14.json \\
+              results/cube2_random_pdb_2026-12-15.json \\
+              results/cube2_random_pdb_variants_2026-12-17.json \\
+              results/fifteen_random_net_2026-12-14.json \\
+              results/pancake_random_net.json \\
+        --blind results/cube2_random_blind_net_2026-12-17.json \\
+                results/cube2_random_blind_pdb_2026-12-17.json \\
+                results/fifteen_random_blind_2026-12-17.json \\
+                results/pancake_random_blind_2026-12-17.json \\
+        --pdb-trained results/cube2_random_spdb_manager_2026-12-15.json \\
+                      results/cube2_random_pdb_spdb_manager_2026-12-17.json \\
+        --out <thesis>/data/subgoal_moves_hard.csv
+
+Several runs of one puzzle (e.g. one per worker) are combined. If two runs
+hold the same manager and worker, the one given first is used.
+
 Besides the CSV with every position it writes the pooled ``all`` rows of the
 DNN and SPDB workers as a Typst table for the thesis
 (``tables/subgoal_moves.typ``).
@@ -156,9 +175,13 @@ def build_table(table: list[dict], sources: list[str]) -> str:
     return "\n".join(lines)
 
 
-def by_env(paths: list[str]) -> dict[str, load.Run]:
-    runs = [load.load_run(p) for p in paths]
-    return {run.env: run for run in runs}
+def by_env(paths: list[str]) -> dict[str, list[load.Run]]:
+    """Runs per environment; one puzzle may have several (e.g. one per worker)."""
+    out: dict[str, list[load.Run]] = {}
+    for path in paths:
+        run = load.load_run(path)
+        out.setdefault(run.env, []).append(run)
+    return out
 
 
 def main() -> None:
@@ -188,12 +211,20 @@ def main() -> None:
     table = []
     for env, puzzle in ENVS.items():
         for source, condition, name, only in APPROACHES:
-            run = sources[source].get(env)
-            if run is None or (only is not None and env not in only):
+            if only is not None and env not in only:
                 continue
-            for worker in run.workers:
-                for r in rows_for(run, worker, condition, args.limit):
-                    table.append({"puzzle": puzzle, "worker": worker, "manager": name, **r})
+            taken: set[str] = set()  # workers already filled for this manager
+            for run in sources[source].get(env, []):
+                for worker in run.workers:
+                    if worker in taken:
+                        # A later run repeating a condition is skipped: the
+                        # first run given on the command line wins.
+                        continue
+                    rows = rows_for(run, worker, condition, args.limit)
+                    if rows:
+                        taken.add(worker)
+                    for r in rows:
+                        table.append({"puzzle": puzzle, "worker": worker, "manager": name, **r})
 
     out = Path(args.out or style.DEFAULT_PAPER_DIR / "data" / "subgoal_moves.csv")
     out.parent.mkdir(parents=True, exist_ok=True)

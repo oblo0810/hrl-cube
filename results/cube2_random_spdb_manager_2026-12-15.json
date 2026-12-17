@@ -1,0 +1,8080 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-15T10:52:04.921000+00:00",
+    "git_commit": "866fef5511f9ad6024eaa7408344cf3c350a1d86",
+    "env": "Cube2x2Batch",
+    "mask_dim": 8,
+    "move_names": [
+      "U",
+      "U'",
+      "D",
+      "D'",
+      "F",
+      "F'",
+      "B",
+      "B'",
+      "L",
+      "L'",
+      "R",
+      "R'"
+    ],
+    "static_schedule": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "device": "cuda",
+    "num_cubes": 100,
+    "scramble_length": null,
+    "seed": null,
+    "test_set": "test_sets/cube2x2_random",
+    "max_expansions": 10000,
+    "search_lambda": 0.6,
+    "search_batch_size": 100,
+    "worker_kinds": [
+      "net"
+    ],
+    "worker_descriptions": {
+      "net": "learned network; BWAS lambda=0.6 N=100"
+    },
+    "conditions": {
+      "backtrack": false,
+      "hybrid": false,
+      "static": false,
+      "baselines": false
+    },
+    "worker_model": "pretrained_models/cube2_worker/2026-06-19_20-16-19/model_final.pt",
+    "manager_model": "saved_manager_models/2026-12-15_11-16-53/model_final.pt",
+    "manager_blind": false,
+    "blind_ordering": null,
+    "pdb": {
+      "store": null,
+      "file": null,
+      "full_table": null,
+      "max_mask_size": 4
+    }
+  },
+  "cases": [
+    {
+      "case": 0,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        3,
+        7,
+        6,
+        4,
+        1,
+        5,
+        0
+      ]
+    },
+    {
+      "case": 1,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        6,
+        7,
+        0,
+        5,
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "case": 2,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        2,
+        5,
+        7,
+        1,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "case": 3,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        0,
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+      ]
+    },
+    {
+      "case": 4,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        5,
+        0,
+        6,
+        7,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "case": 5,
+      "scramble_length": 1000,
+      "ordering": [
+        5,
+        3,
+        4,
+        7,
+        0,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "case": 6,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        3,
+        0,
+        6,
+        1,
+        2,
+        5,
+        4
+      ]
+    },
+    {
+      "case": 7,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        0,
+        4,
+        7,
+        5,
+        2,
+        1,
+        6
+      ]
+    },
+    {
+      "case": 8,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        7,
+        0,
+        5,
+        4,
+        1,
+        6,
+        3
+      ]
+    },
+    {
+      "case": 9,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        1,
+        6,
+        4,
+        0,
+        7,
+        3,
+        5
+      ]
+    },
+    {
+      "case": 10,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        6,
+        0,
+        2,
+        7,
+        5,
+        4,
+        3
+      ]
+    },
+    {
+      "case": 11,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        1,
+        4,
+        5,
+        2,
+        7,
+        0,
+        6
+      ]
+    },
+    {
+      "case": 12,
+      "scramble_length": 1000,
+      "ordering": [
+        5,
+        6,
+        0,
+        1,
+        2,
+        4,
+        3,
+        7
+      ]
+    },
+    {
+      "case": 13,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        1,
+        3,
+        6,
+        2,
+        0,
+        5,
+        7
+      ]
+    },
+    {
+      "case": 14,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        2,
+        0,
+        4,
+        7,
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "case": 15,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        4,
+        6,
+        1,
+        7,
+        3,
+        0,
+        5
+      ]
+    },
+    {
+      "case": 16,
+      "scramble_length": 1000,
+      "ordering": [
+        0,
+        7,
+        3,
+        5,
+        2,
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "case": 17,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        3,
+        0,
+        7,
+        1,
+        6,
+        2,
+        5
+      ]
+    },
+    {
+      "case": 18,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        6,
+        7,
+        4,
+        2,
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "case": 19,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        0,
+        3,
+        4,
+        6,
+        7,
+        1,
+        5
+      ]
+    },
+    {
+      "case": 20,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        0,
+        3,
+        2,
+        6,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "case": 21,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        3,
+        6,
+        1,
+        5,
+        2,
+        0,
+        7
+      ]
+    },
+    {
+      "case": 22,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        0,
+        3,
+        2,
+        6,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "case": 23,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        4,
+        7,
+        5,
+        0,
+        3,
+        6,
+        2
+      ]
+    },
+    {
+      "case": 24,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        1,
+        4,
+        5,
+        7,
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "case": 25,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        1,
+        3,
+        4,
+        5,
+        0,
+        6,
+        7
+      ]
+    },
+    {
+      "case": 26,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        4,
+        2,
+        5,
+        3,
+        7,
+        1,
+        0
+      ]
+    },
+    {
+      "case": 27,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        0,
+        3,
+        5,
+        4,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "case": 28,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        0,
+        5,
+        3,
+        2,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "case": 29,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        2,
+        6,
+        5,
+        7,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "case": 30,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        6,
+        3,
+        0,
+        4,
+        7,
+        5,
+        1
+      ]
+    },
+    {
+      "case": 31,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        3,
+        1,
+        2,
+        4,
+        7,
+        5,
+        0
+      ]
+    },
+    {
+      "case": 32,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        4,
+        1,
+        7,
+        2,
+        5,
+        0,
+        3
+      ]
+    },
+    {
+      "case": 33,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        5,
+        4,
+        0,
+        2,
+        6,
+        3,
+        1
+      ]
+    },
+    {
+      "case": 34,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        6,
+        4,
+        1,
+        2,
+        5,
+        0,
+        3
+      ]
+    },
+    {
+      "case": 35,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        6,
+        4,
+        7,
+        3,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "case": 36,
+      "scramble_length": 1000,
+      "ordering": [
+        0,
+        7,
+        1,
+        3,
+        5,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "case": 37,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        0,
+        5,
+        4,
+        2,
+        7,
+        1,
+        3
+      ]
+    },
+    {
+      "case": 38,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        1,
+        0,
+        5,
+        4,
+        6,
+        2,
+        7
+      ]
+    },
+    {
+      "case": 39,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        5,
+        6,
+        4,
+        7,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "case": 40,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        1,
+        7,
+        4,
+        0,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "case": 41,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        6,
+        4,
+        0,
+        5,
+        7,
+        2,
+        3
+      ]
+    },
+    {
+      "case": 42,
+      "scramble_length": 1000,
+      "ordering": [
+        0,
+        1,
+        7,
+        3,
+        2,
+        5,
+        6,
+        4
+      ]
+    },
+    {
+      "case": 43,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        1,
+        2,
+        6,
+        3,
+        0,
+        5,
+        7
+      ]
+    },
+    {
+      "case": 44,
+      "scramble_length": 1000,
+      "ordering": [
+        0,
+        5,
+        2,
+        1,
+        7,
+        4,
+        3,
+        6
+      ]
+    },
+    {
+      "case": 45,
+      "scramble_length": 1000,
+      "ordering": [
+        5,
+        3,
+        1,
+        6,
+        2,
+        4,
+        0,
+        7
+      ]
+    },
+    {
+      "case": 46,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        7,
+        5,
+        0,
+        3,
+        6,
+        4,
+        2
+      ]
+    },
+    {
+      "case": 47,
+      "scramble_length": 1000,
+      "ordering": [
+        5,
+        0,
+        1,
+        3,
+        2,
+        4,
+        7,
+        6
+      ]
+    },
+    {
+      "case": 48,
+      "scramble_length": 1000,
+      "ordering": [
+        0,
+        7,
+        6,
+        5,
+        3,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "case": 49,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        6,
+        4,
+        3,
+        7,
+        5,
+        1,
+        0
+      ]
+    },
+    {
+      "case": 50,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        4,
+        0,
+        1,
+        2,
+        3,
+        6,
+        5
+      ]
+    },
+    {
+      "case": 51,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        7,
+        0,
+        3,
+        1,
+        4,
+        5,
+        2
+      ]
+    },
+    {
+      "case": 52,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        6,
+        5,
+        2,
+        7,
+        3,
+        0,
+        4
+      ]
+    },
+    {
+      "case": 53,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        1,
+        4,
+        5,
+        0,
+        2,
+        6,
+        3
+      ]
+    },
+    {
+      "case": 54,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        2,
+        7,
+        4,
+        1,
+        3,
+        5,
+        0
+      ]
+    },
+    {
+      "case": 55,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        4,
+        0,
+        3,
+        2,
+        6,
+        5,
+        1
+      ]
+    },
+    {
+      "case": 56,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        0,
+        6,
+        3,
+        2,
+        4,
+        1,
+        7
+      ]
+    },
+    {
+      "case": 57,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        4,
+        1,
+        7,
+        3,
+        6,
+        0,
+        2
+      ]
+    },
+    {
+      "case": 58,
+      "scramble_length": 1001,
+      "ordering": [
+        0,
+        5,
+        7,
+        3,
+        1,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "case": 59,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        7,
+        4,
+        6,
+        2,
+        0,
+        3,
+        5
+      ]
+    },
+    {
+      "case": 60,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        1,
+        5,
+        3,
+        7,
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "case": 61,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        6,
+        1,
+        5,
+        7,
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "case": 62,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        5,
+        3,
+        0,
+        2,
+        6,
+        4,
+        7
+      ]
+    },
+    {
+      "case": 63,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        6,
+        7,
+        2,
+        1,
+        5,
+        3,
+        0
+      ]
+    },
+    {
+      "case": 64,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        6,
+        1,
+        2,
+        0,
+        7,
+        3,
+        5
+      ]
+    },
+    {
+      "case": 65,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        4,
+        5,
+        3,
+        0,
+        7,
+        2,
+        6
+      ]
+    },
+    {
+      "case": 66,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        6,
+        0,
+        3,
+        4,
+        7,
+        2,
+        1
+      ]
+    },
+    {
+      "case": 67,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        7,
+        1,
+        4,
+        3,
+        5,
+        6,
+        0
+      ]
+    },
+    {
+      "case": 68,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        7,
+        0,
+        4,
+        1,
+        2,
+        5,
+        3
+      ]
+    },
+    {
+      "case": 69,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        3,
+        7,
+        0,
+        1,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "case": 70,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        4,
+        6,
+        0,
+        2,
+        1,
+        3,
+        7
+      ]
+    },
+    {
+      "case": 71,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        5,
+        1,
+        7,
+        4,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "case": 72,
+      "scramble_length": 1001,
+      "ordering": [
+        3,
+        4,
+        7,
+        1,
+        0,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "case": 73,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        1,
+        5,
+        3,
+        6,
+        0,
+        4,
+        7
+      ]
+    },
+    {
+      "case": 74,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        0,
+        5,
+        1,
+        3,
+        4,
+        7,
+        6
+      ]
+    },
+    {
+      "case": 75,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        1,
+        6,
+        2,
+        3,
+        4,
+        7,
+        0
+      ]
+    },
+    {
+      "case": 76,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        2,
+        4,
+        1,
+        6,
+        7,
+        3,
+        0
+      ]
+    },
+    {
+      "case": 77,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        1,
+        5,
+        6,
+        3,
+        0,
+        4,
+        7
+      ]
+    },
+    {
+      "case": 78,
+      "scramble_length": 1001,
+      "ordering": [
+        3,
+        5,
+        4,
+        7,
+        1,
+        6,
+        2,
+        0
+      ]
+    },
+    {
+      "case": 79,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        6,
+        3,
+        4,
+        5,
+        0,
+        7,
+        1
+      ]
+    },
+    {
+      "case": 80,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        3,
+        6,
+        4,
+        7,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "case": 81,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        6,
+        7,
+        0,
+        5,
+        3,
+        4,
+        1
+      ]
+    },
+    {
+      "case": 82,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        3,
+        7,
+        0,
+        5,
+        1,
+        6,
+        2
+      ]
+    },
+    {
+      "case": 83,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        1,
+        6,
+        4,
+        0,
+        3,
+        2,
+        5
+      ]
+    },
+    {
+      "case": 84,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        2,
+        0,
+        5,
+        4,
+        7,
+        6,
+        3
+      ]
+    },
+    {
+      "case": 85,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        3,
+        5,
+        1,
+        7,
+        6,
+        2,
+        0
+      ]
+    },
+    {
+      "case": 86,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        6,
+        2,
+        7,
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "case": 87,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        4,
+        3,
+        6,
+        2,
+        5,
+        1,
+        0
+      ]
+    },
+    {
+      "case": 88,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        7,
+        4,
+        3,
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "case": 89,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        5,
+        4,
+        3,
+        6,
+        0,
+        7,
+        2
+      ]
+    },
+    {
+      "case": 90,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        1,
+        5,
+        0,
+        7,
+        3,
+        2,
+        6
+      ]
+    },
+    {
+      "case": 91,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        0,
+        1,
+        5,
+        3,
+        4,
+        6,
+        2
+      ]
+    },
+    {
+      "case": 92,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        5,
+        7,
+        3,
+        6,
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "case": 93,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        2,
+        7,
+        1,
+        3,
+        5,
+        0,
+        4
+      ]
+    },
+    {
+      "case": 94,
+      "scramble_length": 1001,
+      "ordering": [
+        3,
+        4,
+        0,
+        1,
+        6,
+        2,
+        7,
+        5
+      ]
+    },
+    {
+      "case": 95,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        1,
+        7,
+        0,
+        4,
+        2,
+        6,
+        3
+      ]
+    },
+    {
+      "case": 96,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        0,
+        5,
+        1,
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "case": 97,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        4,
+        2,
+        3,
+        0,
+        6,
+        7,
+        5
+      ]
+    },
+    {
+      "case": 98,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        0,
+        6,
+        4,
+        3,
+        5,
+        7,
+        2
+      ]
+    },
+    {
+      "case": 99,
+      "scramble_length": 1001,
+      "ordering": [
+        0,
+        5,
+        4,
+        3,
+        6,
+        1,
+        2,
+        7
+      ]
+    }
+  ],
+  "records": [
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 0,
+      "success": false,
+      "moves": -1,
+      "expansions": 12155,
+      "time": 2.541043991004699,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R U R'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "L' F L U L U'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 8,
+          "expansions": 1613,
+          "path": "B' U' B L U' F U L'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 1,
+      "success": true,
+      "moves": 24,
+      "expansions": 7265,
+      "time": 1.3515449889964657,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R F' L'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D R' R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R F' R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D F D'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 12,
+          "expansions": 6813,
+          "path": "D F' D' L L F' B' L B D' F L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 2,
+      "success": false,
+      "moves": -1,
+      "expansions": 10553,
+      "time": 2.028032879999955,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D B"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D F' D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "D F' D' L' F' L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 3,
+      "success": false,
+      "moves": -1,
+      "expansions": 10452,
+      "time": 2.03124603399192,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "B' D D B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D R R D'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 4,
+      "success": false,
+      "moves": -1,
+      "expansions": 10354,
+      "time": 1.98111360699113,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D' F L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D' R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "B R B' D'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 5,
+      "success": false,
+      "moves": -1,
+      "expansions": 10229,
+      "time": 1.9726047970034415,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L' B' U B"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 6,
+      "success": true,
+      "moves": 12,
+      "expansions": 1540,
+      "time": 0.2792784349876456,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 1513,
+          "path": "L U' F' D' R' U F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 7,
+      "success": true,
+      "moves": 12,
+      "expansions": 639,
+      "time": 0.09014713499345817,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' U'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D L' D'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "R D' R' D' B' D B"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 8,
+      "success": false,
+      "moves": -1,
+      "expansions": 10742,
+      "time": 2.0468636939913267,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 713,
+          "path": "R' L' D R F U R' F' R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 9,
+      "success": false,
+      "moves": -1,
+      "expansions": 10866,
+      "time": 2.0536495210108114,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F F"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "U R U'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "R' B U B'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "B' R' B R U R U'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 10,
+      "success": true,
+      "moves": 22,
+      "expansions": 1078,
+      "time": 0.14028859700192697,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "U B'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L D'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D F' D'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L B D' B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D' R F R'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "U' F U B D B' L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 11,
+      "success": false,
+      "moves": -1,
+      "expansions": 10366,
+      "time": 1.9623099629970966,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L F' D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "U L' U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R U R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 12,
+      "success": true,
+      "moves": 16,
+      "expansions": 654,
+      "time": 0.0937331860041013,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "R' U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B' B'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L' D' L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "L' B' R' D L B U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 13,
+      "success": true,
+      "moves": 22,
+      "expansions": 2754,
+      "time": 0.47826919599901885,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D F F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L D D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "B' U' L U L' B"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 8,
+          "expansions": 2113,
+          "path": "U' B' L F R F' L' B"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 14,
+      "success": false,
+      "moves": -1,
+      "expansions": 10765,
+      "time": 2.0172488590033026,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F U'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "F D D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F B D B'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "B' L' U' L U' B"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 15,
+      "success": false,
+      "moves": -1,
+      "expansions": 10867,
+      "time": 2.074789336998947,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "R D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "B U' B' R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R F R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "F D' R' D' R F D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 16,
+      "success": true,
+      "moves": 12,
+      "expansions": 441,
+      "time": 0.055366253000102006,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L' L' F' D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F' F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D B' L' B"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 17,
+      "success": false,
+      "moves": -1,
+      "expansions": 10452,
+      "time": 2.012759552002535,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B' R'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L' D L' F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "R' B' B' R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 18,
+      "success": false,
+      "moves": -1,
+      "expansions": 10578,
+      "time": 2.019595642996137,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D' B"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L' L' F' D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' F"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "B D' B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F L' F' L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 19,
+      "success": false,
+      "moves": -1,
+      "expansions": 10641,
+      "time": 2.034785858995747,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "U R' U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "U R' U' R' B' R B"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 20,
+      "success": true,
+      "moves": 14,
+      "expansions": 2039,
+      "time": 0.3732947719981894,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "U' F R F'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 8,
+          "expansions": 1813,
+          "path": "U' R U L U F' U' L'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 21,
+      "success": false,
+      "moves": -1,
+      "expansions": 10879,
+      "time": 2.0864948090020334,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "U' U' B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "F' L L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L' F' L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "L F' L' F' U' F U"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 22,
+      "success": true,
+      "moves": 18,
+      "expansions": 1553,
+      "time": 0.2653640920034377,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' B"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "R D L' R' B' L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 7,
+          "expansions": 1113,
+          "path": "R D B' U' R' D' F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 23,
+      "success": false,
+      "moves": -1,
+      "expansions": 10253,
+      "time": 1.9666407329932554,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D' R F R'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 24,
+      "success": false,
+      "moves": -1,
+      "expansions": 11266,
+      "time": 2.1340601870033424,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "R' R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F F L L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L' F L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 913,
+          "path": "L U' F' L' F' L U"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 25,
+      "success": false,
+      "moves": -1,
+      "expansions": 10966,
+      "time": 2.227829871000722,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' L'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D F' D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L' B D B'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 8,
+          "expansions": 613,
+          "path": "R U' R' F' U' F U F"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 26,
+      "success": false,
+      "moves": -1,
+      "expansions": 11079,
+      "time": 2.138786436000373,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B' R'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 5,
+          "expansions": 313,
+          "path": "F' D' F L' L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D R' B' R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "B' L' U' R' F U R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 27,
+      "success": false,
+      "moves": -1,
+      "expansions": 11753,
+      "time": 2.4496663360041566,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R D R'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 8,
+          "expansions": 813,
+          "path": "D R' U' B U R' D' R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 813,
+          "path": "D B R' B' R' D' R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 28,
+      "success": false,
+      "moves": -1,
+      "expansions": 10642,
+      "time": 2.1150368789967615,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R D D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "R' B' U' B' U R B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 29,
+      "success": false,
+      "moves": -1,
+      "expansions": 10779,
+      "time": 2.0921978330006823,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B R'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L' D L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "B' D' B"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "L' U' B L F D B'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 30,
+      "success": false,
+      "moves": -1,
+      "expansions": 11766,
+      "time": 2.289433424011804,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L' F L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D F' R' D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "F R' R'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 1313,
+          "path": "B' D F L U F' L'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 31,
+      "success": false,
+      "moves": -1,
+      "expansions": 10453,
+      "time": 2.0521399040007964,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F' D'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F' F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "U' R B' D' B U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 32,
+      "success": true,
+      "moves": 20,
+      "expansions": 2642,
+      "time": 0.5013646799925482,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F L F' D'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "U' L' D D L U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 2013,
+          "path": "D' F D R F R' F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 33,
+      "success": false,
+      "moves": -1,
+      "expansions": 10353,
+      "time": 2.161274141006288,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "U R'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "U R B' R'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "U B' U'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 34,
+      "success": false,
+      "moves": -1,
+      "expansions": 10229,
+      "time": 2.017083259008359,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F D R' D'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 35,
+      "success": false,
+      "moves": -1,
+      "expansions": 10341,
+      "time": 2.027513725013705,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L U L' U'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R U' R'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 36,
+      "success": false,
+      "moves": -1,
+      "expansions": 10242,
+      "time": 2.010834240994882,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D F'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D B' D' B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 37,
+      "success": false,
+      "moves": -1,
+      "expansions": 10354,
+      "time": 2.071675838000374,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "F L' F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "B D D B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 38,
+      "success": true,
+      "moves": 14,
+      "expansions": 2152,
+      "time": 0.41085666899743956,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B D'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 8,
+          "expansions": 2113,
+          "path": "L U' B' L' U' B L U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 39,
+      "success": false,
+      "moves": -1,
+      "expansions": 10240,
+      "time": 2.0497992810123833,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "F' R F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "F' R F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 40,
+      "success": false,
+      "moves": -1,
+      "expansions": 10966,
+      "time": 2.261273369003902,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D' R'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "F R F R' D F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "L' U' B L F D B'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 41,
+      "success": true,
+      "moves": 14,
+      "expansions": 553,
+      "time": 0.10278310001012869,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D' D'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "U L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B' B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "D F D' L' F' L F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 42,
+      "success": false,
+      "moves": -1,
+      "expansions": 10742,
+      "time": 2.2446106179995695,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L D' B' D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "D L' D' L' F' D F"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 43,
+      "success": false,
+      "moves": -1,
+      "expansions": 10241,
+      "time": 2.0133751279936405,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "U' F U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "F L' F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 44,
+      "success": true,
+      "moves": 16,
+      "expansions": 2140,
+      "time": 0.3796542570053134,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R F' L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F F R' R'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 8,
+          "expansions": 1813,
+          "path": "R D' R' U' L' D L U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 45,
+      "success": false,
+      "moves": -1,
+      "expansions": 10240,
+      "time": 2.0744808279996505,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "R R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "B L L B'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 46,
+      "success": false,
+      "moves": -1,
+      "expansions": 10666,
+      "time": 2.151608967993525,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "R B"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L' F' D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "D F' U' R' B' U R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 47,
+      "success": false,
+      "moves": -1,
+      "expansions": 10942,
+      "time": 2.142875075005577,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D' F L F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 713,
+          "path": "B' U' L U L B L'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 48,
+      "success": false,
+      "moves": -1,
+      "expansions": 11255,
+      "time": 2.1908613440027693,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L' U L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 613,
+          "path": "R B' D' F' L B D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "L' D F R U R' D'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 49,
+      "success": false,
+      "moves": -1,
+      "expansions": 11165,
+      "time": 2.188421204002225,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "R' U'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D' R' R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "B D R' D' R B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 613,
+          "path": "D' L' B' R' U B R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 50,
+      "success": false,
+      "moves": -1,
+      "expansions": 10741,
+      "time": 2.0928145560028497,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "U L' B L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "D' B' R F D L F'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 51,
+      "success": false,
+      "moves": -1,
+      "expansions": 10779,
+      "time": 2.1002326470043045,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "R' R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R F' R'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L' F L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F' F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "R B U' F' R' B' D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 52,
+      "success": false,
+      "moves": -1,
+      "expansions": 11778,
+      "time": 2.241447962995153,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F' F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L L U B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "R B' R' U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L B' U' B"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 1113,
+          "path": "U' R F U L D' F'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 53,
+      "success": false,
+      "moves": -1,
+      "expansions": 10253,
+      "time": 2.0179960320092505,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "U' R'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "U' L' L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "B U B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 54,
+      "success": false,
+      "moves": -1,
+      "expansions": 10766,
+      "time": 2.137486995998188,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B' U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "B L L B'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "B' U B L D F' D'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 55,
+      "success": true,
+      "moves": 19,
+      "expansions": 4353,
+      "time": 0.8143904430035036,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D' D' L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R F' R'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 10,
+          "expansions": 4113,
+          "path": "D' R' B L D L' R' B' R R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 56,
+      "success": false,
+      "moves": -1,
+      "expansions": 12066,
+      "time": 2.3772320580028463,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "R' B U' U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "R' B R B'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 8,
+          "expansions": 1613,
+          "path": "F D F' R' U' B' U R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 57,
+      "success": false,
+      "moves": -1,
+      "expansions": 10166,
+      "time": 2.002546817995608,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D' D'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "B D B'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 58,
+      "success": false,
+      "moves": -1,
+      "expansions": 10642,
+      "time": 2.1329301849909825,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "B' B' D' B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "F' D B L F U'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 59,
+      "success": true,
+      "moves": 19,
+      "expansions": 2240,
+      "time": 0.4257252149982378,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F' U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "U L' U' L' F L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 10,
+          "expansions": 1813,
+          "path": "B U L' B L U' U' R' B' R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 60,
+      "success": false,
+      "moves": -1,
+      "expansions": 11654,
+      "time": 2.396470790990861,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 1613,
+          "path": "F U F' L' D' B' D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 61,
+      "success": false,
+      "moves": -1,
+      "expansions": 11042,
+      "time": 2.25939203199232,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D R' D' R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 813,
+          "path": "D B R' B' R' D' R"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 62,
+      "success": true,
+      "moves": 23,
+      "expansions": 1266,
+      "time": 0.18038163699384313,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D' F L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "R D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F F R' R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "R D R D' F R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "R' B U F L B' U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 63,
+      "success": false,
+      "moves": -1,
+      "expansions": 12178,
+      "time": 2.4091421859920956,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "U U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R F R'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D' B'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D' D'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 8,
+          "expansions": 2013,
+          "path": "L B D F' L' D' B' U"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 64,
+      "success": true,
+      "moves": 9,
+      "expansions": 339,
+      "time": 0.05478156599565409,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 5,
+          "expansions": 313,
+          "path": "L U' B' U L'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 65,
+      "success": true,
+      "moves": 17,
+      "expansions": 952,
+      "time": 0.1411848360003205,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L F' D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L' U' F U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 8,
+          "expansions": 613,
+          "path": "F R' U' F' L U B' R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 66,
+      "success": false,
+      "moves": -1,
+      "expansions": 10641,
+      "time": 2.1367499970074277,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D L' D'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "R' B' R B U R' U'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 67,
+      "success": true,
+      "moves": 19,
+      "expansions": 2454,
+      "time": 0.46708283900807146,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B' R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L' U B U'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D' B' D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 8,
+          "expansions": 2113,
+          "path": "U' F U L B D' B' L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 68,
+      "success": false,
+      "moves": -1,
+      "expansions": 11154,
+      "time": 2.2792986590065993,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F F R' R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "U' R D U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 713,
+          "path": "B' U' F' U L B D'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 69,
+      "success": false,
+      "moves": -1,
+      "expansions": 10140,
+      "time": 2.057271113997558,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B' B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "B' D' B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 70,
+      "success": true,
+      "moves": 19,
+      "expansions": 2542,
+      "time": 0.46237786299025174,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L' D L' D'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D' B D B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 8,
+          "expansions": 2113,
+          "path": "L U' B' L' U' B L U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 71,
+      "success": true,
+      "moves": 15,
+      "expansions": 1253,
+      "time": 0.2077618620096473,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F' R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L' F L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 1113,
+          "path": "U F R' U' F' L' B"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 72,
+      "success": false,
+      "moves": -1,
+      "expansions": 10253,
+      "time": 2.022523231993546,
+      "reason": "Worker failed to solve piece 1 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D D B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "R R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "U F U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 73,
+      "success": false,
+      "moves": -1,
+      "expansions": 11365,
+      "time": 2.2213460040075006,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D' B D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 9,
+          "expansions": 713,
+          "path": "L' L' B' L B D L D' L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "B U F L' B' U' R'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 74,
+      "success": true,
+      "moves": 13,
+      "expansions": 1340,
+      "time": 0.24566912998852786,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "R' U'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D' D'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 8,
+          "expansions": 1313,
+          "path": "R F U F' D' R' U' B"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 75,
+      "success": false,
+      "moves": -1,
+      "expansions": 10778,
+      "time": 2.091076049997355,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B' B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "U' U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L' U' F U"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "D F' U' B' U R F"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 76,
+      "success": false,
+      "moves": -1,
+      "expansions": 10453,
+      "time": 2.106531782003003,
+      "reason": "Worker failed to solve piece 2 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F' R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R U' R'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 5,
+          "expansions": 313,
+          "path": "D' L U L' D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 77,
+      "success": true,
+      "moves": 21,
+      "expansions": 1154,
+      "time": 0.1765213510079775,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F' L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F' U L U'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "D' R' U' B R U"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "B U' B' U' R U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 78,
+      "success": false,
+      "moves": -1,
+      "expansions": 10628,
+      "time": 2.147362345000147,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 8,
+          "expansions": 613,
+          "path": "F U' F' L' U' L F U"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 79,
+      "success": false,
+      "moves": -1,
+      "expansions": 10766,
+      "time": 2.1398553399922093,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "U B'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D' D'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 713,
+          "path": "U' F' L' F R B R'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 80,
+      "success": false,
+      "moves": -1,
+      "expansions": 10129,
+      "time": 1.9963956830033567,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L F F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 81,
+      "success": false,
+      "moves": -1,
+      "expansions": 11279,
+      "time": 2.184071074007079,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L' F L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "F R F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 5,
+          "expansions": 313,
+          "path": "R' R' B' D B"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "R B' D' B"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "R D B R' B' R' D'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 82,
+      "success": false,
+      "moves": -1,
+      "expansions": 11379,
+      "time": 2.2294630629912717,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F U'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "B D B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' L'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F' R U R'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 1013,
+          "path": "B D B' L' D' L' D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 83,
+      "success": false,
+      "moves": -1,
+      "expansions": 10566,
+      "time": 2.0876608840044355,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "F D R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F' U L' U'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D B' L' B"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 84,
+      "success": false,
+      "moves": -1,
+      "expansions": 12078,
+      "time": 2.4358782430063,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D' F' F'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D R'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F D F' D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D' B R B'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 1513,
+          "path": "L U' F' D' R' U F"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 85,
+      "success": false,
+      "moves": -1,
+      "expansions": 11954,
+      "time": 2.432684635001351,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 8,
+          "expansions": 913,
+          "path": "U' R U R R F R F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 1013,
+          "path": "L' F' U F U L F'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 86,
+      "success": false,
+      "moves": -1,
+      "expansions": 11254,
+      "time": 2.186618592008017,
+      "reason": "Worker failed to solve piece 7 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L F' D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "B R' D R F' B'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 713,
+          "path": "L' D' L' B' L B D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 87,
+      "success": false,
+      "moves": -1,
+      "expansions": 10966,
+      "time": 2.1577101239963667,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "B' R' B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "F' B' R' B"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "B L B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "L B L B' D' B' D"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 88,
+      "success": true,
+      "moves": 15,
+      "expansions": 1339,
+      "time": 0.21746307099238038,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "F' U' U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "L U' F' U"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 8,
+          "expansions": 1013,
+          "path": "L B L' D' F' R' F D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 89,
+      "success": false,
+      "moves": -1,
+      "expansions": 10154,
+      "time": 2.0138381470023887,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D' R'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R' D' R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 90,
+      "success": true,
+      "moves": 17,
+      "expansions": 1040,
+      "time": 0.15784921000886243,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L L F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "F' R' B' D R B"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "U R' U' B' R B R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 91,
+      "success": false,
+      "moves": -1,
+      "expansions": 11453,
+      "time": 2.234349883001414,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L D'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "R' F' U L U' R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 1013,
+          "path": "D B' L' F' U' B L"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 92,
+      "success": false,
+      "moves": -1,
+      "expansions": 10978,
+      "time": 2.1458749279991025,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "B D' F'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B' L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "D' B'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "B L' D' L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 8,
+          "expansions": 613,
+          "path": "D' L B D F L' F' L'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 93,
+      "success": true,
+      "moves": 19,
+      "expansions": 1253,
+      "time": 0.1931662410061108,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "L' U' U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "D F' D'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 5,
+          "expansions": 313,
+          "path": "L D' R F R'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 713,
+          "path": "U L U' L' B' U' B"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 94,
+      "success": false,
+      "moves": -1,
+      "expansions": 10678,
+      "time": 2.1655902600032277,
+      "reason": "Worker failed to solve piece 6 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F' U"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "B' R D' D'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B' R'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "U R' R' U'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D F' R' F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 95,
+      "success": false,
+      "moves": -1,
+      "expansions": 10678,
+      "time": 2.1284493949933676,
+      "reason": "Worker failed to solve piece 5 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R R F'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "U' B U R'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "R' D R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "D' B R B'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 96,
+      "success": false,
+      "moves": -1,
+      "expansions": 10140,
+      "time": 2.0891312639869284,
+      "reason": "Worker failed to solve piece 0 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L D'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "B' U B"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 97,
+      "success": false,
+      "moves": -1,
+      "expansions": 10241,
+      "time": 2.094931080006063,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "U U"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 213,
+          "path": "U B B U'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 98,
+      "success": false,
+      "moves": -1,
+      "expansions": 12279,
+      "time": 2.4569847990060225,
+      "reason": "Worker failed to solve piece 4 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L' D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 113,
+          "path": "U B' U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 613,
+          "path": "D L' D' R' U' R B"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 8,
+          "expansions": 1513,
+          "path": "F' L B D R B' D' L'"
+        }
+      ]
+    },
+    {
+      "worker": "net",
+      "condition": "manager",
+      "case": 99,
+      "success": false,
+      "moves": -1,
+      "expansions": 10967,
+      "time": 2.1804569700034335,
+      "reason": "Worker failed to solve piece 3 at step 7",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "L D'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 13,
+          "path": "F' F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 6,
+          "expansions": 413,
+          "path": "B L D' L' D B'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 513,
+          "path": "B U L' D' B' R' D"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "net": {
+      "manager": {
+        "attempts": 100,
+        "successes": 26,
+        "solve_rate": 0.26,
+        "avg_moves": 16.96153846153846,
+        "avg_expansions": 1806.7307692307693,
+        "avg_expansions_failed": 10841.18918918919,
+        "failed_cases": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9,
+          11,
+          14,
+          15,
+          17,
+          18,
+          19,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          33,
+          34,
+          35,
+          36,
+          37,
+          39,
+          40,
+          42,
+          43,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          56,
+          57,
+          58,
+          60,
+          61,
+          63,
+          66,
+          68,
+          69,
+          72,
+          73,
+          75,
+          76,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          89,
+          91,
+          92,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ]
+      }
+    }
+  }
+}

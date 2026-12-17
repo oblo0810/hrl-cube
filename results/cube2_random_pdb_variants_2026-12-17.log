@@ -1,0 +1,47 @@
+Device: cuda
+
+Loading subgoals:   0%|          | 0/248 [00:00<?, ?it/s]Loading subgoals:  16%|█▌        | 40/248 [00:00<00:00, 387.74it/s]Loading subgoals:  32%|███▏      | 79/248 [00:00<00:01, 105.69it/s]Loading subgoals:  40%|████      | 100/248 [00:01<00:02, 66.62it/s]Loading subgoals:  46%|████▌     | 113/248 [00:01<00:02, 49.83it/s]Loading subgoals:  49%|████▉     | 122/248 [00:02<00:03, 38.30it/s]Loading subgoals:  52%|█████▏    | 129/248 [00:03<00:04, 24.80it/s]Loading subgoals:  61%|██████    | 151/248 [00:03<00:02, 39.31it/s]Loading subgoals:  65%|██████▍   | 161/248 [00:03<00:02, 37.96it/s]Loading subgoals:  70%|██████▉   | 173/248 [00:03<00:01, 46.14it/s]Loading subgoals:  73%|███████▎  | 182/248 [00:03<00:01, 40.37it/s]Loading subgoals:  76%|███████▌  | 189/248 [00:04<00:02, 24.74it/s]Loading subgoals:  79%|███████▊  | 195/248 [00:04<00:02, 25.17it/s]Loading subgoals:  83%|████████▎ | 205/248 [00:04<00:01, 32.20it/s]Loading subgoals:  85%|████████▌ | 211/248 [00:05<00:01, 29.90it/s]Loading subgoals:  87%|████████▋ | 216/248 [00:05<00:01, 26.06it/s]Loading subgoals:  89%|████████▊ | 220/248 [00:05<00:01, 18.70it/s]Loading subgoals:  90%|████████▉ | 223/248 [00:06<00:01, 17.35it/s]Loading subgoals:  92%|█████████▏| 229/248 [00:06<00:01, 18.26it/s]Loading subgoals:  94%|█████████▍| 233/248 [00:06<00:00, 17.67it/s]Loading subgoals:  95%|█████████▌| 236/248 [00:07<00:00, 13.15it/s]Loading subgoals:  97%|█████████▋| 240/248 [00:07<00:00, 13.68it/s]Loading subgoals:  98%|█████████▊| 242/248 [00:07<00:00, 12.47it/s]Loading subgoals:  98%|█████████▊| 244/248 [00:07<00:00, 11.41it/s]Loading subgoals:  99%|█████████▉| 246/248 [00:08<00:00,  8.65it/s]Loading subgoals: 100%|█████████▉| 247/248 [00:08<00:00,  7.74it/s]Loading subgoals: 100%|██████████| 248/248 [00:09<00:00,  3.48it/s]Loading subgoals: 100%|██████████| 248/248 [00:09<00:00, 25.60it/s]
+Loaded 248 tables (601,179,457 entries) from precomputed_pdbs/cube2
+Loaded 100 frozen test cases from test_sets/cube2x2_random
+
+
+Worker [pdb]: pattern database only -- exact on 256/256 subgoals (including the full solve), max-over-sub-subsets on the rest; greedy descent, exact heuristic
+Evaluating [pdb]:   0%|          | 0/100 [00:00<?, ?it/s]Evaluating [pdb]:   1%|          | 1/100 [00:00<00:33,  2.91it/s]Evaluating [pdb]:   2%|▏         | 2/100 [00:00<00:21,  4.63it/s]Evaluating [pdb]:   3%|▎         | 3/100 [00:00<00:16,  5.81it/s]Evaluating [pdb]:   4%|▍         | 4/100 [00:00<00:14,  6.63it/s]Evaluating [pdb]:   6%|▌         | 6/100 [00:00<00:11,  7.90it/s]Evaluating [pdb]:   7%|▋         | 7/100 [00:01<00:11,  8.09it/s]Evaluating [pdb]:   8%|▊         | 8/100 [00:01<00:10,  8.50it/s]Evaluating [pdb]:  10%|█         | 10/100 [00:01<00:10,  8.88it/s]Evaluating [pdb]:  11%|█         | 11/100 [00:01<00:09,  8.97it/s]Evaluating [pdb]:  13%|█▎        | 13/100 [00:01<00:09,  9.34it/s]Evaluating [pdb]:  14%|█▍        | 14/100 [00:01<00:09,  9.27it/s]Evaluating [pdb]:  16%|█▌        | 16/100 [00:01<00:08,  9.42it/s]Evaluating [pdb]:  17%|█▋        | 17/100 [00:02<00:09,  9.17it/s]Evaluating [pdb]:  18%|█▊        | 18/100 [00:02<00:09,  9.00it/s]Evaluating [pdb]:  20%|██        | 20/100 [00:02<00:08,  9.63it/s]Evaluating [pdb]:  21%|██        | 21/100 [00:02<00:08,  9.58it/s]Evaluating [pdb]:  22%|██▏       | 22/100 [00:02<00:08,  9.11it/s]Evaluating [pdb]:  23%|██▎       | 23/100 [00:02<00:08,  9.28it/s]Evaluating [pdb]:  24%|██▍       | 24/100 [00:02<00:08,  9.24it/s]Evaluating [pdb]:  25%|██▌       | 25/100 [00:02<00:08,  9.26it/s]Evaluating [pdb]:  26%|██▌       | 26/100 [00:03<00:07,  9.29it/s]Evaluating [pdb]:  27%|██▋       | 27/100 [00:03<00:08,  8.95it/s]Evaluating [pdb]:  28%|██▊       | 28/100 [00:03<00:08,  8.57it/s]Evaluating [pdb]:  30%|███       | 30/100 [00:03<00:07,  9.25it/s]Evaluating [pdb]:  31%|███       | 31/100 [00:03<00:07,  9.18it/s]Evaluating [pdb]:  32%|███▏      | 32/100 [00:03<00:07,  8.95it/s]Evaluating [pdb]:  33%|███▎      | 33/100 [00:03<00:07,  8.91it/s]Evaluating [pdb]:  34%|███▍      | 34/100 [00:03<00:07,  8.54it/s]Evaluating [pdb]:  35%|███▌      | 35/100 [00:04<00:07,  8.81it/s]Evaluating [pdb]:  36%|███▌      | 36/100 [00:04<00:07,  8.35it/s]Evaluating [pdb]:  37%|███▋      | 37/100 [00:04<00:07,  8.29it/s]Evaluating [pdb]:  38%|███▊      | 38/100 [00:04<00:07,  8.40it/s]Evaluating [pdb]:  39%|███▉      | 39/100 [00:04<00:07,  8.51it/s]Evaluating [pdb]:  40%|████      | 40/100 [00:04<00:07,  8.41it/s]Evaluating [pdb]:  41%|████      | 41/100 [00:04<00:07,  8.10it/s]Evaluating [pdb]:  42%|████▏     | 42/100 [00:04<00:07,  7.96it/s]Evaluating [pdb]:  44%|████▍     | 44/100 [00:05<00:06,  8.94it/s]Evaluating [pdb]:  45%|████▌     | 45/100 [00:05<00:06,  8.83it/s]Evaluating [pdb]:  46%|████▌     | 46/100 [00:05<00:06,  8.44it/s]Evaluating [pdb]:  47%|████▋     | 47/100 [00:05<00:06,  8.21it/s]Evaluating [pdb]:  48%|████▊     | 48/100 [00:05<00:06,  7.84it/s]Evaluating [pdb]:  49%|████▉     | 49/100 [00:05<00:06,  7.83it/s]Evaluating [pdb]:  50%|█████     | 50/100 [00:05<00:06,  7.92it/s]Evaluating [pdb]:  51%|█████     | 51/100 [00:06<00:05,  8.29it/s]Evaluating [pdb]:  52%|█████▏    | 52/100 [00:06<00:05,  8.19it/s]Evaluating [pdb]:  53%|█████▎    | 53/100 [00:06<00:05,  8.12it/s]Evaluating [pdb]:  55%|█████▌    | 55/100 [00:06<00:05,  8.66it/s]Evaluating [pdb]:  56%|█████▌    | 56/100 [00:06<00:05,  8.66it/s]Evaluating [pdb]:  57%|█████▋    | 57/100 [00:06<00:04,  8.61it/s]Evaluating [pdb]:  58%|█████▊    | 58/100 [00:06<00:04,  8.60it/s]Evaluating [pdb]:  59%|█████▉    | 59/100 [00:06<00:04,  8.65it/s]Evaluating [pdb]:  60%|██████    | 60/100 [00:07<00:04,  8.97it/s]Evaluating [pdb]:  62%|██████▏   | 62/100 [00:07<00:04,  9.14it/s]Evaluating [pdb]:  63%|██████▎   | 63/100 [00:07<00:04,  9.02it/s]Evaluating [pdb]:  64%|██████▍   | 64/100 [00:07<00:04,  8.65it/s]Evaluating [pdb]:  65%|██████▌   | 65/100 [00:07<00:04,  8.45it/s]Evaluating [pdb]:  66%|██████▌   | 66/100 [00:07<00:04,  8.39it/s]Evaluating [pdb]:  67%|██████▋   | 67/100 [00:07<00:03,  8.48it/s]Evaluating [pdb]:  68%|██████▊   | 68/100 [00:07<00:03,  8.69it/s]Evaluating [pdb]:  69%|██████▉   | 69/100 [00:08<00:03,  8.75it/s]Evaluating [pdb]:  70%|███████   | 70/100 [00:08<00:03,  8.95it/s]Evaluating [pdb]:  71%|███████   | 71/100 [00:08<00:03,  8.88it/s]Evaluating [pdb]:  72%|███████▏  | 72/100 [00:08<00:03,  8.63it/s]Evaluating [pdb]:  73%|███████▎  | 73/100 [00:08<00:03,  8.79it/s]Evaluating [pdb]:  74%|███████▍  | 74/100 [00:08<00:03,  8.66it/s]Evaluating [pdb]:  75%|███████▌  | 75/100 [00:08<00:02,  8.79it/s]Evaluating [pdb]:  76%|███████▌  | 76/100 [00:08<00:02,  8.73it/s]Evaluating [pdb]:  78%|███████▊  | 78/100 [00:09<00:02,  8.91it/s]Evaluating [pdb]:  80%|████████  | 80/100 [00:09<00:02,  9.07it/s]Evaluating [pdb]:  81%|████████  | 81/100 [00:09<00:02,  8.92it/s]Evaluating [pdb]:  82%|████████▏ | 82/100 [00:09<00:02,  8.94it/s]Evaluating [pdb]:  83%|████████▎ | 83/100 [00:09<00:01,  8.77it/s]Evaluating [pdb]:  84%|████████▍ | 84/100 [00:09<00:01,  8.54it/s]Evaluating [pdb]:  85%|████████▌ | 85/100 [00:09<00:01,  8.47it/s]Evaluating [pdb]:  87%|████████▋ | 87/100 [00:10<00:01,  8.66it/s]Evaluating [pdb]:  89%|████████▉ | 89/100 [00:10<00:01,  8.81it/s]Evaluating [pdb]:  90%|█████████ | 90/100 [00:10<00:01,  8.65it/s]Evaluating [pdb]:  91%|█████████ | 91/100 [00:10<00:01,  8.44it/s]Evaluating [pdb]:  92%|█████████▏| 92/100 [00:10<00:00,  8.73it/s]Evaluating [pdb]:  93%|█████████▎| 93/100 [00:10<00:00,  8.52it/s]Evaluating [pdb]:  94%|█████████▍| 94/100 [00:10<00:00,  8.64it/s]Evaluating [pdb]:  95%|█████████▌| 95/100 [00:11<00:00,  8.72it/s]Evaluating [pdb]:  96%|█████████▌| 96/100 [00:11<00:00,  8.44it/s]Evaluating [pdb]:  97%|█████████▋| 97/100 [00:11<00:00,  8.43it/s]Evaluating [pdb]:  98%|█████████▊| 98/100 [00:11<00:00,  8.55it/s]Evaluating [pdb]:  99%|█████████▉| 99/100 [00:11<00:00,  8.74it/s]Evaluating [pdb]: 100%|██████████| 100/100 [00:11<00:00,  8.50it/s]Evaluating [pdb]: 100%|██████████| 100/100 [00:11<00:00,  8.57it/s]
+
+============================================================
+  EVALUATION RESULTS
+  worker=pdb  env=Cube2x2Batch  cubes=100  test_set=test_sets/cube2x2_random
+============================================================
+
+[MANAGER]
+  Solve Rate: 100.0% (100/100)
+  Avg Moves: 31.8
+  Avg A* Expansions: 31.8
+
+[STATIC]
+  Solve Rate: 100.0% (100/100)
+  Avg Moves: 22.5
+  Avg A* Expansions: 22.5
+
+[RANDOM]
+  Solve Rate: 100.0% (100/100)
+  Avg Moves: 35.1
+  Avg A* Expansions: 35.1
+
+[NO_HRL]
+  Solve Rate: 100.0% (100/100)
+  Avg Moves: 10.5
+  Avg A* Expansions: 10.5
+
+[MANAGER_BACKTRACK]
+  Solve Rate: 100.0% (100/100)
+  Avg Moves: 31.8
+  Avg A* Expansions: 31.8
+  Avg Backtrack Tries: 8.0
+
+[MANAGER_HYBRID]
+  Solve Rate: 100.0% (100/100)
+  Avg Moves: 20.2
+  Avg A* Expansions: 20.2
+
+Wrote 600 records to results/cube2_random_pdb_variants_2026-12-17.json

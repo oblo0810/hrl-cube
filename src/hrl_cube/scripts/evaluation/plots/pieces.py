@@ -135,3 +135,29 @@ def draw_reference(ax, positions: list[int], heights: list[float], label: str):
         xs += [position - 0.45, position + 0.45, float("nan")]
         ys += [height, height, float("nan")]
     ax.plot(xs, ys, color=style.INK, linewidth=1.4, zorder=3, label=label)
+
+
+# Bin key of the extra group: a second run, e.g. the hard test set of random
+# states, drawn as one more bar group after the scramble lengths.
+EXTRA = "extra"
+
+
+def group_positions(lengths: list[int], extra: bool) -> dict:
+    """x position per bin key: the lengths side by side, the extra group set
+    apart by half a slot so it is not read as one more scramble length."""
+    positions: dict = {length: float(i) for i, length in enumerate(lengths)}
+    if extra:
+        positions[EXTRA] = len(lengths) + 0.5
+    return positions
+
+
+def draw_extra_separator(ax, lengths: list[int]):
+    """Dashed rule in the gap between the last length and the extra group."""
+    ax.axvline(
+        len(lengths) - 0.25,
+        color=style.INK,
+        linewidth=0.7,
+        linestyle=(0, (3, 3)),
+        alpha=0.6,
+        zorder=0,
+    )

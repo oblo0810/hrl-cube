@@ -44,7 +44,10 @@ import matplotlib.pyplot as plt
 
 from hrl_cube.scripts.evaluation.plots import load, output, style
 from hrl_cube.scripts.evaluation.plots.pieces import (
+    EXTRA,
+    draw_extra_separator,
     draw_reference,
+    group_positions,
     legend_labels,
     pairs_from,
     parse_reference,
@@ -71,6 +74,9 @@ def plot_expansions_by_length(
     reference_name: str | None = None,
     show_n: bool = True,
     shared_cases: bool = True,
+    show_spread: bool = True,
+    extra: load.Run | None = None,
+    extra_label: str = "zufällig",
 ):
     """Bars of median expansion counts, one group per scramble length.
 
@@ -88,6 +94,12 @@ def plot_expansions_by_length(
         shared_cases: Restrict each length to the puzzles every piece and the
             reference solved. Turning this off compares each series on its
             own successes, which flatters whichever solves fewest.
+        show_spread: Draw each bar's interquartile range as a whisker. Off
+            leaves the bars and the stroke exactly as they are.
+        extra: A second run, e.g. the hard test set of random states, drawn
+            as one more group after the lengths, pooled over all its puzzles
+            and set apart by a dashed rule. None for no extra group.
+        extra_label: Tick label of the extra group.
 
     Returns:
         The ``Figure``, not yet saved.
@@ -103,6 +115,8 @@ def plot_expansions_by_length(
     # keeps its place as a gap rather than the axis collapsing around the
     # lengths that went well.
     lengths = sorted(set(load.scramble_lengths(run).values()))
+    positions = group_positions(lengths, extra is not None)
+    keys = list(positions)
 
     binnings = []
     for worker, condition in series:
@@ -112,26 +126,41 @@ def plot_expansions_by_length(
                 f"{run.path} holds no records for worker {worker!r} under "
                 f"condition {condition!r}"
             )
-        binnings.append(load.by_scramble_length(run, rows))
+        bins = load.by_scramble_length(run, rows)
+        if extra is not None:
+            bins[EXTRA] = load.select(extra, worker=worker, condition=condition)
+            if not bins[EXTRA]:
+                raise ValueError(
+                    f"{extra.path} holds no records for worker {worker!r} under "
+                    f"condition {condition!r}"
+                )
+        binnings.append(bins)
 
-    shared = None
-    if shared_cases and len(series) > 1:
+    def shared_solved(source: load.Run) -> set | None:
+        if not (shared_cases and len(series) > 1):
+            return None
         solved_sets = [
-            {r.case for r in load.select(run, worker=w, condition=c, success=True)}
+            {r.case for r in load.select(source, worker=w, condition=c, success=True)}
             for w, c in series
         ]
-        shared = set.intersection(*solved_sets)
-        if not shared:
+        both = set.intersection(*solved_sets)
+        if not both:
             raise ValueError(
                 f"no puzzle was solved by all of {series}; there is nothing "
                 "left to compare on"
             )
+        return both
+
+    # Case ids are per run, so the extra run gets its own shared set.
+    shared = shared_solved(run)
+    shared_extra = shared_solved(extra) if extra is not None else None
 
     def solved_counts(bins, length) -> list[int]:
+        restrict = shared_extra if length == EXTRA else shared
         return [
             r.expansions
             for r in bins[length]
-            if r.success and (shared is None or r.case in shared)
+            if r.success and (restrict is None or r.case in restrict)
         ]
 
     fig, ax = plt.subplots(figsize=style.figure_size(aspect=0.52))
@@ -145,7 +174,8 @@ def plot_expansions_by_length(
         binnings, offsets, piece_colors(pieces), legend_labels(pieces)
     ):
         centers, heights, lows, highs = [], [], [], []
-        for position, length in enumerate(lengths):
+        for length in keys:
+            position = positions[length]
             counts = solved_counts(bins, length)
             if not counts:
                 continue
@@ -163,7 +193,7 @@ def plot_expansions_by_length(
             color=color,
             edgecolor="white",
             linewidth=0.8,
-            yerr=[lows, highs],
+            yerr=[lows, highs] if show_spread else None,
             error_kw={
                 "ecolor": style.INK,
                 "elinewidth": 0.7,
@@ -173,19 +203,19 @@ def plot_expansions_by_length(
         )
 
     if reference:
-        positions, heights = [], []
-        for position, length in enumerate(lengths):
+        ref_positions, heights = [], []
+        for length in keys:
             counts = solved_counts(binnings[-1], length)
             if counts:
-                positions.append(position)
+                ref_positions.append(positions[length])
                 heights.append(statistics.median(counts))
         draw_reference(
-            ax, positions, heights, reference_name or reference_label(reference, pieces)
+            ax, ref_positions, heights, reference_name or reference_label(reference, pieces)
         )
 
     labels = []
-    for length in lengths:
-        label = str(length)
+    for length in keys:
+        label = extra_label if length == EXTRA else str(length)
         # With shared cases every series has the same count at a length; with
         # several pieces and no restriction there is no one count to print.
         if show_n and (shared is not None or len(series) == 1):
@@ -194,9 +224,13 @@ def plot_expansions_by_length(
                 label += f"\n{n_solved}"
         labels.append(label)
 
-    ax.set_xticks(range(len(lengths)))
+    ax.set_xticks([positions[k] for k in keys])
     ax.set_xticklabels(labels)
-    ax.set_xlim(-0.5, len(lengths) - 0.5)
+    # The extra group's word label is wider than a length's number; a little
+    # more room on the right keeps it inside the figure.
+    ax.set_xlim(-0.5, max(positions.values()) + (0.75 if extra is not None else 0.5))
+    if extra is not None:
+        draw_extra_separator(ax, lengths)
     ax.set_xlabel(
         "Scramble-Länge (darunter: Anzahl gelöster Rätsel n)"
         if any("\n" in label for label in labels)
@@ -208,6 +242,12 @@ def plot_expansions_by_length(
     # place.
     ax.set_yscale("symlog", linthresh=1, linscale=0.25)
     ax.set_ylim(bottom=0)
+    if not show_spread:
+        # Without whiskers the autoscaled top sits right on the tallest bar;
+        # the next full decade gives it headroom and ends the axis on a tick.
+        tallest = max((p.get_height() for p in ax.patches), default=0)
+        if tallest > 1:
+            ax.set_ylim(top=10 ** math.ceil(math.log10(tallest)))
     ax.grid(axis="x", visible=False)
 
     # Legend above the axes: inside it would sit on top of the tallest bar,
@@ -280,6 +320,22 @@ def main() -> None:
         help="Compare each series on its own solved puzzles instead of only "
         "those every series solved.",
     )
+    parser.add_argument(
+        "--extra-run",
+        default=None,
+        help="Second results file, e.g. the hard test set of random states, "
+        "drawn as one more bar group after the scramble lengths.",
+    )
+    parser.add_argument(
+        "--extra-label",
+        default="zufällig",
+        help="Tick label of the --extra-run group.",
+    )
+    parser.add_argument(
+        "--hide-spread",
+        action="store_true",
+        help="Drop the interquartile range whiskers on the bars.",
+    )
     args = parser.parse_args()
 
     pieces = pairs_from(args.worker, args.condition)
@@ -296,6 +352,9 @@ def main() -> None:
         reference_name=args.reference_label,
         show_n=not args.hide_n,
         shared_cases=not args.all_cases,
+        show_spread=not args.hide_spread,
+        extra=load.load_run(args.extra_run) if args.extra_run else None,
+        extra_label=args.extra_label,
     )
 
     files, manifest = output.save_figure(
@@ -311,6 +370,9 @@ def main() -> None:
             "reference_label": args.reference_label,
             "hide_n": args.hide_n,
             "shared_cases": not args.all_cases,
+            "hide_spread": args.hide_spread,
+            "extra_run": args.extra_run,
+            "extra_label": args.extra_label if args.extra_run else None,
         },
         root=args.plots_root,
     )

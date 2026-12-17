@@ -1,0 +1,13 @@
+nohup: ignoring input
+[2026-12-14 15:47:11] start cube2_all
+[2026-12-14 20:36:26] done  cube2_all -> results/cube2_all_2026-12-14.json
+[2026-12-14 20:36:26] start fifteen manager training
+[2026-12-15 01:59:25] training exited with status 0
+[2026-12-15 01:59:25] new 15-puzzle manager: saved_manager_models/2026-12-15_01-59-25/model_final.pt
+[2026-12-15 01:59:25] start fifteen_all
+[2026-12-15 05:58:49] done  fifteen_all -> results/fifteen_all_2026-12-14.json
+[2026-12-15 05:58:49] start cube2_random_net
+[2026-12-15 06:56:20] done  cube2_random_net -> results/cube2_random_net_2026-12-14.json
+[2026-12-15 06:56:20] start fifteen_random_net
+[2026-12-15 07:01:17] done  fifteen_random_net -> results/fifteen_random_net_2026-12-14.json
+[2026-12-15 07:01:17] chain finished

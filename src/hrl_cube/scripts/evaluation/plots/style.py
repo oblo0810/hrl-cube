@@ -136,22 +136,23 @@ WORKER_LABELS = {
     "split": "Kombiniert",
 }
 
+# Same names as the thesis text (chapter 4/5), so legend and caption agree.
 CONDITION_LABELS = {
-    "manager": "Manager",
-    "static": "Statisch (menschlich)",
-    "random": "Zufällige Reihenfolge",
-    "no_hrl": "Ohne HRL",
-    "manager_backtrack": "Manager mit Backtracking",
-    "manager_hybrid": "Manager hybrid",
-    "static_hybrid": "Statisch hybrid",
+    "manager": "DNN-Manager",
+    "static": "Statischer Manager",
+    "random": "Random-Manager",
+    "no_hrl": "One-Shot-Manager",
+    "manager_backtrack": "DNN-Manager mit Backtracking",
+    "manager_hybrid": "DNN-Manager, hybrid",
+    "static_hybrid": "Statischer Manager, hybrid",
 }
 
 # Shorter forms, for an axis where the full name would not fit.
 CONDITION_LABELS_SHORT = {
-    "manager": "Manager",
+    "manager": "DNN",
     "static": "Statisch",
-    "random": "Zufall",
-    "no_hrl": "Ohne HRL",
+    "random": "Random",
+    "no_hrl": "One-Shot",
     "manager_backtrack": "Backtracking",
     "manager_hybrid": "Hybrid",
     "static_hybrid": "Stat. hybrid",

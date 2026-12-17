@@ -36,7 +36,10 @@ import matplotlib.pyplot as plt
 
 from hrl_cube.scripts.evaluation.plots import load, output, style
 from hrl_cube.scripts.evaluation.plots.pieces import (
+    EXTRA,
+    draw_extra_separator,
     draw_reference,
+    group_positions,
     legend_labels,
     pairs_from,
     parse_reference,
@@ -54,6 +57,9 @@ def plot_success_rate_by_length(
     show_n: bool = True,
     reference: tuple[str, str] | None = None,
     reference_name: str | None = None,
+    show_intervals: bool = True,
+    extra: load.Run | None = None,
+    extra_label: str = "zufällig",
 ):
     """Bars with Wilson intervals, one group per scramble length.
 
@@ -71,6 +77,12 @@ def plot_success_rate_by_length(
             length's bars at its solve rate, or None for no stroke.
         reference_name: Legend entry for the stroke; defaults to naming the
             reference's condition.
+        show_intervals: Draw each bar's 95% Wilson interval as a whisker.
+            Off leaves the bars and the stroke exactly as they are.
+        extra: A second run, e.g. the hard test set of random states, drawn
+            as one more group after the lengths, pooled over all its puzzles
+            and set apart by a dashed rule. None for no extra group.
+        extra_label: Tick label of the extra group.
 
     Returns:
         The ``Figure``, not yet saved.
@@ -81,6 +93,8 @@ def plot_success_rate_by_length(
     # Every length the test set holds, so a length without attempts keeps its
     # place as a gap rather than the figure collapsing onto the easy lengths.
     lengths = sorted(set(load.scramble_lengths(run).values()))
+    positions = group_positions(lengths, extra is not None)
+    keys = list(positions)
 
     # One binning per piece. The keys are the test set's lengths, not what each
     # piece attempted, so every binning holds every length and a piece without
@@ -93,7 +107,10 @@ def plot_success_rate_by_length(
                 f"{run.path} holds no records for worker {worker!r} under "
                 f"condition {condition!r}"
             )
-        binnings.append(load.by_scramble_length(run, rows))
+        bins = load.by_scramble_length(run, rows)
+        if extra is not None:
+            bins[EXTRA] = _extra_rows(extra, worker, condition)
+        binnings.append(bins)
 
     fig, ax = plt.subplots(figsize=style.figure_size(aspect=0.52))
 
@@ -106,7 +123,8 @@ def plot_success_rate_by_length(
         binnings, offsets, piece_colors(pieces), legend_labels(pieces)
     ):
         centers, heights, lows, highs = [], [], [], []
-        for position, length in enumerate(lengths):
+        for length in keys:
+            position = positions[length]
             bin_rows = bins[length]
             if not bin_rows:
                 continue  # leave a gap: never attempted, not never solved
@@ -130,8 +148,8 @@ def plot_success_rate_by_length(
             color=color,
             edgecolor="white",
             linewidth=0.8,
-            yerr=[lows, highs],
             # Asymmetric near 0 and 1, which is exactly where these bars live.
+            yerr=[lows, highs] if show_intervals else None,
             error_kw={
                 "ecolor": style.INK,
                 "elinewidth": 0.7,
@@ -149,24 +167,28 @@ def plot_success_rate_by_length(
                 f"under condition {condition!r}"
             )
         bins = load.by_scramble_length(run, rows)
-        positions, heights = [], []
-        for position, length in enumerate(lengths):
+        if extra is not None:
+            bins[EXTRA] = _extra_rows(extra, worker, condition)
+        ref_positions, heights = [], []
+        for length in keys:
             if bins[length]:
-                positions.append(position)
+                ref_positions.append(positions[length])
                 heights.append(100 * sum(r.success for r in bins[length]) / len(bins[length]))
         draw_reference(
-            ax, positions, heights, reference_name or reference_label(reference, pieces)
+            ax, ref_positions, heights, reference_name or reference_label(reference, pieces)
         )
 
     labels = []
-    for length in lengths:
-        label = str(length)
+    for length in keys:
+        label = extra_label if length == EXTRA else str(length)
         if show_n and len(pieces) == 1 and binnings[0][length]:
             label += f"\n(n = {len(binnings[0][length])})"
         labels.append(label)
 
-    ax.set_xticks(range(len(lengths)))
+    ax.set_xticks([positions[k] for k in keys])
     ax.set_xticklabels(labels)
+    if extra is not None:
+        draw_extra_separator(ax, lengths)
     ax.set_xlabel("Scramble-Länge")
     ax.set_ylabel("Erfolgsquote in %")
     # A little headroom above 100: a full bar's Wilson upper bound is exactly
@@ -187,6 +209,16 @@ def plot_success_rate_by_length(
         )
 
     return fig
+
+
+def _extra_rows(extra: load.Run, worker: str, condition: str) -> list:
+    rows = load.select(extra, worker=worker, condition=condition)
+    if not rows:
+        raise ValueError(
+            f"{extra.path} holds no records for worker {worker!r} under "
+            f"condition {condition!r}"
+        )
+    return rows
 
 
 def main() -> None:
@@ -239,6 +271,22 @@ def main() -> None:
         action="store_true",
         help="Drop the per-length attempt counts under the ticks.",
     )
+    parser.add_argument(
+        "--extra-run",
+        default=None,
+        help="Second results file, e.g. the hard test set of random states, "
+        "drawn as one more bar group after the scramble lengths.",
+    )
+    parser.add_argument(
+        "--extra-label",
+        default="zufällig",
+        help="Tick label of the --extra-run group.",
+    )
+    parser.add_argument(
+        "--hide-intervals",
+        action="store_true",
+        help="Drop the Wilson interval whiskers on the bars.",
+    )
     args = parser.parse_args()
 
     pieces = pairs_from(args.worker, args.condition)
@@ -254,6 +302,9 @@ def main() -> None:
         show_n=not args.hide_n,
         reference=reference,
         reference_name=args.reference_label,
+        show_intervals=not args.hide_intervals,
+        extra=load.load_run(args.extra_run) if args.extra_run else None,
+        extra_label=args.extra_label,
     )
 
     files, manifest = output.save_figure(
@@ -268,6 +319,9 @@ def main() -> None:
             "reference": list(reference) if reference else None,
             "reference_label": args.reference_label,
             "hide_n": args.hide_n,
+            "hide_intervals": args.hide_intervals,
+            "extra_run": args.extra_run,
+            "extra_label": args.extra_label if args.extra_run else None,
         },
         root=args.plots_root,
     )

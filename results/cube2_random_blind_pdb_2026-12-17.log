@@ -1,0 +1,24 @@
+Device: cuda
+
+Manager is BLIND -- one fixed ordering on every puzzle:
+  [0, 4, 1, 3, 2, 7, 6, 5]
+
+Loading subgoals:   0%|          | 0/248 [00:00<?, ?it/s]Loading subgoals:  19%|█▉        | 48/248 [00:00<00:00, 403.65it/s]Loading subgoals:  36%|███▌      | 89/248 [00:00<00:01, 152.66it/s]Loading subgoals:  45%|████▌     | 112/248 [00:01<00:02, 67.71it/s]Loading subgoals:  51%|█████     | 126/248 [00:02<00:02, 40.73it/s]Loading subgoals:  54%|█████▍    | 135/248 [00:02<00:02, 40.69it/s]Loading subgoals:  62%|██████▎   | 155/248 [00:02<00:01, 55.66it/s]Loading subgoals:  67%|██████▋   | 167/248 [00:02<00:01, 58.21it/s]Loading subgoals:  71%|███████▏  | 177/248 [00:02<00:01, 54.28it/s]Loading subgoals:  75%|███████▌  | 186/248 [00:03<00:01, 48.81it/s]Loading subgoals:  78%|███████▊  | 193/248 [00:03<00:01, 30.26it/s]Loading subgoals:  83%|████████▎ | 206/248 [00:03<00:01, 38.42it/s]Loading subgoals:  87%|████████▋ | 216/248 [00:03<00:00, 45.75it/s]Loading subgoals:  90%|█████████ | 224/248 [00:04<00:00, 42.09it/s]Loading subgoals:  93%|█████████▎| 230/248 [00:04<00:00, 43.83it/s]Loading subgoals:  95%|█████████▌| 236/248 [00:04<00:00, 37.72it/s]Loading subgoals:  97%|█████████▋| 241/248 [00:04<00:00, 39.42it/s]Loading subgoals:  99%|█████████▉| 246/248 [00:04<00:00, 29.79it/s]Loading subgoals: 100%|██████████| 248/248 [00:05<00:00, 45.01it/s]
+Loaded 248 tables (601,179,457 entries) from precomputed_pdbs/cube2
+Loaded 100 frozen test cases from test_sets/cube2x2_random
+
+
+Worker [pdb]: pattern database only -- exact on 256/256 subgoals (including the full solve), max-over-sub-subsets on the rest; greedy descent, exact heuristic
+Evaluating [pdb]:   0%|          | 0/100 [00:00<?, ?it/s]Evaluating [pdb]:   3%|▎         | 3/100 [00:00<00:03, 28.60it/s]Evaluating [pdb]:   7%|▋         | 7/100 [00:00<00:02, 34.12it/s]Evaluating [pdb]:  12%|█▏        | 12/100 [00:00<00:02, 38.51it/s]Evaluating [pdb]:  16%|█▌        | 16/100 [00:00<00:02, 38.65it/s]Evaluating [pdb]:  21%|██        | 21/100 [00:00<00:01, 40.29it/s]Evaluating [pdb]:  26%|██▌       | 26/100 [00:00<00:01, 41.41it/s]Evaluating [pdb]:  31%|███       | 31/100 [00:00<00:01, 39.80it/s]Evaluating [pdb]:  36%|███▌      | 36/100 [00:00<00:01, 42.32it/s]Evaluating [pdb]:  41%|████      | 41/100 [00:01<00:01, 41.69it/s]Evaluating [pdb]:  46%|████▌     | 46/100 [00:01<00:01, 39.11it/s]Evaluating [pdb]:  50%|█████     | 50/100 [00:01<00:01, 37.64it/s]Evaluating [pdb]:  54%|█████▍    | 54/100 [00:01<00:01, 36.18it/s]Evaluating [pdb]:  58%|█████▊    | 58/100 [00:01<00:01, 36.92it/s]Evaluating [pdb]:  62%|██████▏   | 62/100 [00:01<00:01, 35.96it/s]Evaluating [pdb]:  67%|██████▋   | 67/100 [00:01<00:00, 37.08it/s]Evaluating [pdb]:  71%|███████   | 71/100 [00:01<00:00, 36.58it/s]Evaluating [pdb]:  75%|███████▌  | 75/100 [00:01<00:00, 36.54it/s]Evaluating [pdb]:  79%|███████▉  | 79/100 [00:02<00:00, 36.93it/s]Evaluating [pdb]:  83%|████████▎ | 83/100 [00:02<00:00, 37.04it/s]Evaluating [pdb]:  87%|████████▋ | 87/100 [00:02<00:00, 37.80it/s]Evaluating [pdb]:  92%|█████████▏| 92/100 [00:02<00:00, 39.55it/s]Evaluating [pdb]:  96%|█████████▌| 96/100 [00:02<00:00, 39.56it/s]Evaluating [pdb]: 100%|██████████| 100/100 [00:02<00:00, 39.35it/s]Evaluating [pdb]: 100%|██████████| 100/100 [00:02<00:00, 38.32it/s]
+
+============================================================
+  EVALUATION RESULTS
+  worker=pdb  env=Cube2x2Batch  cubes=100  test_set=test_sets/cube2x2_random
+============================================================
+
+[MANAGER]
+  Solve Rate: 100.0% (100/100)
+  Avg Moves: 32.8
+  Avg A* Expansions: 32.8
+
+Wrote 100 records to results/cube2_random_blind_pdb_2026-12-17.json

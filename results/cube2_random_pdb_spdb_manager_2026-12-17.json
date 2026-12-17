@@ -1,0 +1,9189 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-17T11:01:02.512775+00:00",
+    "git_commit": "866fef5511f9ad6024eaa7408344cf3c350a1d86",
+    "env": "Cube2x2Batch",
+    "mask_dim": 8,
+    "move_names": [
+      "U",
+      "U'",
+      "D",
+      "D'",
+      "F",
+      "F'",
+      "B",
+      "B'",
+      "L",
+      "L'",
+      "R",
+      "R'"
+    ],
+    "static_schedule": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4,
+        5,
+        6,
+        7
+      ]
+    ],
+    "device": "cuda",
+    "num_cubes": 100,
+    "scramble_length": null,
+    "seed": null,
+    "test_set": "test_sets/cube2x2_random",
+    "max_expansions": 10000,
+    "search_lambda": 0.6,
+    "search_batch_size": 100,
+    "worker_kinds": [
+      "pdb"
+    ],
+    "worker_descriptions": {
+      "pdb": "pattern database only -- exact on 256/256 subgoals (including the full solve), max-over-sub-subsets on the rest; greedy descent, exact heuristic"
+    },
+    "conditions": {
+      "backtrack": false,
+      "hybrid": false,
+      "static": false,
+      "baselines": false
+    },
+    "worker_model": "pretrained_models/cube2_worker/2026-06-19_20-16-19/model_final.pt",
+    "manager_model": "saved_manager_models/2026-12-15_11-16-53/model_final.pt",
+    "manager_blind": false,
+    "blind_ordering": null,
+    "pdb": {
+      "store": "precomputed_pdbs/cube2",
+      "file": null,
+      "full_table": null,
+      "max_mask_size": 4
+    }
+  },
+  "cases": [
+    {
+      "case": 0,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        3,
+        7,
+        6,
+        4,
+        1,
+        5,
+        0
+      ]
+    },
+    {
+      "case": 1,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        6,
+        7,
+        0,
+        5,
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "case": 2,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        2,
+        5,
+        7,
+        1,
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "case": 3,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        0,
+        7,
+        1,
+        5,
+        3,
+        6,
+        4
+      ]
+    },
+    {
+      "case": 4,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        5,
+        0,
+        6,
+        7,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "case": 5,
+      "scramble_length": 1000,
+      "ordering": [
+        5,
+        3,
+        4,
+        7,
+        0,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "case": 6,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        3,
+        0,
+        6,
+        1,
+        2,
+        5,
+        4
+      ]
+    },
+    {
+      "case": 7,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        0,
+        4,
+        7,
+        5,
+        2,
+        1,
+        6
+      ]
+    },
+    {
+      "case": 8,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        7,
+        0,
+        5,
+        4,
+        1,
+        6,
+        3
+      ]
+    },
+    {
+      "case": 9,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        1,
+        6,
+        4,
+        0,
+        7,
+        3,
+        5
+      ]
+    },
+    {
+      "case": 10,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        6,
+        0,
+        2,
+        7,
+        5,
+        4,
+        3
+      ]
+    },
+    {
+      "case": 11,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        1,
+        4,
+        5,
+        2,
+        7,
+        0,
+        6
+      ]
+    },
+    {
+      "case": 12,
+      "scramble_length": 1000,
+      "ordering": [
+        5,
+        6,
+        0,
+        1,
+        2,
+        4,
+        3,
+        7
+      ]
+    },
+    {
+      "case": 13,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        1,
+        3,
+        6,
+        2,
+        0,
+        5,
+        7
+      ]
+    },
+    {
+      "case": 14,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        2,
+        0,
+        4,
+        7,
+        1,
+        5,
+        3
+      ]
+    },
+    {
+      "case": 15,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        4,
+        6,
+        1,
+        7,
+        3,
+        0,
+        5
+      ]
+    },
+    {
+      "case": 16,
+      "scramble_length": 1000,
+      "ordering": [
+        0,
+        7,
+        3,
+        5,
+        2,
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "case": 17,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        3,
+        0,
+        7,
+        1,
+        6,
+        2,
+        5
+      ]
+    },
+    {
+      "case": 18,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        6,
+        7,
+        4,
+        2,
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "case": 19,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        0,
+        3,
+        4,
+        6,
+        7,
+        1,
+        5
+      ]
+    },
+    {
+      "case": 20,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        0,
+        3,
+        2,
+        6,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "case": 21,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        3,
+        6,
+        1,
+        5,
+        2,
+        0,
+        7
+      ]
+    },
+    {
+      "case": 22,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        0,
+        3,
+        2,
+        6,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "case": 23,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        4,
+        7,
+        5,
+        0,
+        3,
+        6,
+        2
+      ]
+    },
+    {
+      "case": 24,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        1,
+        4,
+        5,
+        7,
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "case": 25,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        1,
+        3,
+        4,
+        5,
+        0,
+        6,
+        7
+      ]
+    },
+    {
+      "case": 26,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        4,
+        2,
+        5,
+        3,
+        7,
+        1,
+        0
+      ]
+    },
+    {
+      "case": 27,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        0,
+        3,
+        5,
+        4,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "case": 28,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        0,
+        5,
+        3,
+        2,
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "case": 29,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        2,
+        6,
+        5,
+        7,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "case": 30,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        6,
+        3,
+        0,
+        4,
+        7,
+        5,
+        1
+      ]
+    },
+    {
+      "case": 31,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        3,
+        1,
+        2,
+        4,
+        7,
+        5,
+        0
+      ]
+    },
+    {
+      "case": 32,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        4,
+        1,
+        7,
+        2,
+        5,
+        0,
+        3
+      ]
+    },
+    {
+      "case": 33,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        5,
+        4,
+        0,
+        2,
+        6,
+        3,
+        1
+      ]
+    },
+    {
+      "case": 34,
+      "scramble_length": 1000,
+      "ordering": [
+        7,
+        6,
+        4,
+        1,
+        2,
+        5,
+        0,
+        3
+      ]
+    },
+    {
+      "case": 35,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        6,
+        4,
+        7,
+        3,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "case": 36,
+      "scramble_length": 1000,
+      "ordering": [
+        0,
+        7,
+        1,
+        3,
+        5,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "case": 37,
+      "scramble_length": 1000,
+      "ordering": [
+        6,
+        0,
+        5,
+        4,
+        2,
+        7,
+        1,
+        3
+      ]
+    },
+    {
+      "case": 38,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        1,
+        0,
+        5,
+        4,
+        6,
+        2,
+        7
+      ]
+    },
+    {
+      "case": 39,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        5,
+        6,
+        4,
+        7,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "case": 40,
+      "scramble_length": 1000,
+      "ordering": [
+        3,
+        1,
+        7,
+        4,
+        0,
+        6,
+        5,
+        2
+      ]
+    },
+    {
+      "case": 41,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        6,
+        4,
+        0,
+        5,
+        7,
+        2,
+        3
+      ]
+    },
+    {
+      "case": 42,
+      "scramble_length": 1000,
+      "ordering": [
+        0,
+        1,
+        7,
+        3,
+        2,
+        5,
+        6,
+        4
+      ]
+    },
+    {
+      "case": 43,
+      "scramble_length": 1000,
+      "ordering": [
+        4,
+        1,
+        2,
+        6,
+        3,
+        0,
+        5,
+        7
+      ]
+    },
+    {
+      "case": 44,
+      "scramble_length": 1000,
+      "ordering": [
+        0,
+        5,
+        2,
+        1,
+        7,
+        4,
+        3,
+        6
+      ]
+    },
+    {
+      "case": 45,
+      "scramble_length": 1000,
+      "ordering": [
+        5,
+        3,
+        1,
+        6,
+        2,
+        4,
+        0,
+        7
+      ]
+    },
+    {
+      "case": 46,
+      "scramble_length": 1000,
+      "ordering": [
+        1,
+        7,
+        5,
+        0,
+        3,
+        6,
+        4,
+        2
+      ]
+    },
+    {
+      "case": 47,
+      "scramble_length": 1000,
+      "ordering": [
+        5,
+        0,
+        1,
+        3,
+        2,
+        4,
+        7,
+        6
+      ]
+    },
+    {
+      "case": 48,
+      "scramble_length": 1000,
+      "ordering": [
+        0,
+        7,
+        6,
+        5,
+        3,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "case": 49,
+      "scramble_length": 1000,
+      "ordering": [
+        2,
+        6,
+        4,
+        3,
+        7,
+        5,
+        1,
+        0
+      ]
+    },
+    {
+      "case": 50,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        4,
+        0,
+        1,
+        2,
+        3,
+        6,
+        5
+      ]
+    },
+    {
+      "case": 51,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        7,
+        0,
+        3,
+        1,
+        4,
+        5,
+        2
+      ]
+    },
+    {
+      "case": 52,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        6,
+        5,
+        2,
+        7,
+        3,
+        0,
+        4
+      ]
+    },
+    {
+      "case": 53,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        1,
+        4,
+        5,
+        0,
+        2,
+        6,
+        3
+      ]
+    },
+    {
+      "case": 54,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        2,
+        7,
+        4,
+        1,
+        3,
+        5,
+        0
+      ]
+    },
+    {
+      "case": 55,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        4,
+        0,
+        3,
+        2,
+        6,
+        5,
+        1
+      ]
+    },
+    {
+      "case": 56,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        0,
+        6,
+        3,
+        2,
+        4,
+        1,
+        7
+      ]
+    },
+    {
+      "case": 57,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        4,
+        1,
+        7,
+        3,
+        6,
+        0,
+        2
+      ]
+    },
+    {
+      "case": 58,
+      "scramble_length": 1001,
+      "ordering": [
+        0,
+        5,
+        7,
+        3,
+        1,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "case": 59,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        7,
+        4,
+        6,
+        2,
+        0,
+        3,
+        5
+      ]
+    },
+    {
+      "case": 60,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        1,
+        5,
+        3,
+        7,
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "case": 61,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        6,
+        1,
+        5,
+        7,
+        3,
+        2,
+        0
+      ]
+    },
+    {
+      "case": 62,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        5,
+        3,
+        0,
+        2,
+        6,
+        4,
+        7
+      ]
+    },
+    {
+      "case": 63,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        6,
+        7,
+        2,
+        1,
+        5,
+        3,
+        0
+      ]
+    },
+    {
+      "case": 64,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        6,
+        1,
+        2,
+        0,
+        7,
+        3,
+        5
+      ]
+    },
+    {
+      "case": 65,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        4,
+        5,
+        3,
+        0,
+        7,
+        2,
+        6
+      ]
+    },
+    {
+      "case": 66,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        6,
+        0,
+        3,
+        4,
+        7,
+        2,
+        1
+      ]
+    },
+    {
+      "case": 67,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        7,
+        1,
+        4,
+        3,
+        5,
+        6,
+        0
+      ]
+    },
+    {
+      "case": 68,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        7,
+        0,
+        4,
+        1,
+        2,
+        5,
+        3
+      ]
+    },
+    {
+      "case": 69,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        3,
+        7,
+        0,
+        1,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "case": 70,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        4,
+        6,
+        0,
+        2,
+        1,
+        3,
+        7
+      ]
+    },
+    {
+      "case": 71,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        5,
+        1,
+        7,
+        4,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "case": 72,
+      "scramble_length": 1001,
+      "ordering": [
+        3,
+        4,
+        7,
+        1,
+        0,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "case": 73,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        1,
+        5,
+        3,
+        6,
+        0,
+        4,
+        7
+      ]
+    },
+    {
+      "case": 74,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        0,
+        5,
+        1,
+        3,
+        4,
+        7,
+        6
+      ]
+    },
+    {
+      "case": 75,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        1,
+        6,
+        2,
+        3,
+        4,
+        7,
+        0
+      ]
+    },
+    {
+      "case": 76,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        2,
+        4,
+        1,
+        6,
+        7,
+        3,
+        0
+      ]
+    },
+    {
+      "case": 77,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        1,
+        5,
+        6,
+        3,
+        0,
+        4,
+        7
+      ]
+    },
+    {
+      "case": 78,
+      "scramble_length": 1001,
+      "ordering": [
+        3,
+        5,
+        4,
+        7,
+        1,
+        6,
+        2,
+        0
+      ]
+    },
+    {
+      "case": 79,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        6,
+        3,
+        4,
+        5,
+        0,
+        7,
+        1
+      ]
+    },
+    {
+      "case": 80,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        3,
+        6,
+        4,
+        7,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "case": 81,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        6,
+        7,
+        0,
+        5,
+        3,
+        4,
+        1
+      ]
+    },
+    {
+      "case": 82,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        3,
+        7,
+        0,
+        5,
+        1,
+        6,
+        2
+      ]
+    },
+    {
+      "case": 83,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        1,
+        6,
+        4,
+        0,
+        3,
+        2,
+        5
+      ]
+    },
+    {
+      "case": 84,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        2,
+        0,
+        5,
+        4,
+        7,
+        6,
+        3
+      ]
+    },
+    {
+      "case": 85,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        3,
+        5,
+        1,
+        7,
+        6,
+        2,
+        0
+      ]
+    },
+    {
+      "case": 86,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        6,
+        2,
+        7,
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "case": 87,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        4,
+        3,
+        6,
+        2,
+        5,
+        1,
+        0
+      ]
+    },
+    {
+      "case": 88,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        7,
+        4,
+        3,
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "case": 89,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        5,
+        4,
+        3,
+        6,
+        0,
+        7,
+        2
+      ]
+    },
+    {
+      "case": 90,
+      "scramble_length": 1001,
+      "ordering": [
+        4,
+        1,
+        5,
+        0,
+        7,
+        3,
+        2,
+        6
+      ]
+    },
+    {
+      "case": 91,
+      "scramble_length": 1001,
+      "ordering": [
+        7,
+        0,
+        1,
+        5,
+        3,
+        4,
+        6,
+        2
+      ]
+    },
+    {
+      "case": 92,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        5,
+        7,
+        3,
+        6,
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "case": 93,
+      "scramble_length": 1001,
+      "ordering": [
+        6,
+        2,
+        7,
+        1,
+        3,
+        5,
+        0,
+        4
+      ]
+    },
+    {
+      "case": 94,
+      "scramble_length": 1001,
+      "ordering": [
+        3,
+        4,
+        0,
+        1,
+        6,
+        2,
+        7,
+        5
+      ]
+    },
+    {
+      "case": 95,
+      "scramble_length": 1001,
+      "ordering": [
+        5,
+        1,
+        7,
+        0,
+        4,
+        2,
+        6,
+        3
+      ]
+    },
+    {
+      "case": 96,
+      "scramble_length": 1001,
+      "ordering": [
+        2,
+        0,
+        5,
+        1,
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "case": 97,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        4,
+        2,
+        3,
+        0,
+        6,
+        7,
+        5
+      ]
+    },
+    {
+      "case": 98,
+      "scramble_length": 1001,
+      "ordering": [
+        1,
+        0,
+        6,
+        4,
+        3,
+        5,
+        7,
+        2
+      ]
+    },
+    {
+      "case": 99,
+      "scramble_length": 1001,
+      "ordering": [
+        0,
+        5,
+        4,
+        3,
+        6,
+        1,
+        2,
+        7
+      ]
+    }
+  ],
+  "records": [
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 0,
+      "success": true,
+      "moves": 32,
+      "expansions": 32,
+      "time": 0.14142577799975697,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L F L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "L' F L U L U'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "U' F U L' U L U' F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U L F L' F L' U' L F' U F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 1,
+      "success": true,
+      "moves": 30,
+      "expansions": 30,
+      "time": 0.024314385000252514,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D B B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D F' R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L D L' F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L F U' L' F' D' B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U F F L U L' F L' F U' L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 2,
+      "success": true,
+      "moves": 24,
+      "expansions": 24,
+      "time": 0.01910348500132386,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D B"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D F' D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "U L' U' L' F' L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U F F L F L' F U' L F' L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 3,
+      "success": true,
+      "moves": 20,
+      "expansions": 20,
+      "time": 0.016484087000208092,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F' R F R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' F F U F F U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F' L' U L U F U'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 4,
+      "success": true,
+      "moves": 28,
+      "expansions": 28,
+      "time": 0.023563259999718866,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D D B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' F F L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L' F L F U L' U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U L L F L F' L U' L U' F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 5,
+      "success": true,
+      "moves": 20,
+      "expansions": 20,
+      "time": 0.016362308999305242,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' F' L F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U L' U L F U' F F U F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 6,
+      "success": true,
+      "moves": 12,
+      "expansions": 12,
+      "time": 0.01113007699859736,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L' F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L U' F' D' R' U F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 7,
+      "success": true,
+      "moves": 12,
+      "expansions": 12,
+      "time": 0.011192497000592994,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L' U'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U B' U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L F' D' L' D' L F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 8,
+      "success": true,
+      "moves": 14,
+      "expansions": 14,
+      "time": 0.012110289000702323,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 9,
+          "expansions": 9,
+          "path": "F L' U' F U F L F F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 9,
+      "success": true,
+      "moves": 30,
+      "expansions": 30,
+      "time": 0.023231147999467794,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F F"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U R U'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' U L F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F' U' F R U R U'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U U F L U' L U F D' L L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 10,
+      "success": true,
+      "moves": 22,
+      "expansions": 22,
+      "time": 0.017446028999984264,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U B'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L D'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U L' U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L F L' F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' F U L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' F U F L F' L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 11,
+      "success": true,
+      "moves": 28,
+      "expansions": 28,
+      "time": 0.02180515899999591,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F' D D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L F' L' F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F L' F' L' U' F U"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U F U L' F L' F' L F' U L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 12,
+      "success": true,
+      "moves": 20,
+      "expansions": 20,
+      "time": 0.016106639999634353,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' F' U L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' L U B'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F' L' U F L D R'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 13,
+      "success": true,
+      "moves": 22,
+      "expansions": 22,
+      "time": 0.017432331000236445,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D F F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L D D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "F' L' U F R' B"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "U' F' U L U L' U' F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 14,
+      "success": true,
+      "moves": 34,
+      "expansions": 34,
+      "time": 0.026048480000099516,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U' R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U D B U'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "U' L' F F L U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' L U L F U' F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U L L U' F U L F' U L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 15,
+      "success": true,
+      "moves": 30,
+      "expansions": 30,
+      "time": 0.022985379999227007,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "R D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F L' U' L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L D L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F U L F L' F' U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F' U F' U F' U' F U' F U' F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 16,
+      "success": true,
+      "moves": 16,
+      "expansions": 16,
+      "time": 0.013660103000802337,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L F' D D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U' F U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F L' F L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' F L F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 17,
+      "success": true,
+      "moves": 32,
+      "expansions": 32,
+      "time": 0.02417842899922107,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U' B'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "D' F D' F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' R U F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U L D L' F' U' R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U F F L F L' F U' L F' L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 18,
+      "success": true,
+      "moves": 32,
+      "expansions": 32,
+      "time": 0.024418357999820728,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D' B"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L F' D D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F' L F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F' L F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U F U F' L' U' L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U F' U U F L' U L F F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 19,
+      "success": true,
+      "moves": 24,
+      "expansions": 24,
+      "time": 0.01873651399910159,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U R' U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U L' F' U' R' D F"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U F' U' L U' F L F' U F' L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 20,
+      "success": true,
+      "moves": 14,
+      "expansions": 14,
+      "time": 0.012298550000195974,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' F R F'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "U' F' U' L' U F U B"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 21,
+      "success": true,
+      "moves": 32,
+      "expansions": 32,
+      "time": 0.024136927000654396,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U U B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L' U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F' L L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L' F' L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L F' L' F' U' F U"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U L' U L U' F' U L F L' U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 22,
+      "success": true,
+      "moves": 24,
+      "expansions": 24,
+      "time": 0.01880124099989189,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L' B"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "F' U' L U L F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' L F U F' U' L'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L F L' U' F' U' F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 23,
+      "success": true,
+      "moves": 22,
+      "expansions": 22,
+      "time": 0.01745774499977415,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' F U L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U F' U U F L' U L F F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 24,
+      "success": true,
+      "moves": 30,
+      "expansions": 30,
+      "time": 0.02301278800041473,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "R R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F F L L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L' F L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L U' F' L' F' L U"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F L U' L U L' F' U F U L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 25,
+      "success": true,
+      "moves": 18,
+      "expansions": 18,
+      "time": 0.014884911999615724,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D F' D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' F L F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "U F U' F' L' U' L F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 26,
+      "success": true,
+      "moves": 30,
+      "expansions": 30,
+      "time": 0.022901123998963158,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U' B'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D' F'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L' D L'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F L' F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F U' L' F' D' B L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F L' F U' F R' F' D R' F R'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 27,
+      "success": true,
+      "moves": 18,
+      "expansions": 18,
+      "time": 0.015009761998953763,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L B L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' L F R D L' F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L' F L F U L' U'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 28,
+      "success": true,
+      "moves": 26,
+      "expansions": 26,
+      "time": 0.02091723100056697,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "R D D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U F L U' F' D' R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "F U U L' F U R F' D' B U F' R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 29,
+      "success": true,
+      "moves": 30,
+      "expansions": 30,
+      "time": 0.022952585000894032,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B R'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L' D L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F' R' F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L' U' F U F L F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F' U L U' L U' L U' F' U F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 30,
+      "success": true,
+      "moves": 34,
+      "expansions": 34,
+      "time": 0.025566440999682527,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D L L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D' F F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "R' F D' F'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U R' U' B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F U' L' F' D' B L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U F U' F U F U D L B"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 31,
+      "success": true,
+      "moves": 24,
+      "expansions": 24,
+      "time": 0.0189341509994847,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F' D'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "U' L D' L' F U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U' L U F F L L F R B'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 32,
+      "success": true,
+      "moves": 22,
+      "expansions": 22,
+      "time": 0.01724647700029891,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' F' L F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "F L' D L F' B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 9,
+          "expansions": 9,
+          "path": "U F' L' F L U L' U U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 33,
+      "success": true,
+      "moves": 22,
+      "expansions": 22,
+      "time": 0.017469509999500588,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U R'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U L U' L'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U B' U'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F L L U U F' U' L F' L F'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 34,
+      "success": true,
+      "moves": 20,
+      "expansions": 20,
+      "time": 0.016229984001256526,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F U F' U'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U L U' L' F U' F F L' F U L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 35,
+      "success": true,
+      "moves": 34,
+      "expansions": 34,
+      "time": 0.025670372999229585,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' F' U L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U L F U F' U' L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' F' U F L F L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U U F U L' U L F U' F F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 36,
+      "success": true,
+      "moves": 22,
+      "expansions": 22,
+      "time": 0.017539005999424262,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D F'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U R' U' B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U L U' F' L U' F F L' U F L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 37,
+      "success": true,
+      "moves": 24,
+      "expansions": 24,
+      "time": 0.01884575300027791,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F L' F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F L L F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U L L U F U' L U L F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 38,
+      "success": true,
+      "moves": 14,
+      "expansions": 14,
+      "time": 0.012249753999640234,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B D'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "U L U' F' U' B' U R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 39,
+      "success": true,
+      "moves": 30,
+      "expansions": 30,
+      "time": 0.022989813000094728,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D F F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 5,
+          "expansions": 5,
+          "path": "L U' B' U L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "L' F U' F' L U L U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F U U L L F' L' U L' U F'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 40,
+      "success": true,
+      "moves": 30,
+      "expansions": 30,
+      "time": 0.022950418999243993,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D' R'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "F L D L' D F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L' U' F U F L F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F' U L U' L U' L U' F' U F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 41,
+      "success": true,
+      "moves": 14,
+      "expansions": 14,
+      "time": 0.01210869399983494,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U L U' L' F' L F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 42,
+      "success": true,
+      "moves": 26,
+      "expansions": 26,
+      "time": 0.02041519900012645,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L U' L' U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U F' L' U' L' U F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U F' L' F L' F U F' L U' L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 43,
+      "success": true,
+      "moves": 20,
+      "expansions": 20,
+      "time": 0.016186374001335935,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U' F U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F L' F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F F L L U' L' F U' F U' L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 44,
+      "success": true,
+      "moves": 30,
+      "expansions": 30,
+      "time": 0.022879789999933564,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D B B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L D' L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' L F R D L' F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U L' U L U' F' U L F L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 45,
+      "success": true,
+      "moves": 20,
+      "expansions": 20,
+      "time": 0.016168258000107016,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "R R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F U U F'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U L U' F' L U' F F L' U F L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 46,
+      "success": true,
+      "moves": 18,
+      "expansions": 18,
+      "time": 0.015208144999633078,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D D F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' U B' U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' L U L B' L' B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 47,
+      "success": true,
+      "moves": 26,
+      "expansions": 26,
+      "time": 0.020869205000053626,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' L U B'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F' L' U F L D R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F F L U F' L D' R' U F' L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 48,
+      "success": true,
+      "moves": 26,
+      "expansions": 26,
+      "time": 0.02085695999994641,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L' U L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' L L U L L U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U' F' U' F L' F' U L' U' F L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 49,
+      "success": true,
+      "moves": 16,
+      "expansions": 16,
+      "time": 0.013816594000672922,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D B'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "R' F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U R' U' B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U F D F' R' U' B"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 50,
+      "success": true,
+      "moves": 25,
+      "expansions": 25,
+      "time": 0.020120564000535524,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U L' B L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' L' F U B R F'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U L L F U R' U R' B R' F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 51,
+      "success": true,
+      "moves": 31,
+      "expansions": 31,
+      "time": 0.029351838000366115,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "R R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L D' L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L' F L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L U F' U' F' L' U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U U F U L' U L F U' F F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 52,
+      "success": true,
+      "moves": 15,
+      "expansions": 15,
+      "time": 0.01594616500005941,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L F' D' F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U U L U'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' L' U L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 53,
+      "success": true,
+      "moves": 21,
+      "expansions": 21,
+      "time": 0.021528330000364804,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U' R'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U' L L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F R F'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F L L U U F' U' L F' L F'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 54,
+      "success": true,
+      "moves": 29,
+      "expansions": 29,
+      "time": 0.028170880999823567,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B' U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F U U F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F' L F L U L' U'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U' F L F' L U F L' F L' F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 55,
+      "success": true,
+      "moves": 19,
+      "expansions": 19,
+      "time": 0.01965564800048014,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D D L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L D' L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 10,
+          "expansions": 10,
+          "path": "U' F U F U' F U F' L' F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 56,
+      "success": true,
+      "moves": 19,
+      "expansions": 19,
+      "time": 0.01952171700031613,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L F' L' U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "R R"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' D L B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "U F' U' F L D L' F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 57,
+      "success": true,
+      "moves": 23,
+      "expansions": 23,
+      "time": 0.02165498300018953,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L' F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F L F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U L' U U L U' F L F F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 58,
+      "success": true,
+      "moves": 31,
+      "expansions": 31,
+      "time": 0.027063382000051206,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F U' F' B'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U B U'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F L' F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F' U' L U L F U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U' L L U F L L F U L' F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 59,
+      "success": true,
+      "moves": 25,
+      "expansions": 25,
+      "time": 0.02273238899942953,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F' U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "U U L' U' F U'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' F L F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U L U' L U' F' U L' F L F F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 60,
+      "success": true,
+      "moves": 25,
+      "expansions": 25,
+      "time": 0.025468062000072678,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F U F' L' U' L' U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U F U F' L F' L' F L' U L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 61,
+      "success": true,
+      "moves": 27,
+      "expansions": 27,
+      "time": 0.02407867100009753,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U F' U' R"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U L U' F' L' F' L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U U F' U L F L' F U F F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 62,
+      "success": true,
+      "moves": 31,
+      "expansions": 31,
+      "time": 0.027772129998993478,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D D B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D F' R"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L D' L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 9,
+          "expansions": 9,
+          "path": "U F L F' U' F' U L U'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U L F U' F L' F' U L' U F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 63,
+      "success": true,
+      "moves": 27,
+      "expansions": 27,
+      "time": 0.025816542998654768,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D' B' L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D B B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F' L D F D F' L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F U' L F' U F' L' F U' F L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 64,
+      "success": true,
+      "moves": 31,
+      "expansions": 31,
+      "time": 0.02930398900025466,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U R U'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "R' F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L D' L' F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U L U F' U' F' L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F L F' U U F L' F L F F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 65,
+      "success": true,
+      "moves": 21,
+      "expansions": 21,
+      "time": 0.01990320100048848,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F' D D"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' F U L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' F' L F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "U F' U' F' L' U L F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 66,
+      "success": true,
+      "moves": 25,
+      "expansions": 25,
+      "time": 0.02282972700049868,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U B' U'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L' U' F L U B' D'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U U F L U' L U F D' L L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 67,
+      "success": true,
+      "moves": 19,
+      "expansions": 19,
+      "time": 0.01796119400023599,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B' R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' U B U'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U' L' U"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "U' F U F' L' F' L F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 68,
+      "success": true,
+      "moves": 29,
+      "expansions": 29,
+      "time": 0.026091211000675685,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F F R R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' R U D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' F U F L' F' L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U L F L' F L' U' L F' U F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 69,
+      "success": true,
+      "moves": 19,
+      "expansions": 19,
+      "time": 0.01610000199980277,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F' R' F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U' F L U' F F D' R' B' L U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 70,
+      "success": true,
+      "moves": 19,
+      "expansions": 19,
+      "time": 0.015897187000518898,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' U B' U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' L U B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "U L U' F' U' B' U R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 71,
+      "success": true,
+      "moves": 15,
+      "expansions": 15,
+      "time": 0.013194037999710417,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F' R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L' F L"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U F L' F' L' U' F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 72,
+      "success": true,
+      "moves": 21,
+      "expansions": 21,
+      "time": 0.01700839000113774,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D D B'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "R R"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U F U'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U F' U' F L' U L F' L F' L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 73,
+      "success": true,
+      "moves": 27,
+      "expansions": 27,
+      "time": 0.02114737400006561,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U' L U"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 9,
+          "expansions": 9,
+          "path": "U L F U' L' F' D B U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F L U' L U L' F' U F U L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 74,
+      "success": true,
+      "moves": 27,
+      "expansions": 27,
+      "time": 0.020719930000268505,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L D L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L U' F' D' R' U F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F F L L U' F' R F' R D' R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 75,
+      "success": true,
+      "moves": 29,
+      "expansions": 29,
+      "time": 0.022386632999769063,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' U' F U"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U L F L F' U' F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F U' L F' U F' L' F U' F L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 76,
+      "success": true,
+      "moves": 23,
+      "expansions": 23,
+      "time": 0.020817373999307165,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F' R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L F' L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 5,
+          "expansions": 5,
+          "path": "U' F U F' U"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U L U' F U' F' U F' L F L L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 77,
+      "success": true,
+      "moves": 21,
+      "expansions": 21,
+      "time": 0.018834374999642023,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F' L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F' U L U'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "U L F L' F' U'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U L F L' F' U' F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 78,
+      "success": true,
+      "moves": 23,
+      "expansions": 23,
+      "time": 0.02105567900071037,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "F U' F' L' U' L F U"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U' L' U F' U U L' F L F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 79,
+      "success": true,
+      "moves": 27,
+      "expansions": 27,
+      "time": 0.022820803998911288,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U B'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L' F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U L F U' F' U' L'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U' L L U F L L F U L' F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 80,
+      "success": true,
+      "moves": 19,
+      "expansions": 19,
+      "time": 0.01702205499896081,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L F F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U L U' F L F' L L F' L' U' F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 81,
+      "success": true,
+      "moves": 33,
+      "expansions": 33,
+      "time": 0.026554604999546427,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D L L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D' R R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' F L D'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F D' F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' F L U B' D' L'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F F L L U' F' R F' R D' R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 82,
+      "success": true,
+      "moves": 25,
+      "expansions": 25,
+      "time": 0.02086747499924968,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U' R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L L F F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F L F' L' U' F' U"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F F L L U' F' U L' F U' F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 83,
+      "success": true,
+      "moves": 27,
+      "expansions": 27,
+      "time": 0.021706886998799746,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F D R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F' U L' U'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U L' U' F"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U F' U U F L' U L F F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 84,
+      "success": true,
+      "moves": 29,
+      "expansions": 29,
+      "time": 0.023885153999799513,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D' F F"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D R'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F D D F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L U' F' D' R' U F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U U F L U' L U F D' L L"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 85,
+      "success": true,
+      "moves": 19,
+      "expansions": 19,
+      "time": 0.015983016999598476,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U L U F' U' F' L'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "U F L U' L' U' F' L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 86,
+      "success": true,
+      "moves": 15,
+      "expansions": 15,
+      "time": 0.01284968499930983,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F' D D"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F L F'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F U L U' L' F' L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 87,
+      "success": true,
+      "moves": 29,
+      "expansions": 29,
+      "time": 0.0222812009997142,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U R R"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U U"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F U' F U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F L U L' U' F' L'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U F U L' F L' F' L F' U L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 88,
+      "success": true,
+      "moves": 13,
+      "expansions": 13,
+      "time": 0.011597979999351082,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U L' U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F L F'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' L U F' L F U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 89,
+      "success": true,
+      "moves": 21,
+      "expansions": 21,
+      "time": 0.02046618500025943,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D' R'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "L' F' L"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U L U L' U F' U F' L' F F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 90,
+      "success": true,
+      "moves": 29,
+      "expansions": 29,
+      "time": 0.022391929998775595,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U U F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L' F U F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F' L F L U L' U'"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F L' U F' U L' U' F U' L F'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 91,
+      "success": true,
+      "moves": 29,
+      "expansions": 29,
+      "time": 0.022185648000231595,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L D'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "F' L U' F' U F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U L' U' F' L' F L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U F U U F U L' U L F U' F F"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 92,
+      "success": true,
+      "moves": 23,
+      "expansions": 23,
+      "time": 0.01804671399986546,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D D R"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D' L'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "B"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "L B' L' D"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F L L U U B' D' F L' U L'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 93,
+      "success": true,
+      "moves": 19,
+      "expansions": 19,
+      "time": 0.015596418999848538,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "R'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F L' U"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U L' U'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U F U L' U L' F L' F' L L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 94,
+      "success": true,
+      "moves": 19,
+      "expansions": 19,
+      "time": 0.015397065999422921,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D' L'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D' R"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "D D"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "F L' F' D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "L' F' U L D B U'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 95,
+      "success": true,
+      "moves": 31,
+      "expansions": 31,
+      "time": 0.024151306999556255,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L L"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D D F"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "D D R'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U' R U F'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U' L F R D L' F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U U F L F' R D' L' U F' U R"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 96,
+      "success": true,
+      "moves": 19,
+      "expansions": 19,
+      "time": 0.016178472000319744,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L D'"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "F' L F"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U L' U F' U' L U U L F L F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 97,
+      "success": true,
+      "moves": 21,
+      "expansions": 21,
+      "time": 0.018454289000146673,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "U U"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "D"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L'"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 4,
+          "expansions": 4,
+          "path": "U B B U'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 13,
+          "expansions": 13,
+          "path": "U U F U F F U' F U F L' U L"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 98,
+      "success": true,
+      "moves": 23,
+      "expansions": 23,
+      "time": 0.020456678999835276,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "F'"
+        },
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "B B"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L' D"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 3,
+          "expansions": 3,
+          "path": "U B' U'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "U F' L' U' L' U F"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 8,
+          "expansions": 8,
+          "path": "U F' L' F U' L' U L"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    },
+    {
+      "worker": "pdb",
+      "condition": "manager",
+      "case": 99,
+      "success": true,
+      "moves": 31,
+      "expansions": 31,
+      "time": 0.02714154299974325,
+      "reason": "",
+      "tries": null,
+      "steps": [
+        {
+          "pieces": [
+            1
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "U"
+        },
+        {
+          "pieces": [
+            5
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "L D'"
+        },
+        {
+          "pieces": [
+            4
+          ],
+          "moves": 1,
+          "expansions": 1,
+          "path": "L"
+        },
+        {
+          "pieces": [
+            2
+          ],
+          "moves": 2,
+          "expansions": 2,
+          "path": "F F"
+        },
+        {
+          "pieces": [
+            6
+          ],
+          "moves": 6,
+          "expansions": 6,
+          "path": "F U L' U' L F'"
+        },
+        {
+          "pieces": [
+            7
+          ],
+          "moves": 7,
+          "expansions": 7,
+          "path": "F L F' L' U' F' U"
+        },
+        {
+          "pieces": [
+            3
+          ],
+          "moves": 12,
+          "expansions": 12,
+          "path": "U F L' U F' U L' U' F U' L F'"
+        },
+        {
+          "pieces": [
+            0
+          ],
+          "moves": 0,
+          "expansions": 0,
+          "path": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "pdb": {
+      "manager": {
+        "attempts": 100,
+        "successes": 100,
+        "solve_rate": 1.0,
+        "avg_moves": 23.96,
+        "avg_expansions": 23.96,
+        "avg_expansions_failed": 0.0,
+        "failed_cases": []
+      }
+    }
+  }
+}

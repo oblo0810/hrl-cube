@@ -1,0 +1,22 @@
+Device: cuda
+
+Manager is BLIND -- one fixed ordering on every puzzle:
+  [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+
+Loaded 100 frozen test cases from test_sets/pancake_puzzle_random
+
+
+Worker [net]: learned network; BWAS lambda=0.8 N=100
+Evaluating [net]:   0%|          | 0/100 [00:00<?, ?it/s]Evaluating [net]:   2%|▏         | 2/100 [00:00<00:05, 17.79it/s]Evaluating [net]:   7%|▋         | 7/100 [00:00<00:02, 33.69it/s]Evaluating [net]:  12%|█▏        | 12/100 [00:00<00:02, 36.79it/s]Evaluating [net]:  17%|█▋        | 17/100 [00:00<00:02, 38.82it/s]Evaluating [net]:  21%|██        | 21/100 [00:00<00:02, 38.91it/s]Evaluating [net]:  26%|██▌       | 26/100 [00:00<00:01, 40.64it/s]Evaluating [net]:  31%|███       | 31/100 [00:00<00:01, 41.47it/s]Evaluating [net]:  36%|███▌      | 36/100 [00:00<00:01, 40.74it/s]Evaluating [net]:  41%|████      | 41/100 [00:01<00:01, 42.01it/s]Evaluating [net]:  46%|████▌     | 46/100 [00:01<00:01, 41.52it/s]Evaluating [net]:  51%|█████     | 51/100 [00:01<00:01, 41.70it/s]Evaluating [net]:  56%|█████▌    | 56/100 [00:01<00:01, 40.71it/s]Evaluating [net]:  61%|██████    | 61/100 [00:01<00:00, 41.16it/s]Evaluating [net]:  66%|██████▌   | 66/100 [00:01<00:00, 40.22it/s]Evaluating [net]:  71%|███████   | 71/100 [00:01<00:00, 39.23it/s]Evaluating [net]:  75%|███████▌  | 75/100 [00:01<00:00, 38.94it/s]Evaluating [net]:  79%|███████▉  | 79/100 [00:02<00:00, 38.92it/s]Evaluating [net]:  84%|████████▍ | 84/100 [00:02<00:00, 39.54it/s]Evaluating [net]:  89%|████████▉ | 89/100 [00:02<00:00, 39.50it/s]Evaluating [net]:  94%|█████████▍| 94/100 [00:02<00:00, 40.26it/s]Evaluating [net]:  99%|█████████▉| 99/100 [00:02<00:00, 40.61it/s]Evaluating [net]: 100%|██████████| 100/100 [00:02<00:00, 39.78it/s]
+
+============================================================
+  EVALUATION RESULTS
+  worker=net  env=PancakePuzzleBatch  cubes=100  test_set=test_sets/pancake_puzzle_random
+============================================================
+
+[MANAGER]
+  Solve Rate: 100.0% (100/100)
+  Avg Moves: 23.2
+  Avg A* Expansions: 168.8
+
+Wrote 100 records to results/pancake_random_blind_2026-12-17.json
